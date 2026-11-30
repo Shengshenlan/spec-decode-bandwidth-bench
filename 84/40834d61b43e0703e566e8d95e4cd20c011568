@@ -1,0 +1,57 @@
+.gitattributes
+  s_a6dbdae5bda24c::t_62be35967aaf62 1
+.gitignore
+  s_a6dbdae5bda24c::t_2ffda33eabe9be 1-4
+README.md
+  s_a6dbdae5bda24c::t_6439e2f901fa1b 1-103
+code/analyze_holdout.py
+  s_a6dbdae5bda24c::t_b1a74fdfaf93b5 1-65
+code/bandwidth.py
+  s_a6dbdae5bda24c::t_419ff93a08960a 1-37
+code/bandwidth_contention.py
+  s_a6dbdae5bda24c::t_390e3eb7e28dba 1-50
+code/bandwidth_decode.py
+  s_a6dbdae5bda24c::t_6a38e2b34cb2e2 1-41
+code/bench.py
+  s_a6dbdae5bda24c::t_b26cc5c94c0c44 1-109
+code/gsm8k_eval.py
+  s_a6dbdae5bda24c::t_1421711a3e8e17 1-79
+code/gsm8k_holdout.py
+  s_a6dbdae5bda24c::t_b496a2895dd848 1-96
+code/holdout_stop_control.py
+  s_a6dbdae5bda24c::t_c713c9e9755c1a 1-28
+code/t4-flashinfer.patch
+  s_a6dbdae5bda24c::t_3e7d4ee287fb82 1-15
+code/t4_clock_probe.py
+  s_a6dbdae5bda24c::t_7526c51665324d 1-44
+code/weight_bandwidth.py
+  s_a6dbdae5bda24c::t_f47941ac245faf 1-87
+results/bandwidth-results.json
+  s_a6dbdae5bda24c::t_4ed3e8404da4ff 1-185
+results/gsm8k-summary.json
+  s_a6dbdae5bda24c::t_0d2f66d146b6c5 1-1262
+results/metrics.csv
+  s_a6dbdae5bda24c::t_8b8edec5b43b65 1-19
+results/paired-benchmark-summary.json
+  s_a6dbdae5bda24c::t_5d2a420e03b93b 1-506
+results/throughput.csv
+  s_a6dbdae5bda24c::t_a32dfef9da8653 1-55
+results/weight-bandwidth-results.json
+  s_a6dbdae5bda24c::t_4926242b9e3659 1-264
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8440834d61b43e0703e566e8d95e4cd20c011568",
+  "prompts": {},
+  "sessions": {
+    "s_a6dbdae5bda24c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22a56-e721-76f0-9721-c1b8476ebacd",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
