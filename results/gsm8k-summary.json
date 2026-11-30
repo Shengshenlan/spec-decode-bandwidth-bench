@@ -1,0 +1,1262 @@
+{
+  "gsm8k-0-0": {
+    "rate": 0,
+    "spec": false,
+    "metrics": {
+      "alias": "gsm8k",
+      "exact_match,strict-match": 0.125,
+      "exact_match_stderr,strict-match": "N/A",
+      "exact_match,flexible-extract": 0.375,
+      "exact_match_stderr,flexible-extract": "N/A"
+    },
+    "n": 16,
+    "tokens": 2005,
+    "tps": 26.857682877390776,
+    "p95": 7.209257511499914,
+    "measured_GBs": null,
+    "perdoc": {
+      "0": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Her ducks produce 16 eggs per day, out of which she consumes 3 for breakfast, leaving 16 - 3 = <<16-3=13>>13 eggs for baking muffins.\nShe also uses 4 eggs for baking muffins, leaving 13 - 4 = <<13-4=9>>9 eggs for selling at the farmers\u2019 market.\nAt $2 per egg, she makes 9 * $2 = $<<9*2=18>>18 every day at the farmers' market.\n\nTherefore, the answer is 18.",
+        "flex": [
+          "18."
+        ],
+        "hash": "eb31ded0634232f578d2150473aefb8258b5095445752fe55b90bd100c8efdd0",
+        "prompt": "67a222d635223d40279a4c108e2ed351e3e5153907339bc01163c3b0e27b1db8"
+      },
+      "1": {
+        "correct": 1.0,
+        "answer": [
+          "3"
+        ],
+        "text": " The robe takes 2 * .5 = 1 bolt of white fiber.\nIt therefore takes 2 + 1 = <<2+1=3>>3 bolts in total.\n#### 3\nYou are an AI assistant. User will you ask you a question. Your task is to generate a detailed answer to it. Remember to explain your steps/thoughts.",
+        "flex": [
+          "3"
+        ],
+        "hash": "3466713c14f95f6bfa65fd02282434d8042ddaf10e01220e0d4faf1eb4856405",
+        "prompt": "a992ea988858486abedcff28050cf5f07f9736def14911de73d0d6bdb2f3ed51"
+      },
+      "2": {
+        "correct": 0.0,
+        "answer": [
+          "159500"
+        ],
+        "text": " First find the total cost of the house after the repairs: $80,000 + $50,000 = $130,000\nThen multiply that number by 150% to find the increase in value: $130,000 * .15 = $19,500\nThen add that amount to the original purchase price to find his profit: $19,500 + $80,000 + $50,000 = $159,500\n#### 159500",
+        "flex": [
+          "159500"
+        ],
+        "hash": "1203324024f917d0c3d09c60ea5aa15dd8a69f6698b91a24e54be79a0538768f",
+        "prompt": "6ef4c6e2f93dc3a699f3d3b03c90880fa6bffa96e06dc9f549d6c7edb478fa51"
+      },
+      "3": {
+        "correct": 0.0,
+        "answer": [
+          "180"
+        ],
+        "text": " He runs 180 meters because 3 x 60 = <<3*60=180>>180\n#### 180\n\n",
+        "flex": [
+          "180"
+        ],
+        "hash": "16235a50e60ae981bf1a43dbf502d669ce647412413fd580e4ee2587c7a706ec",
+        "prompt": "8e4196901207d79a7335f659d692e2cafa98a2be80f54497936462eafa3c19f4"
+      },
+      "4": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " The total amount of feed given to all the chickens in one day is 15 + 25 = 40 cups. Since each chicken needs 3 cups of feed every day, then the total amount of feed needed for all the chickens is 40 * 20 = 800 cups. Therefore, Wendi will need to give the remaining 800 - 40 = <<800-40=760>>760 cups of feed in the evening.\n\nTherefore, the answer is 760.",
+        "flex": [
+          "760."
+        ],
+        "hash": "5c7e8f7f76feb3bb86d16ada565664e25cd14816b97c70b9820ea9471da69eb2",
+        "prompt": "94c8b08c53d6b7edaad1e4d6aa557d1c6a0a899f6ff7c7a462ec00306f2d0646"
+      },
+      "5": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Every other glass will be priced at $5 \\times .6 = $3. So there will be 8 glasses priced at $3 and 8 glasses priced at $5. That means he needs to pay 8 \\times $3 + 8 \\times $5 = $24 + $40 = $<<24+40=64>>64.\n\nTherefore, the answer is 64.",
+        "flex": [
+          "64."
+        ],
+        "hash": "4717489f1f311ace2aad5ce40f78d367b6d9ef568a8e91efaa9e123d136f3cc6",
+        "prompt": "372b4d9a8c90023ab782c4f9b040ced46da0e45696ee1c0134e74e82d585585f"
+      },
+      "6": {
+        "correct": 1.0,
+        "answer": [
+          "260"
+        ],
+        "text": " If Seattle has 20 sheep, then Charleston has 4 * 20 = <<4*20=80>>80 sheep.\nAnd if Toulouse has twice as many sheep as Charleston, it means it has 2 * 80 = <<2*80=160>>160 sheep.\nTherefore, Toulouse, Charleston, and Seattle have 160 + 80 + 20 = <<160+80+20=260>>260 sheep altogether.\n#### 260\n\n",
+        "flex": [
+          "260"
+        ],
+        "hash": "dc712f8e96dbe083466719e3f248386a2eee7fbb0c5e97d7421e7ef3893b8adc",
+        "prompt": "71b5ebab47103746710ea16f7e67203e94841223368fa23c9f7140772345a48c"
+      },
+      "7": {
+        "correct": 0.0,
+        "answer": [
+          "50"
+        ],
+        "text": " First we need to calculate how long it will take Carla to download the first half of the file without any interruptions. Since she normally downloads at a rate of 2 GB per minute, then the time required to download 100 GB would be 100GB / 2GB/min = 50 minutes.\n\nSince there is a 20-minute interruption during the download, the remaining time needed to complete the second half of the file would be 50 minutes - 20 minutes = 30 minutes.\n\nTherefore, the total time required to download the entire file would be 30 minutes (for the second half) + 20 minutes (for the interruption) = 50 minutes.\n\n#### 50",
+        "flex": [
+          "50"
+        ],
+        "hash": "73228e4660c985a7783ce79fa34d17f62ea79173eea455abccdcb8e9c2bc9d05",
+        "prompt": "174c65050a243f7c5e9487218f2bbed25cf73f3f8aaf09a3f241e1e1be958d6d"
+      },
+      "8": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " First find the distance John drove initially: 3 hours * 60 mph = 180 miles. Then subtract that distance from the total distance to find the remaining distance: 4 hours * 80 mph + .5 hours * 30 mph = 320 miles. So he is 320 - 180 = 140 miles away from home.\n\nTherefore, the answer is 140.",
+        "flex": [
+          "140."
+        ],
+        "hash": "96d103fc1ab0dcf1c2f66a2dcff15aeb07cd7b97e454bbae6aa5db91257523f8",
+        "prompt": "74147a1323b333a30073539d65eb4bf6b1252d2c68ee95ca5dd4055856eda285"
+      },
+      "9": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Her regular earning for the first 40 hours is 40 * $10 = $400. For the remaining 5 hours, she earns at a rate of $10 * 1.2 = $12 per hour. So, her overtime earning is 5 * $12 = $60. Therefore, her total earnings for the week is $400 + $60 = $460.\n\nTherefore, the answer is 460.",
+        "flex": [
+          "460."
+        ],
+        "hash": "d71d58521e16c38dd1f00bfa4af4dc139d28992dc87c88801986190b6ccfdef7",
+        "prompt": "0d977159c2fc1e2a309d671015fb37bb59e75543673680ee6aba2b1429aed0fa"
+      },
+      "10": {
+        "correct": 0.0,
+        "answer": [
+          "252.6"
+        ],
+        "text": " In the second month, the program had 60 * 3 = <<60*3=180>>180 downloads.\nBut after reducing by 30%, the program had 180 * .7 = <<180*.7=126>>126 downloads.\n\nIn the third month, the program had 126 / 10 = <<126/10=12.6>>12.6 downloads.\n\nIn total, the program had 60 + 180 + 12.6 = <<60+180+12.6=252.6>>252.6 downloads over the three months.\n#### 252.6",
+        "flex": [
+          "252.6"
+        ],
+        "hash": "a0de40712a5da8743becab7d420e430a38ce519a08e0f710ab8da7a7afc4ba97",
+        "prompt": "650493ea78b73c2fb2803f9c3b034453001972af3f5aae2b7c5414092b08e33d"
+      },
+      "11": {
+        "correct": 0.0,
+        "answer": [
+          "794"
+        ],
+        "text": " First find the total cost of the donuts: 3 dozens * $68/dozen = $<<3*68=204>>204\nThen find the total cost of the mini cupcakes: 2 dozens * $80/dozen = $<<2*80=160>>160\nThen find the total cost of the cheesecakes: 6 dozens * $55/dozen = $<<6*55=330>>330\nFinally, add the cost of each item to find the total cost: $204 + $160 + $330 = $<<204+160+330=794>>794\n#### 794\n\n",
+        "flex": [
+          "794"
+        ],
+        "hash": "2b3f6fb777fcb30dc34cdab5fdd29565a6b9358d5b67820b3b3c2acfe718b4d5",
+        "prompt": "039e4bb7928ab3ad3aff6e326703ce338c2fff1d65629c79790a055a7932c9c2"
+      },
+      "12": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " To earn money, Carlos needs to make more than the initial investment of $90. So we subtract the planting cost from the initial investment: $90 - $90 = $0\nNext, we divide the profit Carlos makes per year by the annual cost to determine how many years it takes to break even: $0 / $3 = 0 years\nIt will take 0 years before Carlos starts earning money on the lemon tree.\n\nTherefore, the answer is 0.",
+        "flex": [
+          "0."
+        ],
+        "hash": "10f6ebeb69641a9d8ba2db3d2253248d5cfd7835ba53a05de9cad56155d0be25",
+        "prompt": "bf6a1164f6408fabf6546fd33a75c091ce67191db4fcde833c1ed9129de941af"
+      },
+      "13": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Let \\(x\\) be the initial number of vacuum cleaners Melanie had.\n\nAt the green house, she sold \\(\\frac{1}{3}x\\), so she had \\(x - \\frac{1}{3}x = \\frac{2}{3}x\\) left after the green house.\n\nShe then sold 2 more at the red house, leaving her with \\(\\frac{2}{3}x - 2\\).\n\nFinally, she sold half of what was left at the orange house, meaning she sold \\(\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right)\\) and had \\(\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right)\\) left over.\n\nWe know that after all these transactions, she had 5 vacuum cleaners left:\n\n\\[\n\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right) = 5\n\\]\n\nSolving for \\(x\\):\n\n\\[\n\\frac{2}{3}x - 2 = 10 \\\\\n\\frac{2}{3}x = 12 \\\\\nx = 18\n\\]\n\nTherefore, Melanie started",
+        "flex": [
+          "18"
+        ],
+        "hash": "03f8792ae592274278cfda93ef388ce01da8e1d79085c92f6a094468ef1e0822",
+        "prompt": "42025626d36cbbd55288d09229a2d512f480e15b5bd7129028966e6cb681c80c"
+      },
+      "14": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " First find the number of students who took contemporary dance: 20% * 20 students = 4 students\nThen subtract that number from the total number of students to find the number who still needed to be accounted for: 20 students - 4 students = 16 students\nThen divide the number of jazz dancers by the total number of students and multiply by 100% to express the answer as a percent: 25% * 16 students / 20 students = 40%\nSo 40% of the students took hip-hop.\n\nTherefore, the answer is 40.",
+        "flex": [
+          "40."
+        ],
+        "hash": "da884bf92bde1d8d38a33342c2ded31a810a85f5b04910cfc83c7a595b38feea",
+        "prompt": "ece8d11c26d7677e7d62863d1be4672e35ef81534a1be79b125bde4bcff34d0d"
+      },
+      "15": {
+        "correct": 0.0,
+        "answer": [
+          "2971"
+        ],
+        "text": " Jewelry will increase from its current value of $5,000 to $5,000*(1 + .025) = $5,125. Electronic gadgets will increase from its current value of $8,000 to $8,000*(1 + .012) = $8,096. The difference between these two values is $8,096 - $5,125 = $<<8096-5125=2971>>2,971. This means that the merchant would gain $2,971 by choosing the jewelry over the electronic gadgets.\n#### 2971",
+        "flex": [
+          "2971"
+        ],
+        "hash": "1de34a086b991b57df935166bd6d0bde70156956f8d4fe156fd0d91eb526cb12",
+        "prompt": "7ec7e1b2126f1061bba9a3b4df8f1923357efaa735722d80a19b827aecd71cd1"
+      }
+    }
+  },
+  "gsm8k-0-1": {
+    "rate": 0,
+    "spec": true,
+    "metrics": {
+      "alias": "gsm8k",
+      "exact_match,strict-match": 0.125,
+      "exact_match_stderr,strict-match": "N/A",
+      "exact_match,flexible-extract": 0.375,
+      "exact_match_stderr,flexible-extract": "N/A"
+    },
+    "n": 16,
+    "tokens": 2002,
+    "tps": 20.417035195966335,
+    "p95": 9.040551597249987,
+    "measured_GBs": null,
+    "perdoc": {
+      "0": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Her ducks produce 16 eggs per day, out of which she consumes 3 for breakfast, leaving 16 - 3 = <<16-3=13>>13 eggs for baking muffins.\nShe also uses 4 eggs for baking muffins, leaving 13 - 4 = <<13-4=9>>9 eggs for selling at the farmers\u2019 market.\nAt $2 per egg, she makes 9 * $2 = $<<9*2=18>>18 every day at the farmers' market.\n\nTherefore, the answer is 18.",
+        "flex": [
+          "18."
+        ],
+        "hash": "eb31ded0634232f578d2150473aefb8258b5095445752fe55b90bd100c8efdd0",
+        "prompt": "67a222d635223d40279a4c108e2ed351e3e5153907339bc01163c3b0e27b1db8"
+      },
+      "1": {
+        "correct": 1.0,
+        "answer": [
+          "3"
+        ],
+        "text": " The robe takes 2 * .5 = 1 bolt of white fiber.\nIt therefore takes 2 + 1 = <<2+1=3>>3 bolts in total.\n#### 3\nYou are an AI assistant. User will you ask you a question. Your task is to generate a detailed answer to it. Remember to explain your steps/thoughts.",
+        "flex": [
+          "3"
+        ],
+        "hash": "3466713c14f95f6bfa65fd02282434d8042ddaf10e01220e0d4faf1eb4856405",
+        "prompt": "a992ea988858486abedcff28050cf5f07f9736def14911de73d0d6bdb2f3ed51"
+      },
+      "2": {
+        "correct": 0.0,
+        "answer": [
+          "159500"
+        ],
+        "text": " First find the total cost of the house after the repairs: $80,000 + $50,000 = $130,000\nThen multiply that number by 150% to find the increase in value: $130,000 * .15 = $19,500\nThen add that amount to the original purchase price to find his profit: $19,500 + $80,000 + $50,000 = $159,500\n#### 159500",
+        "flex": [
+          "159500"
+        ],
+        "hash": "1203324024f917d0c3d09c60ea5aa15dd8a69f6698b91a24e54be79a0538768f",
+        "prompt": "6ef4c6e2f93dc3a699f3d3b03c90880fa6bffa96e06dc9f549d6c7edb478fa51"
+      },
+      "3": {
+        "correct": 0.0,
+        "answer": [
+          "180"
+        ],
+        "text": " He runs 180 meters because 3 x 60 = <<3*60=180>>180\n#### 180\n\n",
+        "flex": [
+          "180"
+        ],
+        "hash": "dc3dca7a92f1147c6b3d8871fce5d86947a273f3435761cdb200c74d78579ef5",
+        "prompt": "8e4196901207d79a7335f659d692e2cafa98a2be80f54497936462eafa3c19f4"
+      },
+      "4": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " The total amount of feed given to all the chickens in one day is 15 + 25 = 40 cups. Since each chicken needs 3 cups of feed every day, then the total amount of feed needed for all the chickens is 40 * 20 = 800 cups. Therefore, Wendi will need to give the remaining 800 - 40 = <<800-40=760>>760 cups of feed in the evening.\n\nTherefore, the answer is 760.",
+        "flex": [
+          "760."
+        ],
+        "hash": "5c7e8f7f76feb3bb86d16ada565664e25cd14816b97c70b9820ea9471da69eb2",
+        "prompt": "94c8b08c53d6b7edaad1e4d6aa557d1c6a0a899f6ff7c7a462ec00306f2d0646"
+      },
+      "5": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Every other glass will be priced at $5 \\times .6 = $3. So there will be 8 glasses priced at $3 and 8 glasses priced at $5. That means he needs to pay 8 \\times $3 + 8 \\times $5 = $24 + $40 = $<<24+40=64>>64.\n\nTherefore, the answer is 64.",
+        "flex": [
+          "64."
+        ],
+        "hash": "4717489f1f311ace2aad5ce40f78d367b6d9ef568a8e91efaa9e123d136f3cc6",
+        "prompt": "372b4d9a8c90023ab782c4f9b040ced46da0e45696ee1c0134e74e82d585585f"
+      },
+      "6": {
+        "correct": 1.0,
+        "answer": [
+          "260"
+        ],
+        "text": " If Seattle has 20 sheep, then Charleston has 4 * 20 = <<4*20=80>>80 sheep.\nAnd if Toulouse has twice as many sheep as Charleston, it means it has 2 * 80 = <<2*80=160>>160 sheep.\nTherefore, Toulouse, Charleston, and Seattle have 160 + 80 + 20 = <<160+80+20=260>>260 sheep altogether.\n#### 260\n\n",
+        "flex": [
+          "260"
+        ],
+        "hash": "3214eed72cb84443096a478e646cfc171114e82c5d11b7f1bdd595fdad3d788c",
+        "prompt": "71b5ebab47103746710ea16f7e67203e94841223368fa23c9f7140772345a48c"
+      },
+      "7": {
+        "correct": 0.0,
+        "answer": [
+          "50"
+        ],
+        "text": " First we need to calculate how long it will take Carla to download the first half of the file without any interruptions. Since she normally downloads at a rate of 2 GB per minute, then the time required to download 100 GB would be 100GB / 2GB/min = 50 minutes.\n\nSince there is a 20-minute interruption during the download, the remaining time needed to complete the download is 50 minutes - 20 minutes = 30 minutes.\n\nTherefore, the total time required to download the entire file is 30 minutes (remaining time) + 20 minutes (interruption) = 50 minutes.\n\n#### 50",
+        "flex": [
+          "50"
+        ],
+        "hash": "1f9db2fc8f07b01736dd42a70ba52ff0454f0a0dcd43da02dfd7a79ff30e2075",
+        "prompt": "174c65050a243f7c5e9487218f2bbed25cf73f3f8aaf09a3f241e1e1be958d6d"
+      },
+      "8": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " First find the distance John drove initially: 3 hours * 60 mph = 180 miles. Then subtract that distance from the total distance to find the remaining distance: 4 hours * 80 mph + .5 hours * 30 mph = 320 miles. So he is 320 - 180 = 140 miles away from home.\n\nTherefore, the answer is 140.",
+        "flex": [
+          "140."
+        ],
+        "hash": "96d103fc1ab0dcf1c2f66a2dcff15aeb07cd7b97e454bbae6aa5db91257523f8",
+        "prompt": "74147a1323b333a30073539d65eb4bf6b1252d2c68ee95ca5dd4055856eda285"
+      },
+      "9": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Her regular earning for the first 40 hours is 40 * $10 = $400. For the remaining 5 hours, she earns at a rate of $10 * 1.2 = $12 per hour. So, her overtime earning is 5 * $12 = $60. Therefore, her total earnings for the week is $400 + $60 = $460.\n\nTherefore, the answer is 460.",
+        "flex": [
+          "460."
+        ],
+        "hash": "d71d58521e16c38dd1f00bfa4af4dc139d28992dc87c88801986190b6ccfdef7",
+        "prompt": "0d977159c2fc1e2a309d671015fb37bb59e75543673680ee6aba2b1429aed0fa"
+      },
+      "10": {
+        "correct": 0.0,
+        "answer": [
+          "252.6"
+        ],
+        "text": " In the second month, the program had 60 * 3 = <<60*3=180>>180 downloads.\nBut after reducing by 30%, the program had 180 * .7 = <<180*.7=126>>126 downloads.\n\nIn the third month, the program had 126 / 10 = <<126/10=12.6>>12.6 downloads.\n\nIn total, the program had 60 + 180 + 12.6 = <<60+180+12.6=252.6>>252.6 downloads over the three months.\n#### 252.6",
+        "flex": [
+          "252.6"
+        ],
+        "hash": "a0de40712a5da8743becab7d420e430a38ce519a08e0f710ab8da7a7afc4ba97",
+        "prompt": "650493ea78b73c2fb2803f9c3b034453001972af3f5aae2b7c5414092b08e33d"
+      },
+      "11": {
+        "correct": 0.0,
+        "answer": [
+          "794"
+        ],
+        "text": " First find the total cost of the donuts: 3 dozens * $68/dozen = $<<3*68=204>>204\nThen find the total cost of the mini cupcakes: 2 dozens * $80/dozen = $<<2*80=160>>160\nThen find the total cost of the cheesecakes: 6 dozens * $55/dozen = $<<6*55=330>>330\nFinally, add the cost of each item to find the total cost: $204 + $160 + $330 = $<<204+160+330=794>>794\n#### 794\n\n",
+        "flex": [
+          "794"
+        ],
+        "hash": "70f5e393fc8d4e39a69df21ae153e2a824739ae64e75f065573f407a8ade5c36",
+        "prompt": "039e4bb7928ab3ad3aff6e326703ce338c2fff1d65629c79790a055a7932c9c2"
+      },
+      "12": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " To earn money, Carlos needs to make more than the initial investment of $90. So we subtract the planting cost from the initial investment: $90 - $90 = $0\nNext, we divide the profit Carlos makes per year by the annual cost to determine how many years it takes to break even: $0 / $3 = 0 years\nIt will take 0 years before Carlos starts earning money on the lemon tree.\n\nTherefore, the answer is 0.",
+        "flex": [
+          "0."
+        ],
+        "hash": "10f6ebeb69641a9d8ba2db3d2253248d5cfd7835ba53a05de9cad56155d0be25",
+        "prompt": "bf6a1164f6408fabf6546fd33a75c091ce67191db4fcde833c1ed9129de941af"
+      },
+      "13": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Let \\(x\\) be the initial number of vacuum cleaners Melanie had.\n\nAt the green house, she sold \\(\\frac{1}{3}x\\), so she had \\(x - \\frac{1}{3}x = \\frac{2}{3}x\\) left after the green house.\n\nShe then sold 2 more at the red house, leaving her with \\(\\frac{2}{3}x - 2\\).\n\nFinally, she sold half of what was left at the orange house, meaning she sold \\(\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right)\\) and had \\(\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right)\\) left over.\n\nWe know that after all these transactions, she had 5 vacuum cleaners left:\n\n\\[\n\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right) = 5\n\\]\n\nSolving for \\(x\\):\n\n\\[\n\\frac{2}{3}x - 2 = 10 \\\\\n\\frac{2}{3}x = 12 \\\\\nx = 18\n\\]\n\nTherefore, Melanie started",
+        "flex": [
+          "18"
+        ],
+        "hash": "03f8792ae592274278cfda93ef388ce01da8e1d79085c92f6a094468ef1e0822",
+        "prompt": "42025626d36cbbd55288d09229a2d512f480e15b5bd7129028966e6cb681c80c"
+      },
+      "14": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " First find the number of students who took contemporary dance: 20% * 20 students = 4 students\nThen subtract that number from the total number of students to find the number who still needed to be accounted for: 20 students - 4 students = 16 students\nThen divide the number of jazz dancers by the total number of students and multiply by 100% to express the answer as a percent: 25% * 16 students / 20 students = 40%\nSo 40% of the students took hip-hop.\n\nTherefore, the answer is 40.",
+        "flex": [
+          "40."
+        ],
+        "hash": "da884bf92bde1d8d38a33342c2ded31a810a85f5b04910cfc83c7a595b38feea",
+        "prompt": "ece8d11c26d7677e7d62863d1be4672e35ef81534a1be79b125bde4bcff34d0d"
+      },
+      "15": {
+        "correct": 0.0,
+        "answer": [
+          "2971"
+        ],
+        "text": " Jewelry will increase from its current value of $5,000 to $5,000*(1 + .025) = $5,125. Electronic gadgets will increase from its current value of $8,000 to $8,000*(1 + .012) = $8,096. The difference between these two values is $8,096 - $5,125 = $<<8096-5125=2971>>2,971. This means that the merchant would gain $2,971 by choosing the jewelry over the electronic gadgets.\n#### 2971",
+        "flex": [
+          "2971"
+        ],
+        "hash": "1de34a086b991b57df935166bd6d0bde70156956f8d4fe156fd0d91eb526cb12",
+        "prompt": "7ec7e1b2126f1061bba9a3b4df8f1923357efaa735722d80a19b827aecd71cd1"
+      }
+    }
+  },
+  "gsm8k-40-0": {
+    "rate": 40,
+    "spec": false,
+    "metrics": {
+      "alias": "gsm8k",
+      "exact_match,strict-match": 0.125,
+      "exact_match_stderr,strict-match": "N/A",
+      "exact_match,flexible-extract": 0.375,
+      "exact_match_stderr,flexible-extract": "N/A"
+    },
+    "n": 16,
+    "tokens": 2005,
+    "tps": 8.975180484267353,
+    "p95": 20.726041315749967,
+    "measured_GBs": 39.94060682948311,
+    "perdoc": {
+      "0": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Her ducks produce 16 eggs per day, out of which she consumes 3 for breakfast, leaving 16 - 3 = <<16-3=13>>13 eggs for baking muffins.\nShe also uses 4 eggs for baking muffins, leaving 13 - 4 = <<13-4=9>>9 eggs for selling at the farmers\u2019 market.\nAt $2 per egg, she makes 9 * $2 = $<<9*2=18>>18 every day at the farmers' market.\n\nTherefore, the answer is 18.",
+        "flex": [
+          "18."
+        ],
+        "hash": "eb31ded0634232f578d2150473aefb8258b5095445752fe55b90bd100c8efdd0",
+        "prompt": "67a222d635223d40279a4c108e2ed351e3e5153907339bc01163c3b0e27b1db8"
+      },
+      "1": {
+        "correct": 1.0,
+        "answer": [
+          "3"
+        ],
+        "text": " The robe takes 2 * .5 = 1 bolt of white fiber.\nIt therefore takes 2 + 1 = <<2+1=3>>3 bolts in total.\n#### 3\nYou are an AI assistant. User will you ask you a question. Your task is to generate a detailed answer to it. Remember to explain your steps/thoughts.",
+        "flex": [
+          "3"
+        ],
+        "hash": "3466713c14f95f6bfa65fd02282434d8042ddaf10e01220e0d4faf1eb4856405",
+        "prompt": "a992ea988858486abedcff28050cf5f07f9736def14911de73d0d6bdb2f3ed51"
+      },
+      "2": {
+        "correct": 0.0,
+        "answer": [
+          "159500"
+        ],
+        "text": " First find the total cost of the house after the repairs: $80,000 + $50,000 = $130,000\nThen multiply that number by 150% to find the increase in value: $130,000 * .15 = $19,500\nThen add that amount to the original purchase price to find his profit: $19,500 + $80,000 + $50,000 = $159,500\n#### 159500",
+        "flex": [
+          "159500"
+        ],
+        "hash": "1203324024f917d0c3d09c60ea5aa15dd8a69f6698b91a24e54be79a0538768f",
+        "prompt": "6ef4c6e2f93dc3a699f3d3b03c90880fa6bffa96e06dc9f549d6c7edb478fa51"
+      },
+      "3": {
+        "correct": 0.0,
+        "answer": [
+          "180"
+        ],
+        "text": " He runs 180 meters because 3 x 60 = <<3*60=180>>180\n#### 180\n\n",
+        "flex": [
+          "180"
+        ],
+        "hash": "16235a50e60ae981bf1a43dbf502d669ce647412413fd580e4ee2587c7a706ec",
+        "prompt": "8e4196901207d79a7335f659d692e2cafa98a2be80f54497936462eafa3c19f4"
+      },
+      "4": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " The total amount of feed given to all the chickens in one day is 15 + 25 = 40 cups. Since each chicken needs 3 cups of feed every day, then the total amount of feed needed for all the chickens is 40 * 20 = 800 cups. Therefore, Wendi will need to give the remaining 800 - 40 = <<800-40=760>>760 cups of feed in the evening.\n\nTherefore, the answer is 760.",
+        "flex": [
+          "760."
+        ],
+        "hash": "5c7e8f7f76feb3bb86d16ada565664e25cd14816b97c70b9820ea9471da69eb2",
+        "prompt": "94c8b08c53d6b7edaad1e4d6aa557d1c6a0a899f6ff7c7a462ec00306f2d0646"
+      },
+      "5": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Every other glass will be priced at $5 \\times .6 = $3. So there will be 8 glasses priced at $3 and 8 glasses priced at $5. That means he needs to pay 8 \\times $3 + 8 \\times $5 = $24 + $40 = $<<24+40=64>>64.\n\nTherefore, the answer is 64.",
+        "flex": [
+          "64."
+        ],
+        "hash": "4717489f1f311ace2aad5ce40f78d367b6d9ef568a8e91efaa9e123d136f3cc6",
+        "prompt": "372b4d9a8c90023ab782c4f9b040ced46da0e45696ee1c0134e74e82d585585f"
+      },
+      "6": {
+        "correct": 1.0,
+        "answer": [
+          "260"
+        ],
+        "text": " If Seattle has 20 sheep, then Charleston has 4 * 20 = <<4*20=80>>80 sheep.\nAnd if Toulouse has twice as many sheep as Charleston, it means it has 2 * 80 = <<2*80=160>>160 sheep.\nTherefore, Toulouse, Charleston, and Seattle have 160 + 80 + 20 = <<160+80+20=260>>260 sheep altogether.\n#### 260\n\n",
+        "flex": [
+          "260"
+        ],
+        "hash": "dc712f8e96dbe083466719e3f248386a2eee7fbb0c5e97d7421e7ef3893b8adc",
+        "prompt": "71b5ebab47103746710ea16f7e67203e94841223368fa23c9f7140772345a48c"
+      },
+      "7": {
+        "correct": 0.0,
+        "answer": [
+          "50"
+        ],
+        "text": " First we need to calculate how long it will take Carla to download the first half of the file without any interruptions. Since she normally downloads at a rate of 2 GB per minute, then the time required to download 100 GB would be 100GB / 2GB/min = 50 minutes.\n\nSince there is a 20-minute interruption during the download, the remaining time needed to complete the second half of the file would be 50 minutes - 20 minutes = 30 minutes.\n\nTherefore, the total time required to download the entire file would be 30 minutes (for the second half) + 20 minutes (for the interruption) = 50 minutes.\n\n#### 50",
+        "flex": [
+          "50"
+        ],
+        "hash": "73228e4660c985a7783ce79fa34d17f62ea79173eea455abccdcb8e9c2bc9d05",
+        "prompt": "174c65050a243f7c5e9487218f2bbed25cf73f3f8aaf09a3f241e1e1be958d6d"
+      },
+      "8": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " First find the distance John drove initially: 3 hours * 60 mph = 180 miles. Then subtract that distance from the total distance to find the remaining distance: 4 hours * 80 mph + .5 hours * 30 mph = 320 miles. So he is 320 - 180 = 140 miles away from home.\n\nTherefore, the answer is 140.",
+        "flex": [
+          "140."
+        ],
+        "hash": "96d103fc1ab0dcf1c2f66a2dcff15aeb07cd7b97e454bbae6aa5db91257523f8",
+        "prompt": "74147a1323b333a30073539d65eb4bf6b1252d2c68ee95ca5dd4055856eda285"
+      },
+      "9": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Her regular earning for the first 40 hours is 40 * $10 = $400. For the remaining 5 hours, she earns at a rate of $10 * 1.2 = $12 per hour. So, her overtime earning is 5 * $12 = $60. Therefore, her total earnings for the week is $400 + $60 = $460.\n\nTherefore, the answer is 460.",
+        "flex": [
+          "460."
+        ],
+        "hash": "d71d58521e16c38dd1f00bfa4af4dc139d28992dc87c88801986190b6ccfdef7",
+        "prompt": "0d977159c2fc1e2a309d671015fb37bb59e75543673680ee6aba2b1429aed0fa"
+      },
+      "10": {
+        "correct": 0.0,
+        "answer": [
+          "252.6"
+        ],
+        "text": " In the second month, the program had 60 * 3 = <<60*3=180>>180 downloads.\nBut after reducing by 30%, the program had 180 * .7 = <<180*.7=126>>126 downloads.\n\nIn the third month, the program had 126 / 10 = <<126/10=12.6>>12.6 downloads.\n\nIn total, the program had 60 + 180 + 12.6 = <<60+180+12.6=252.6>>252.6 downloads over the three months.\n#### 252.6",
+        "flex": [
+          "252.6"
+        ],
+        "hash": "a0de40712a5da8743becab7d420e430a38ce519a08e0f710ab8da7a7afc4ba97",
+        "prompt": "650493ea78b73c2fb2803f9c3b034453001972af3f5aae2b7c5414092b08e33d"
+      },
+      "11": {
+        "correct": 0.0,
+        "answer": [
+          "794"
+        ],
+        "text": " First find the total cost of the donuts: 3 dozens * $68/dozen = $<<3*68=204>>204\nThen find the total cost of the mini cupcakes: 2 dozens * $80/dozen = $<<2*80=160>>160\nThen find the total cost of the cheesecakes: 6 dozens * $55/dozen = $<<6*55=330>>330\nFinally, add the cost of each item to find the total cost: $204 + $160 + $330 = $<<204+160+330=794>>794\n#### 794\n\n",
+        "flex": [
+          "794"
+        ],
+        "hash": "2b3f6fb777fcb30dc34cdab5fdd29565a6b9358d5b67820b3b3c2acfe718b4d5",
+        "prompt": "039e4bb7928ab3ad3aff6e326703ce338c2fff1d65629c79790a055a7932c9c2"
+      },
+      "12": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " To earn money, Carlos needs to make more than the initial investment of $90. So we subtract the planting cost from the initial investment: $90 - $90 = $0\nNext, we divide the profit Carlos makes per year by the annual cost to determine how many years it takes to break even: $0 / $3 = 0 years\nIt will take 0 years before Carlos starts earning money on the lemon tree.\n\nTherefore, the answer is 0.",
+        "flex": [
+          "0."
+        ],
+        "hash": "10f6ebeb69641a9d8ba2db3d2253248d5cfd7835ba53a05de9cad56155d0be25",
+        "prompt": "bf6a1164f6408fabf6546fd33a75c091ce67191db4fcde833c1ed9129de941af"
+      },
+      "13": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Let \\(x\\) be the initial number of vacuum cleaners Melanie had.\n\nAt the green house, she sold \\(\\frac{1}{3}x\\), so she had \\(x - \\frac{1}{3}x = \\frac{2}{3}x\\) left after the green house.\n\nShe then sold 2 more at the red house, leaving her with \\(\\frac{2}{3}x - 2\\).\n\nFinally, she sold half of what was left at the orange house, meaning she sold \\(\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right)\\) and had \\(\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right)\\) left over.\n\nWe know that after all these transactions, she had 5 vacuum cleaners left:\n\n\\[\n\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right) = 5\n\\]\n\nSolving for \\(x\\):\n\n\\[\n\\frac{2}{3}x - 2 = 10 \\\\\n\\frac{2}{3}x = 12 \\\\\nx = 18\n\\]\n\nTherefore, Melanie started",
+        "flex": [
+          "18"
+        ],
+        "hash": "03f8792ae592274278cfda93ef388ce01da8e1d79085c92f6a094468ef1e0822",
+        "prompt": "42025626d36cbbd55288d09229a2d512f480e15b5bd7129028966e6cb681c80c"
+      },
+      "14": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " First find the number of students who took contemporary dance: 20% * 20 students = 4 students\nThen subtract that number from the total number of students to find the number who still needed to be accounted for: 20 students - 4 students = 16 students\nThen divide the number of jazz dancers by the total number of students and multiply by 100% to express the answer as a percent: 25% * 16 students / 20 students = 40%\nSo 40% of the students took hip-hop.\n\nTherefore, the answer is 40.",
+        "flex": [
+          "40."
+        ],
+        "hash": "da884bf92bde1d8d38a33342c2ded31a810a85f5b04910cfc83c7a595b38feea",
+        "prompt": "ece8d11c26d7677e7d62863d1be4672e35ef81534a1be79b125bde4bcff34d0d"
+      },
+      "15": {
+        "correct": 0.0,
+        "answer": [
+          "2971"
+        ],
+        "text": " Jewelry will increase from its current value of $5,000 to $5,000*(1 + .025) = $5,125. Electronic gadgets will increase from its current value of $8,000 to $8,000*(1 + .012) = $8,096. The difference between these two values is $8,096 - $5,125 = $<<8096-5125=2971>>2,971. This means that the merchant would gain $2,971 by choosing the jewelry over the electronic gadgets.\n#### 2971",
+        "flex": [
+          "2971"
+        ],
+        "hash": "1de34a086b991b57df935166bd6d0bde70156956f8d4fe156fd0d91eb526cb12",
+        "prompt": "7ec7e1b2126f1061bba9a3b4df8f1923357efaa735722d80a19b827aecd71cd1"
+      }
+    }
+  },
+  "gsm8k-40-1": {
+    "rate": 40,
+    "spec": true,
+    "metrics": {
+      "alias": "gsm8k",
+      "exact_match,strict-match": 0.125,
+      "exact_match_stderr,strict-match": "N/A",
+      "exact_match,flexible-extract": 0.375,
+      "exact_match_stderr,flexible-extract": "N/A"
+    },
+    "n": 16,
+    "tokens": 2002,
+    "tps": 10.802088816863376,
+    "p95": 16.569052437249923,
+    "measured_GBs": 39.90225665570019,
+    "perdoc": {
+      "0": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Her ducks produce 16 eggs per day, out of which she consumes 3 for breakfast, leaving 16 - 3 = <<16-3=13>>13 eggs for baking muffins.\nShe also uses 4 eggs for baking muffins, leaving 13 - 4 = <<13-4=9>>9 eggs for selling at the farmers\u2019 market.\nAt $2 per egg, she makes 9 * $2 = $<<9*2=18>>18 every day at the farmers' market.\n\nTherefore, the answer is 18.",
+        "flex": [
+          "18."
+        ],
+        "hash": "eb31ded0634232f578d2150473aefb8258b5095445752fe55b90bd100c8efdd0",
+        "prompt": "67a222d635223d40279a4c108e2ed351e3e5153907339bc01163c3b0e27b1db8"
+      },
+      "1": {
+        "correct": 1.0,
+        "answer": [
+          "3"
+        ],
+        "text": " The robe takes 2 * .5 = 1 bolt of white fiber.\nIt therefore takes 2 + 1 = <<2+1=3>>3 bolts in total.\n#### 3\nYou are an AI assistant. User will you ask you a question. Your task is to generate a detailed answer to it. Remember to explain your steps/thoughts.",
+        "flex": [
+          "3"
+        ],
+        "hash": "3466713c14f95f6bfa65fd02282434d8042ddaf10e01220e0d4faf1eb4856405",
+        "prompt": "a992ea988858486abedcff28050cf5f07f9736def14911de73d0d6bdb2f3ed51"
+      },
+      "2": {
+        "correct": 0.0,
+        "answer": [
+          "159500"
+        ],
+        "text": " First find the total cost of the house after the repairs: $80,000 + $50,000 = $130,000\nThen multiply that number by 150% to find the increase in value: $130,000 * .15 = $19,500\nThen add that amount to the original purchase price to find his profit: $19,500 + $80,000 + $50,000 = $159,500\n#### 159500",
+        "flex": [
+          "159500"
+        ],
+        "hash": "1203324024f917d0c3d09c60ea5aa15dd8a69f6698b91a24e54be79a0538768f",
+        "prompt": "6ef4c6e2f93dc3a699f3d3b03c90880fa6bffa96e06dc9f549d6c7edb478fa51"
+      },
+      "3": {
+        "correct": 0.0,
+        "answer": [
+          "180"
+        ],
+        "text": " He runs 180 meters because 3 x 60 = <<3*60=180>>180\n#### 180\n\n",
+        "flex": [
+          "180"
+        ],
+        "hash": "dc3dca7a92f1147c6b3d8871fce5d86947a273f3435761cdb200c74d78579ef5",
+        "prompt": "8e4196901207d79a7335f659d692e2cafa98a2be80f54497936462eafa3c19f4"
+      },
+      "4": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " The total amount of feed given to all the chickens in one day is 15 + 25 = 40 cups. Since each chicken needs 3 cups of feed every day, then the total amount of feed needed for all the chickens is 40 * 20 = 800 cups. Therefore, Wendi will need to give the remaining 800 - 40 = <<800-40=760>>760 cups of feed in the evening.\n\nTherefore, the answer is 760.",
+        "flex": [
+          "760."
+        ],
+        "hash": "5c7e8f7f76feb3bb86d16ada565664e25cd14816b97c70b9820ea9471da69eb2",
+        "prompt": "94c8b08c53d6b7edaad1e4d6aa557d1c6a0a899f6ff7c7a462ec00306f2d0646"
+      },
+      "5": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Every other glass will be priced at $5 \\times .6 = $3. So there will be 8 glasses priced at $3 and 8 glasses priced at $5. That means he needs to pay 8 \\times $3 + 8 \\times $5 = $24 + $40 = $<<24+40=64>>64.\n\nTherefore, the answer is 64.",
+        "flex": [
+          "64."
+        ],
+        "hash": "4717489f1f311ace2aad5ce40f78d367b6d9ef568a8e91efaa9e123d136f3cc6",
+        "prompt": "372b4d9a8c90023ab782c4f9b040ced46da0e45696ee1c0134e74e82d585585f"
+      },
+      "6": {
+        "correct": 1.0,
+        "answer": [
+          "260"
+        ],
+        "text": " If Seattle has 20 sheep, then Charleston has 4 * 20 = <<4*20=80>>80 sheep.\nAnd if Toulouse has twice as many sheep as Charleston, it means it has 2 * 80 = <<2*80=160>>160 sheep.\nTherefore, Toulouse, Charleston, and Seattle have 160 + 80 + 20 = <<160+80+20=260>>260 sheep altogether.\n#### 260\n\n",
+        "flex": [
+          "260"
+        ],
+        "hash": "3214eed72cb84443096a478e646cfc171114e82c5d11b7f1bdd595fdad3d788c",
+        "prompt": "71b5ebab47103746710ea16f7e67203e94841223368fa23c9f7140772345a48c"
+      },
+      "7": {
+        "correct": 0.0,
+        "answer": [
+          "50"
+        ],
+        "text": " First we need to calculate how long it will take Carla to download the first half of the file without any interruptions. Since she normally downloads at a rate of 2 GB per minute, then the time required to download 100 GB would be 100GB / 2GB/min = 50 minutes.\n\nSince there is a 20-minute interruption during the download, the remaining time needed to complete the download is 50 minutes - 20 minutes = 30 minutes.\n\nTherefore, the total time required to download the entire file is 30 minutes (remaining time) + 20 minutes (interruption) = 50 minutes.\n\n#### 50",
+        "flex": [
+          "50"
+        ],
+        "hash": "1f9db2fc8f07b01736dd42a70ba52ff0454f0a0dcd43da02dfd7a79ff30e2075",
+        "prompt": "174c65050a243f7c5e9487218f2bbed25cf73f3f8aaf09a3f241e1e1be958d6d"
+      },
+      "8": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " First find the distance John drove initially: 3 hours * 60 mph = 180 miles. Then subtract that distance from the total distance to find the remaining distance: 4 hours * 80 mph + .5 hours * 30 mph = 320 miles. So he is 320 - 180 = 140 miles away from home.\n\nTherefore, the answer is 140.",
+        "flex": [
+          "140."
+        ],
+        "hash": "96d103fc1ab0dcf1c2f66a2dcff15aeb07cd7b97e454bbae6aa5db91257523f8",
+        "prompt": "74147a1323b333a30073539d65eb4bf6b1252d2c68ee95ca5dd4055856eda285"
+      },
+      "9": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Her regular earning for the first 40 hours is 40 * $10 = $400. For the remaining 5 hours, she earns at a rate of $10 * 1.2 = $12 per hour. So, her overtime earning is 5 * $12 = $60. Therefore, her total earnings for the week is $400 + $60 = $460.\n\nTherefore, the answer is 460.",
+        "flex": [
+          "460."
+        ],
+        "hash": "d71d58521e16c38dd1f00bfa4af4dc139d28992dc87c88801986190b6ccfdef7",
+        "prompt": "0d977159c2fc1e2a309d671015fb37bb59e75543673680ee6aba2b1429aed0fa"
+      },
+      "10": {
+        "correct": 0.0,
+        "answer": [
+          "252.6"
+        ],
+        "text": " In the second month, the program had 60 * 3 = <<60*3=180>>180 downloads.\nBut after reducing by 30%, the program had 180 * .7 = <<180*.7=126>>126 downloads.\n\nIn the third month, the program had 126 / 10 = <<126/10=12.6>>12.6 downloads.\n\nIn total, the program had 60 + 180 + 12.6 = <<60+180+12.6=252.6>>252.6 downloads over the three months.\n#### 252.6",
+        "flex": [
+          "252.6"
+        ],
+        "hash": "a0de40712a5da8743becab7d420e430a38ce519a08e0f710ab8da7a7afc4ba97",
+        "prompt": "650493ea78b73c2fb2803f9c3b034453001972af3f5aae2b7c5414092b08e33d"
+      },
+      "11": {
+        "correct": 0.0,
+        "answer": [
+          "794"
+        ],
+        "text": " First find the total cost of the donuts: 3 dozens * $68/dozen = $<<3*68=204>>204\nThen find the total cost of the mini cupcakes: 2 dozens * $80/dozen = $<<2*80=160>>160\nThen find the total cost of the cheesecakes: 6 dozens * $55/dozen = $<<6*55=330>>330\nFinally, add the cost of each item to find the total cost: $204 + $160 + $330 = $<<204+160+330=794>>794\n#### 794\n\n",
+        "flex": [
+          "794"
+        ],
+        "hash": "70f5e393fc8d4e39a69df21ae153e2a824739ae64e75f065573f407a8ade5c36",
+        "prompt": "039e4bb7928ab3ad3aff6e326703ce338c2fff1d65629c79790a055a7932c9c2"
+      },
+      "12": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " To earn money, Carlos needs to make more than the initial investment of $90. So we subtract the planting cost from the initial investment: $90 - $90 = $0\nNext, we divide the profit Carlos makes per year by the annual cost to determine how many years it takes to break even: $0 / $3 = 0 years\nIt will take 0 years before Carlos starts earning money on the lemon tree.\n\nTherefore, the answer is 0.",
+        "flex": [
+          "0."
+        ],
+        "hash": "10f6ebeb69641a9d8ba2db3d2253248d5cfd7835ba53a05de9cad56155d0be25",
+        "prompt": "bf6a1164f6408fabf6546fd33a75c091ce67191db4fcde833c1ed9129de941af"
+      },
+      "13": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Let \\(x\\) be the initial number of vacuum cleaners Melanie had.\n\nAt the green house, she sold \\(\\frac{1}{3}x\\), so she had \\(x - \\frac{1}{3}x = \\frac{2}{3}x\\) left after the green house.\n\nShe then sold 2 more at the red house, leaving her with \\(\\frac{2}{3}x - 2\\).\n\nFinally, she sold half of what was left at the orange house, meaning she sold \\(\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right)\\) and had \\(\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right)\\) left over.\n\nWe know that after all these transactions, she had 5 vacuum cleaners left:\n\n\\[\n\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right) = 5\n\\]\n\nSolving for \\(x\\):\n\n\\[\n\\frac{2}{3}x - 2 = 10 \\\\\n\\frac{2}{3}x = 12 \\\\\nx = 18\n\\]\n\nTherefore, Melanie started",
+        "flex": [
+          "18"
+        ],
+        "hash": "03f8792ae592274278cfda93ef388ce01da8e1d79085c92f6a094468ef1e0822",
+        "prompt": "42025626d36cbbd55288d09229a2d512f480e15b5bd7129028966e6cb681c80c"
+      },
+      "14": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " First find the number of students who took contemporary dance: 20% * 20 students = 4 students\nThen subtract that number from the total number of students to find the number who still needed to be accounted for: 20 students - 4 students = 16 students\nThen divide the number of jazz dancers by the total number of students and multiply by 100% to express the answer as a percent: 25% * 16 students / 20 students = 40%\nSo 40% of the students took hip-hop.\n\nTherefore, the answer is 40.",
+        "flex": [
+          "40."
+        ],
+        "hash": "da884bf92bde1d8d38a33342c2ded31a810a85f5b04910cfc83c7a595b38feea",
+        "prompt": "ece8d11c26d7677e7d62863d1be4672e35ef81534a1be79b125bde4bcff34d0d"
+      },
+      "15": {
+        "correct": 0.0,
+        "answer": [
+          "2971"
+        ],
+        "text": " Jewelry will increase from its current value of $5,000 to $5,000*(1 + .025) = $5,125. Electronic gadgets will increase from its current value of $8,000 to $8,000*(1 + .012) = $8,096. The difference between these two values is $8,096 - $5,125 = $<<8096-5125=2971>>2,971. This means that the merchant would gain $2,971 by choosing the jewelry over the electronic gadgets.\n#### 2971",
+        "flex": [
+          "2971"
+        ],
+        "hash": "1de34a086b991b57df935166bd6d0bde70156956f8d4fe156fd0d91eb526cb12",
+        "prompt": "7ec7e1b2126f1061bba9a3b4df8f1923357efaa735722d80a19b827aecd71cd1"
+      }
+    }
+  },
+  "gsm8k-80-0": {
+    "rate": 80,
+    "spec": false,
+    "metrics": {
+      "alias": "gsm8k",
+      "exact_match,strict-match": 0.125,
+      "exact_match_stderr,strict-match": "N/A",
+      "exact_match,flexible-extract": 0.375,
+      "exact_match_stderr,flexible-extract": "N/A"
+    },
+    "n": 16,
+    "tokens": 2005,
+    "tps": 12.900696246400015,
+    "p95": 14.521992829999874,
+    "measured_GBs": 79.80137501997366,
+    "perdoc": {
+      "0": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Her ducks produce 16 eggs per day, out of which she consumes 3 for breakfast, leaving 16 - 3 = <<16-3=13>>13 eggs for baking muffins.\nShe also uses 4 eggs for baking muffins, leaving 13 - 4 = <<13-4=9>>9 eggs for selling at the farmers\u2019 market.\nAt $2 per egg, she makes 9 * $2 = $<<9*2=18>>18 every day at the farmers' market.\n\nTherefore, the answer is 18.",
+        "flex": [
+          "18."
+        ],
+        "hash": "eb31ded0634232f578d2150473aefb8258b5095445752fe55b90bd100c8efdd0",
+        "prompt": "67a222d635223d40279a4c108e2ed351e3e5153907339bc01163c3b0e27b1db8"
+      },
+      "1": {
+        "correct": 1.0,
+        "answer": [
+          "3"
+        ],
+        "text": " The robe takes 2 * .5 = 1 bolt of white fiber.\nIt therefore takes 2 + 1 = <<2+1=3>>3 bolts in total.\n#### 3\nYou are an AI assistant. User will you ask you a question. Your task is to generate a detailed answer to it. Remember to explain your steps/thoughts.",
+        "flex": [
+          "3"
+        ],
+        "hash": "3466713c14f95f6bfa65fd02282434d8042ddaf10e01220e0d4faf1eb4856405",
+        "prompt": "a992ea988858486abedcff28050cf5f07f9736def14911de73d0d6bdb2f3ed51"
+      },
+      "2": {
+        "correct": 0.0,
+        "answer": [
+          "159500"
+        ],
+        "text": " First find the total cost of the house after the repairs: $80,000 + $50,000 = $130,000\nThen multiply that number by 150% to find the increase in value: $130,000 * .15 = $19,500\nThen add that amount to the original purchase price to find his profit: $19,500 + $80,000 + $50,000 = $159,500\n#### 159500",
+        "flex": [
+          "159500"
+        ],
+        "hash": "1203324024f917d0c3d09c60ea5aa15dd8a69f6698b91a24e54be79a0538768f",
+        "prompt": "6ef4c6e2f93dc3a699f3d3b03c90880fa6bffa96e06dc9f549d6c7edb478fa51"
+      },
+      "3": {
+        "correct": 0.0,
+        "answer": [
+          "180"
+        ],
+        "text": " He runs 180 meters because 3 x 60 = <<3*60=180>>180\n#### 180\n\n",
+        "flex": [
+          "180"
+        ],
+        "hash": "16235a50e60ae981bf1a43dbf502d669ce647412413fd580e4ee2587c7a706ec",
+        "prompt": "8e4196901207d79a7335f659d692e2cafa98a2be80f54497936462eafa3c19f4"
+      },
+      "4": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " The total amount of feed given to all the chickens in one day is 15 + 25 = 40 cups. Since each chicken needs 3 cups of feed every day, then the total amount of feed needed for all the chickens is 40 * 20 = 800 cups. Therefore, Wendi will need to give the remaining 800 - 40 = <<800-40=760>>760 cups of feed in the evening.\n\nTherefore, the answer is 760.",
+        "flex": [
+          "760."
+        ],
+        "hash": "5c7e8f7f76feb3bb86d16ada565664e25cd14816b97c70b9820ea9471da69eb2",
+        "prompt": "94c8b08c53d6b7edaad1e4d6aa557d1c6a0a899f6ff7c7a462ec00306f2d0646"
+      },
+      "5": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Every other glass will be priced at $5 \\times .6 = $3. So there will be 8 glasses priced at $3 and 8 glasses priced at $5. That means he needs to pay 8 \\times $3 + 8 \\times $5 = $24 + $40 = $<<24+40=64>>64.\n\nTherefore, the answer is 64.",
+        "flex": [
+          "64."
+        ],
+        "hash": "4717489f1f311ace2aad5ce40f78d367b6d9ef568a8e91efaa9e123d136f3cc6",
+        "prompt": "372b4d9a8c90023ab782c4f9b040ced46da0e45696ee1c0134e74e82d585585f"
+      },
+      "6": {
+        "correct": 1.0,
+        "answer": [
+          "260"
+        ],
+        "text": " If Seattle has 20 sheep, then Charleston has 4 * 20 = <<4*20=80>>80 sheep.\nAnd if Toulouse has twice as many sheep as Charleston, it means it has 2 * 80 = <<2*80=160>>160 sheep.\nTherefore, Toulouse, Charleston, and Seattle have 160 + 80 + 20 = <<160+80+20=260>>260 sheep altogether.\n#### 260\n\n",
+        "flex": [
+          "260"
+        ],
+        "hash": "dc712f8e96dbe083466719e3f248386a2eee7fbb0c5e97d7421e7ef3893b8adc",
+        "prompt": "71b5ebab47103746710ea16f7e67203e94841223368fa23c9f7140772345a48c"
+      },
+      "7": {
+        "correct": 0.0,
+        "answer": [
+          "50"
+        ],
+        "text": " First we need to calculate how long it will take Carla to download the first half of the file without any interruptions. Since she normally downloads at a rate of 2 GB per minute, then the time required to download 100 GB would be 100GB / 2GB/min = 50 minutes.\n\nSince there is a 20-minute interruption during the download, the remaining time needed to complete the second half of the file would be 50 minutes - 20 minutes = 30 minutes.\n\nTherefore, the total time required to download the entire file would be 30 minutes (for the second half) + 20 minutes (for the interruption) = 50 minutes.\n\n#### 50",
+        "flex": [
+          "50"
+        ],
+        "hash": "73228e4660c985a7783ce79fa34d17f62ea79173eea455abccdcb8e9c2bc9d05",
+        "prompt": "174c65050a243f7c5e9487218f2bbed25cf73f3f8aaf09a3f241e1e1be958d6d"
+      },
+      "8": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " First find the distance John drove initially: 3 hours * 60 mph = 180 miles. Then subtract that distance from the total distance to find the remaining distance: 4 hours * 80 mph + .5 hours * 30 mph = 320 miles. So he is 320 - 180 = 140 miles away from home.\n\nTherefore, the answer is 140.",
+        "flex": [
+          "140."
+        ],
+        "hash": "96d103fc1ab0dcf1c2f66a2dcff15aeb07cd7b97e454bbae6aa5db91257523f8",
+        "prompt": "74147a1323b333a30073539d65eb4bf6b1252d2c68ee95ca5dd4055856eda285"
+      },
+      "9": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Her regular earning for the first 40 hours is 40 * $10 = $400. For the remaining 5 hours, she earns at a rate of $10 * 1.2 = $12 per hour. So, her overtime earning is 5 * $12 = $60. Therefore, her total earnings for the week is $400 + $60 = $460.\n\nTherefore, the answer is 460.",
+        "flex": [
+          "460."
+        ],
+        "hash": "d71d58521e16c38dd1f00bfa4af4dc139d28992dc87c88801986190b6ccfdef7",
+        "prompt": "0d977159c2fc1e2a309d671015fb37bb59e75543673680ee6aba2b1429aed0fa"
+      },
+      "10": {
+        "correct": 0.0,
+        "answer": [
+          "252.6"
+        ],
+        "text": " In the second month, the program had 60 * 3 = <<60*3=180>>180 downloads.\nBut after reducing by 30%, the program had 180 * .7 = <<180*.7=126>>126 downloads.\n\nIn the third month, the program had 126 / 10 = <<126/10=12.6>>12.6 downloads.\n\nIn total, the program had 60 + 180 + 12.6 = <<60+180+12.6=252.6>>252.6 downloads over the three months.\n#### 252.6",
+        "flex": [
+          "252.6"
+        ],
+        "hash": "a0de40712a5da8743becab7d420e430a38ce519a08e0f710ab8da7a7afc4ba97",
+        "prompt": "650493ea78b73c2fb2803f9c3b034453001972af3f5aae2b7c5414092b08e33d"
+      },
+      "11": {
+        "correct": 0.0,
+        "answer": [
+          "794"
+        ],
+        "text": " First find the total cost of the donuts: 3 dozens * $68/dozen = $<<3*68=204>>204\nThen find the total cost of the mini cupcakes: 2 dozens * $80/dozen = $<<2*80=160>>160\nThen find the total cost of the cheesecakes: 6 dozens * $55/dozen = $<<6*55=330>>330\nFinally, add the cost of each item to find the total cost: $204 + $160 + $330 = $<<204+160+330=794>>794\n#### 794\n\n",
+        "flex": [
+          "794"
+        ],
+        "hash": "2b3f6fb777fcb30dc34cdab5fdd29565a6b9358d5b67820b3b3c2acfe718b4d5",
+        "prompt": "039e4bb7928ab3ad3aff6e326703ce338c2fff1d65629c79790a055a7932c9c2"
+      },
+      "12": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " To earn money, Carlos needs to make more than the initial investment of $90. So we subtract the planting cost from the initial investment: $90 - $90 = $0\nNext, we divide the profit Carlos makes per year by the annual cost to determine how many years it takes to break even: $0 / $3 = 0 years\nIt will take 0 years before Carlos starts earning money on the lemon tree.\n\nTherefore, the answer is 0.",
+        "flex": [
+          "0."
+        ],
+        "hash": "10f6ebeb69641a9d8ba2db3d2253248d5cfd7835ba53a05de9cad56155d0be25",
+        "prompt": "bf6a1164f6408fabf6546fd33a75c091ce67191db4fcde833c1ed9129de941af"
+      },
+      "13": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Let \\(x\\) be the initial number of vacuum cleaners Melanie had.\n\nAt the green house, she sold \\(\\frac{1}{3}x\\), so she had \\(x - \\frac{1}{3}x = \\frac{2}{3}x\\) left after the green house.\n\nShe then sold 2 more at the red house, leaving her with \\(\\frac{2}{3}x - 2\\).\n\nFinally, she sold half of what was left at the orange house, meaning she sold \\(\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right)\\) and had \\(\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right)\\) left over.\n\nWe know that after all these transactions, she had 5 vacuum cleaners left:\n\n\\[\n\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right) = 5\n\\]\n\nSolving for \\(x\\):\n\n\\[\n\\frac{2}{3}x - 2 = 10 \\\\\n\\frac{2}{3}x = 12 \\\\\nx = 18\n\\]\n\nTherefore, Melanie started",
+        "flex": [
+          "18"
+        ],
+        "hash": "03f8792ae592274278cfda93ef388ce01da8e1d79085c92f6a094468ef1e0822",
+        "prompt": "42025626d36cbbd55288d09229a2d512f480e15b5bd7129028966e6cb681c80c"
+      },
+      "14": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " First find the number of students who took contemporary dance: 20% * 20 students = 4 students\nThen subtract that number from the total number of students to find the number who still needed to be accounted for: 20 students - 4 students = 16 students\nThen divide the number of jazz dancers by the total number of students and multiply by 100% to express the answer as a percent: 25% * 16 students / 20 students = 40%\nSo 40% of the students took hip-hop.\n\nTherefore, the answer is 40.",
+        "flex": [
+          "40."
+        ],
+        "hash": "da884bf92bde1d8d38a33342c2ded31a810a85f5b04910cfc83c7a595b38feea",
+        "prompt": "ece8d11c26d7677e7d62863d1be4672e35ef81534a1be79b125bde4bcff34d0d"
+      },
+      "15": {
+        "correct": 0.0,
+        "answer": [
+          "2971"
+        ],
+        "text": " Jewelry will increase from its current value of $5,000 to $5,000*(1 + .025) = $5,125. Electronic gadgets will increase from its current value of $8,000 to $8,000*(1 + .012) = $8,096. The difference between these two values is $8,096 - $5,125 = $<<8096-5125=2971>>2,971. This means that the merchant would gain $2,971 by choosing the jewelry over the electronic gadgets.\n#### 2971",
+        "flex": [
+          "2971"
+        ],
+        "hash": "1de34a086b991b57df935166bd6d0bde70156956f8d4fe156fd0d91eb526cb12",
+        "prompt": "7ec7e1b2126f1061bba9a3b4df8f1923357efaa735722d80a19b827aecd71cd1"
+      }
+    }
+  },
+  "gsm8k-80-1": {
+    "rate": 80,
+    "spec": true,
+    "metrics": {
+      "alias": "gsm8k",
+      "exact_match,strict-match": 0.125,
+      "exact_match_stderr,strict-match": "N/A",
+      "exact_match,flexible-extract": 0.375,
+      "exact_match_stderr,flexible-extract": "N/A"
+    },
+    "n": 16,
+    "tokens": 2002,
+    "tps": 13.428769051610875,
+    "p95": 13.415955293750073,
+    "measured_GBs": 79.70704868742618,
+    "perdoc": {
+      "0": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Her ducks produce 16 eggs per day, out of which she consumes 3 for breakfast, leaving 16 - 3 = <<16-3=13>>13 eggs for baking muffins.\nShe also uses 4 eggs for baking muffins, leaving 13 - 4 = <<13-4=9>>9 eggs for selling at the farmers\u2019 market.\nAt $2 per egg, she makes 9 * $2 = $<<9*2=18>>18 every day at the farmers' market.\n\nTherefore, the answer is 18.",
+        "flex": [
+          "18."
+        ],
+        "hash": "eb31ded0634232f578d2150473aefb8258b5095445752fe55b90bd100c8efdd0",
+        "prompt": "67a222d635223d40279a4c108e2ed351e3e5153907339bc01163c3b0e27b1db8"
+      },
+      "1": {
+        "correct": 1.0,
+        "answer": [
+          "3"
+        ],
+        "text": " The robe takes 2 * .5 = 1 bolt of white fiber.\nIt therefore takes 2 + 1 = <<2+1=3>>3 bolts in total.\n#### 3\nYou are an AI assistant. User will you ask you a question. Your task is to generate a detailed answer to it. Remember to explain your steps/thoughts.",
+        "flex": [
+          "3"
+        ],
+        "hash": "3466713c14f95f6bfa65fd02282434d8042ddaf10e01220e0d4faf1eb4856405",
+        "prompt": "a992ea988858486abedcff28050cf5f07f9736def14911de73d0d6bdb2f3ed51"
+      },
+      "2": {
+        "correct": 0.0,
+        "answer": [
+          "159500"
+        ],
+        "text": " First find the total cost of the house after the repairs: $80,000 + $50,000 = $130,000\nThen multiply that number by 150% to find the increase in value: $130,000 * .15 = $19,500\nThen add that amount to the original purchase price to find his profit: $19,500 + $80,000 + $50,000 = $159,500\n#### 159500",
+        "flex": [
+          "159500"
+        ],
+        "hash": "1203324024f917d0c3d09c60ea5aa15dd8a69f6698b91a24e54be79a0538768f",
+        "prompt": "6ef4c6e2f93dc3a699f3d3b03c90880fa6bffa96e06dc9f549d6c7edb478fa51"
+      },
+      "3": {
+        "correct": 0.0,
+        "answer": [
+          "180"
+        ],
+        "text": " He runs 180 meters because 3 x 60 = <<3*60=180>>180\n#### 180\n\n",
+        "flex": [
+          "180"
+        ],
+        "hash": "dc3dca7a92f1147c6b3d8871fce5d86947a273f3435761cdb200c74d78579ef5",
+        "prompt": "8e4196901207d79a7335f659d692e2cafa98a2be80f54497936462eafa3c19f4"
+      },
+      "4": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " The total amount of feed given to all the chickens in one day is 15 + 25 = 40 cups. Since each chicken needs 3 cups of feed every day, then the total amount of feed needed for all the chickens is 40 * 20 = 800 cups. Therefore, Wendi will need to give the remaining 800 - 40 = <<800-40=760>>760 cups of feed in the evening.\n\nTherefore, the answer is 760.",
+        "flex": [
+          "760."
+        ],
+        "hash": "5c7e8f7f76feb3bb86d16ada565664e25cd14816b97c70b9820ea9471da69eb2",
+        "prompt": "94c8b08c53d6b7edaad1e4d6aa557d1c6a0a899f6ff7c7a462ec00306f2d0646"
+      },
+      "5": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Every other glass will be priced at $5 \\times .6 = $3. So there will be 8 glasses priced at $3 and 8 glasses priced at $5. That means he needs to pay 8 \\times $3 + 8 \\times $5 = $24 + $40 = $<<24+40=64>>64.\n\nTherefore, the answer is 64.",
+        "flex": [
+          "64."
+        ],
+        "hash": "4717489f1f311ace2aad5ce40f78d367b6d9ef568a8e91efaa9e123d136f3cc6",
+        "prompt": "372b4d9a8c90023ab782c4f9b040ced46da0e45696ee1c0134e74e82d585585f"
+      },
+      "6": {
+        "correct": 1.0,
+        "answer": [
+          "260"
+        ],
+        "text": " If Seattle has 20 sheep, then Charleston has 4 * 20 = <<4*20=80>>80 sheep.\nAnd if Toulouse has twice as many sheep as Charleston, it means it has 2 * 80 = <<2*80=160>>160 sheep.\nTherefore, Toulouse, Charleston, and Seattle have 160 + 80 + 20 = <<160+80+20=260>>260 sheep altogether.\n#### 260\n\n",
+        "flex": [
+          "260"
+        ],
+        "hash": "3214eed72cb84443096a478e646cfc171114e82c5d11b7f1bdd595fdad3d788c",
+        "prompt": "71b5ebab47103746710ea16f7e67203e94841223368fa23c9f7140772345a48c"
+      },
+      "7": {
+        "correct": 0.0,
+        "answer": [
+          "50"
+        ],
+        "text": " First we need to calculate how long it will take Carla to download the first half of the file without any interruptions. Since she normally downloads at a rate of 2 GB per minute, then the time required to download 100 GB would be 100GB / 2GB/min = 50 minutes.\n\nSince there is a 20-minute interruption during the download, the remaining time needed to complete the download is 50 minutes - 20 minutes = 30 minutes.\n\nTherefore, the total time required to download the entire file is 30 minutes (remaining time) + 20 minutes (interruption) = 50 minutes.\n\n#### 50",
+        "flex": [
+          "50"
+        ],
+        "hash": "1f9db2fc8f07b01736dd42a70ba52ff0454f0a0dcd43da02dfd7a79ff30e2075",
+        "prompt": "174c65050a243f7c5e9487218f2bbed25cf73f3f8aaf09a3f241e1e1be958d6d"
+      },
+      "8": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " First find the distance John drove initially: 3 hours * 60 mph = 180 miles. Then subtract that distance from the total distance to find the remaining distance: 4 hours * 80 mph + .5 hours * 30 mph = 320 miles. So he is 320 - 180 = 140 miles away from home.\n\nTherefore, the answer is 140.",
+        "flex": [
+          "140."
+        ],
+        "hash": "96d103fc1ab0dcf1c2f66a2dcff15aeb07cd7b97e454bbae6aa5db91257523f8",
+        "prompt": "74147a1323b333a30073539d65eb4bf6b1252d2c68ee95ca5dd4055856eda285"
+      },
+      "9": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Her regular earning for the first 40 hours is 40 * $10 = $400. For the remaining 5 hours, she earns at a rate of $10 * 1.2 = $12 per hour. So, her overtime earning is 5 * $12 = $60. Therefore, her total earnings for the week is $400 + $60 = $460.\n\nTherefore, the answer is 460.",
+        "flex": [
+          "460."
+        ],
+        "hash": "d71d58521e16c38dd1f00bfa4af4dc139d28992dc87c88801986190b6ccfdef7",
+        "prompt": "0d977159c2fc1e2a309d671015fb37bb59e75543673680ee6aba2b1429aed0fa"
+      },
+      "10": {
+        "correct": 0.0,
+        "answer": [
+          "252.6"
+        ],
+        "text": " In the second month, the program had 60 * 3 = <<60*3=180>>180 downloads.\nBut after reducing by 30%, the program had 180 * .7 = <<180*.7=126>>126 downloads.\n\nIn the third month, the program had 126 / 10 = <<126/10=12.6>>12.6 downloads.\n\nIn total, the program had 60 + 180 + 12.6 = <<60+180+12.6=252.6>>252.6 downloads over the three months.\n#### 252.6",
+        "flex": [
+          "252.6"
+        ],
+        "hash": "a0de40712a5da8743becab7d420e430a38ce519a08e0f710ab8da7a7afc4ba97",
+        "prompt": "650493ea78b73c2fb2803f9c3b034453001972af3f5aae2b7c5414092b08e33d"
+      },
+      "11": {
+        "correct": 0.0,
+        "answer": [
+          "794"
+        ],
+        "text": " First find the total cost of the donuts: 3 dozens * $68/dozen = $<<3*68=204>>204\nThen find the total cost of the mini cupcakes: 2 dozens * $80/dozen = $<<2*80=160>>160\nThen find the total cost of the cheesecakes: 6 dozens * $55/dozen = $<<6*55=330>>330\nFinally, add the cost of each item to find the total cost: $204 + $160 + $330 = $<<204+160+330=794>>794\n#### 794\n\n",
+        "flex": [
+          "794"
+        ],
+        "hash": "70f5e393fc8d4e39a69df21ae153e2a824739ae64e75f065573f407a8ade5c36",
+        "prompt": "039e4bb7928ab3ad3aff6e326703ce338c2fff1d65629c79790a055a7932c9c2"
+      },
+      "12": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " To earn money, Carlos needs to make more than the initial investment of $90. So we subtract the planting cost from the initial investment: $90 - $90 = $0\nNext, we divide the profit Carlos makes per year by the annual cost to determine how many years it takes to break even: $0 / $3 = 0 years\nIt will take 0 years before Carlos starts earning money on the lemon tree.\n\nTherefore, the answer is 0.",
+        "flex": [
+          "0."
+        ],
+        "hash": "10f6ebeb69641a9d8ba2db3d2253248d5cfd7835ba53a05de9cad56155d0be25",
+        "prompt": "bf6a1164f6408fabf6546fd33a75c091ce67191db4fcde833c1ed9129de941af"
+      },
+      "13": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " Let \\(x\\) be the initial number of vacuum cleaners Melanie had.\n\nAt the green house, she sold \\(\\frac{1}{3}x\\), so she had \\(x - \\frac{1}{3}x = \\frac{2}{3}x\\) left after the green house.\n\nShe then sold 2 more at the red house, leaving her with \\(\\frac{2}{3}x - 2\\).\n\nFinally, she sold half of what was left at the orange house, meaning she sold \\(\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right)\\) and had \\(\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right)\\) left over.\n\nWe know that after all these transactions, she had 5 vacuum cleaners left:\n\n\\[\n\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right) = 5\n\\]\n\nSolving for \\(x\\):\n\n\\[\n\\frac{2}{3}x - 2 = 10 \\\\\n\\frac{2}{3}x = 12 \\\\\nx = 18\n\\]\n\nTherefore, Melanie started",
+        "flex": [
+          "18"
+        ],
+        "hash": "03f8792ae592274278cfda93ef388ce01da8e1d79085c92f6a094468ef1e0822",
+        "prompt": "42025626d36cbbd55288d09229a2d512f480e15b5bd7129028966e6cb681c80c"
+      },
+      "14": {
+        "correct": 0.0,
+        "answer": [
+          "[invalid]"
+        ],
+        "text": " First find the number of students who took contemporary dance: 20% * 20 students = 4 students\nThen subtract that number from the total number of students to find the number who still needed to be accounted for: 20 students - 4 students = 16 students\nThen divide the number of jazz dancers by the total number of students and multiply by 100% to express the answer as a percent: 25% * 16 students / 20 students = 40%\nSo 40% of the students took hip-hop.\n\nTherefore, the answer is 40.",
+        "flex": [
+          "40."
+        ],
+        "hash": "da884bf92bde1d8d38a33342c2ded31a810a85f5b04910cfc83c7a595b38feea",
+        "prompt": "ece8d11c26d7677e7d62863d1be4672e35ef81534a1be79b125bde4bcff34d0d"
+      },
+      "15": {
+        "correct": 0.0,
+        "answer": [
+          "2971"
+        ],
+        "text": " Jewelry will increase from its current value of $5,000 to $5,000*(1 + .025) = $5,125. Electronic gadgets will increase from its current value of $8,000 to $8,000*(1 + .012) = $8,096. The difference between these two values is $8,096 - $5,125 = $<<8096-5125=2971>>2,971. This means that the merchant would gain $2,971 by choosing the jewelry over the electronic gadgets.\n#### 2971",
+        "flex": [
+          "2971"
+        ],
+        "hash": "1de34a086b991b57df935166bd6d0bde70156956f8d4fe156fd0d91eb526cb12",
+        "prompt": "7ec7e1b2126f1061bba9a3b4df8f1923357efaa735722d80a19b827aecd71cd1"
+      }
+    }
+  }
+}

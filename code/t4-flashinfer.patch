@@ -1,0 +1,15 @@
+--- vllm/v1/attention/backends/flashinfer.py
++++ vllm/v1/attention/backends/flashinfer.py
+@@ -645,3 +645,5 @@
+     ) -> AttentionCGSupport:
++        if vllm_config.compilation_config.cudagraph_mode.name == "NONE":
++            return AttentionCGSupport.NEVER
+         has_trtllm_support = can_use_trtllm_attention(
+             num_qo_heads=vllm_config.model_config.get_num_attention_heads(
+--- vllm/v1/spec_decode/draft_model.py
++++ vllm/v1/spec_decode/draft_model.py
+@@ -254,3 +254,3 @@
+     if is_last_program:
+-        next_start_loc = target_toks_size.to(tl.int32)
++        next_start_loc = target_toks_size
+     else:
