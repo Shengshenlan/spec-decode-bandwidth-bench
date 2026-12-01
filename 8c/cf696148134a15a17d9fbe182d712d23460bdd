@@ -1,0 +1,14 @@
+README.md
+  h_a94fe95898998b 3,5,7,9-21,23-30,32,34,36,38,40-41,49,62-68,70,72,82-86,88,90-92,96-97,101,107-108,114-125,127,129,131,133-140,150-154,156-157
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8ccf696148134a15a17d9fbe182d712d23460bdd",
+  "prompts": {},
+  "humans": {
+    "h_a94fe95898998b": {
+      "author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
