@@ -2080,7 +2080,11 @@ class RequestRunner:
         clock: Callable[[], float] = time.perf_counter,
         sampler: Optional[SpecCounterSampler] = None,
     ) -> None:
-        self.engine = engine
+        self.engine = (
+            engine.llm_engine
+            if hasattr(engine, "llm_engine") and not hasattr(engine, "add_request")
+            else engine
+        )
         self.tokenizer = tokenizer
         self.sampling_factory = sampling_factory
         self.clock = clock
@@ -2525,6 +2529,16 @@ def execute_matrix(
                 continue
         key = run.engine_key()
         if key not in engine_cache:
+            if engine_cache:
+                # Runs are grouped by engine_key(); release prior GPU engine before loading the next.
+                engine_cache.clear()
+                import gc  # noqa: PLC0415
+
+                gc.collect()
+                if "torch" in sys.modules:
+                    _torch = sys.modules["torch"]
+                    if getattr(_torch, "cuda", None) and _torch.cuda.is_available():
+                        _torch.cuda.empty_cache()
             engine_options = _engine_options_for(run, args)
             # Runs with the same signature share one engine; size its scheduler
             # for the largest batch this matrix will feed it.
