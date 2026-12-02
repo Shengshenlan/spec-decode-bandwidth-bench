@@ -1,0 +1,14 @@
+docs/research-plan.md
+  h_a94fe95898998b 1-184
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8379fd128ca579020c7494ee6c436e06de62c786",
+  "prompts": {},
+  "humans": {
+    "h_a94fe95898998b": {
+      "author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
