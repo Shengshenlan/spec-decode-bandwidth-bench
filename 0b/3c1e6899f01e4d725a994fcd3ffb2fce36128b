@@ -1,0 +1,40 @@
+tests/test_paper_measurements.py
+  s_09d0123bee7055::t_02d540db19ca0d 21-23
+  s_09d0123bee7055::t_f04af4a280a4f5 1-20,24-72
+code/calibrate_stage1.py
+  s_09d0123bee7055::t_55c025976388e0 25-26,34-35,945-947,1299-1300,1333-1334,1337,1426,1434,1443,1660-1663
+  s_09d0123bee7055::t_e557833b36c12a 1444
+code/paper_routing.py
+  s_09d0123bee7055::t_d27d03f764cfd0 71
+  s_09d0123bee7055::t_e825439164f903 1-70,72-80
+code/mac_paper_anchor.py
+  s_09d0123bee7055::t_f946814684ec67 18-19,39-44,72-73,82,107,116
+results/v2_paper/stage1_l4_calibration.json
+  s_09d0123bee7055::t_09b0f98da4ffd6 1427,1434,1536,2442,2957,2966,2971
+results/v2_paper/paper_batch_baseline.json
+  s_09d0123bee7055::t_fb687dac1271f8 1-100
+code/paper_paired_summary.py
+  s_09d0123bee7055::t_bcc14ce6a73a62 1-106
+code/paper_batch_baseline.py
+  s_09d0123bee7055::t_fb03e7446bde24 1-55
+code/paper_colab_slice.py
+  s_09d0123bee7055::t_7c39ba9832c59e 48,56-57,81-82,85
+paper/protocol.md
+  s_09d0123bee7055::t_ce1f00f72703f6 20-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0b3c1e6899f01e4d725a994fcd3ffb2fce36128b",
+  "prompts": {},
+  "sessions": {
+    "s_09d0123bee7055": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2361f-62d7-7450-8188-d99cbdbdc85e",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
