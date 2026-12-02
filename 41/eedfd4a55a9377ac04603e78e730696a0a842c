@@ -1,0 +1,16 @@
+results/v2_paper/hardware_profile_l4.json
+  h_a94fe95898998b 1-3361
+results/v2_paper/hardware_profile_t4.json
+  h_a94fe95898998b 1-3361
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "41eedfd4a55a9377ac04603e78e730696a0a842c",
+  "prompts": {},
+  "humans": {
+    "h_a94fe95898998b": {
+      "author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
