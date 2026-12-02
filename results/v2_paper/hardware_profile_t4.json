@@ -1,0 +1,3361 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-02T06:10:56Z",
+  "backend": "cuda",
+  "measured": true,
+  "device": "cuda:0",
+  "tag": null,
+  "knobs": {
+    "models": [
+      "qwen2.5-1.5b-instruct",
+      "qwen2.5-3b-instruct",
+      "qwen2.5-7b-instruct",
+      "llama-3.2-3b-instruct"
+    ],
+    "precisions": [
+      "float16",
+      "bfloat16"
+    ],
+    "M_values": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "contexts": [
+      512,
+      2048,
+      4096,
+      8192
+    ],
+    "buffer_mib": [
+      64,
+      256
+    ],
+    "trials": 5,
+    "inner": 3,
+    "flop_budget": null,
+    "kv_budget_bytes": 2147483648,
+    "launches": 200
+  },
+  "plan": {
+    "M_values": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "contexts": [
+      512,
+      2048,
+      4096,
+      8192
+    ],
+    "precisions": [
+      "float16",
+      "bfloat16"
+    ],
+    "element_bytes": 2,
+    "models": {
+      "qwen2.5-1.5b-instruct": {
+        "shape": {
+          "family": "qwen2.5",
+          "hidden_size": 1536,
+          "intermediate_size": 8960,
+          "num_attention_heads": 12,
+          "num_key_value_heads": 2,
+          "head_dim": 128,
+          "num_hidden_layers": 28,
+          "vocab_size": 151936
+        },
+        "linear_shapes": {
+          "qkv_proj": {
+            "K": 1536,
+            "N": 2048
+          },
+          "o_proj": {
+            "K": 1536,
+            "N": 1536
+          },
+          "gate_up_proj": {
+            "K": 1536,
+            "N": 17920
+          },
+          "down_proj": {
+            "K": 8960,
+            "N": 1536
+          },
+          "lm_head": {
+            "K": 1536,
+            "N": 151936
+          }
+        },
+        "gemm_flops": {
+          "1": {
+            "qkv_proj": 6291456,
+            "o_proj": 4718592,
+            "gate_up_proj": 55050240,
+            "down_proj": 27525120,
+            "lm_head": 466747392
+          },
+          "2": {
+            "qkv_proj": 12582912,
+            "o_proj": 9437184,
+            "gate_up_proj": 110100480,
+            "down_proj": 55050240,
+            "lm_head": 933494784
+          },
+          "4": {
+            "qkv_proj": 25165824,
+            "o_proj": 18874368,
+            "gate_up_proj": 220200960,
+            "down_proj": 110100480,
+            "lm_head": 1866989568
+          },
+          "8": {
+            "qkv_proj": 50331648,
+            "o_proj": 37748736,
+            "gate_up_proj": 440401920,
+            "down_proj": 220200960,
+            "lm_head": 3733979136
+          },
+          "16": {
+            "qkv_proj": 100663296,
+            "o_proj": 75497472,
+            "gate_up_proj": 880803840,
+            "down_proj": 440401920,
+            "lm_head": 7467958272
+          },
+          "32": {
+            "qkv_proj": 201326592,
+            "o_proj": 150994944,
+            "gate_up_proj": 1761607680,
+            "down_proj": 880803840,
+            "lm_head": 14935916544
+          },
+          "64": {
+            "qkv_proj": 402653184,
+            "o_proj": 301989888,
+            "gate_up_proj": 3523215360,
+            "down_proj": 1761607680,
+            "lm_head": 29871833088
+          },
+          "128": {
+            "qkv_proj": 805306368,
+            "o_proj": 603979776,
+            "gate_up_proj": 7046430720,
+            "down_proj": 3523215360,
+            "lm_head": 59743666176
+          }
+        },
+        "kv_cache_mib": {
+          "512": 14.0,
+          "2048": 56.0,
+          "4096": 112.0,
+          "8192": 224.0
+        }
+      },
+      "qwen2.5-3b-instruct": {
+        "shape": {
+          "family": "qwen2.5",
+          "hidden_size": 2048,
+          "intermediate_size": 11008,
+          "num_attention_heads": 16,
+          "num_key_value_heads": 2,
+          "head_dim": 128,
+          "num_hidden_layers": 36,
+          "vocab_size": 151936
+        },
+        "linear_shapes": {
+          "qkv_proj": {
+            "K": 2048,
+            "N": 2560
+          },
+          "o_proj": {
+            "K": 2048,
+            "N": 2048
+          },
+          "gate_up_proj": {
+            "K": 2048,
+            "N": 22016
+          },
+          "down_proj": {
+            "K": 11008,
+            "N": 2048
+          },
+          "lm_head": {
+            "K": 2048,
+            "N": 151936
+          }
+        },
+        "gemm_flops": {
+          "1": {
+            "qkv_proj": 10485760,
+            "o_proj": 8388608,
+            "gate_up_proj": 90177536,
+            "down_proj": 45088768,
+            "lm_head": 622329856
+          },
+          "2": {
+            "qkv_proj": 20971520,
+            "o_proj": 16777216,
+            "gate_up_proj": 180355072,
+            "down_proj": 90177536,
+            "lm_head": 1244659712
+          },
+          "4": {
+            "qkv_proj": 41943040,
+            "o_proj": 33554432,
+            "gate_up_proj": 360710144,
+            "down_proj": 180355072,
+            "lm_head": 2489319424
+          },
+          "8": {
+            "qkv_proj": 83886080,
+            "o_proj": 67108864,
+            "gate_up_proj": 721420288,
+            "down_proj": 360710144,
+            "lm_head": 4978638848
+          },
+          "16": {
+            "qkv_proj": 167772160,
+            "o_proj": 134217728,
+            "gate_up_proj": 1442840576,
+            "down_proj": 721420288,
+            "lm_head": 9957277696
+          },
+          "32": {
+            "qkv_proj": 335544320,
+            "o_proj": 268435456,
+            "gate_up_proj": 2885681152,
+            "down_proj": 1442840576,
+            "lm_head": 19914555392
+          },
+          "64": {
+            "qkv_proj": 671088640,
+            "o_proj": 536870912,
+            "gate_up_proj": 5771362304,
+            "down_proj": 2885681152,
+            "lm_head": 39829110784
+          },
+          "128": {
+            "qkv_proj": 1342177280,
+            "o_proj": 1073741824,
+            "gate_up_proj": 11542724608,
+            "down_proj": 5771362304,
+            "lm_head": 79658221568
+          }
+        },
+        "kv_cache_mib": {
+          "512": 18.0,
+          "2048": 72.0,
+          "4096": 144.0,
+          "8192": 288.0
+        }
+      },
+      "qwen2.5-7b-instruct": {
+        "shape": {
+          "family": "qwen2.5",
+          "hidden_size": 3584,
+          "intermediate_size": 18944,
+          "num_attention_heads": 28,
+          "num_key_value_heads": 4,
+          "head_dim": 128,
+          "num_hidden_layers": 28,
+          "vocab_size": 152064
+        },
+        "linear_shapes": {
+          "qkv_proj": {
+            "K": 3584,
+            "N": 4608
+          },
+          "o_proj": {
+            "K": 3584,
+            "N": 3584
+          },
+          "gate_up_proj": {
+            "K": 3584,
+            "N": 37888
+          },
+          "down_proj": {
+            "K": 18944,
+            "N": 3584
+          },
+          "lm_head": {
+            "K": 3584,
+            "N": 152064
+          }
+        },
+        "gemm_flops": {
+          "1": {
+            "qkv_proj": 33030144,
+            "o_proj": 25690112,
+            "gate_up_proj": 271581184,
+            "down_proj": 135790592,
+            "lm_head": 1089994752
+          },
+          "2": {
+            "qkv_proj": 66060288,
+            "o_proj": 51380224,
+            "gate_up_proj": 543162368,
+            "down_proj": 271581184,
+            "lm_head": 2179989504
+          },
+          "4": {
+            "qkv_proj": 132120576,
+            "o_proj": 102760448,
+            "gate_up_proj": 1086324736,
+            "down_proj": 543162368,
+            "lm_head": 4359979008
+          },
+          "8": {
+            "qkv_proj": 264241152,
+            "o_proj": 205520896,
+            "gate_up_proj": 2172649472,
+            "down_proj": 1086324736,
+            "lm_head": 8719958016
+          },
+          "16": {
+            "qkv_proj": 528482304,
+            "o_proj": 411041792,
+            "gate_up_proj": 4345298944,
+            "down_proj": 2172649472,
+            "lm_head": 17439916032
+          },
+          "32": {
+            "qkv_proj": 1056964608,
+            "o_proj": 822083584,
+            "gate_up_proj": 8690597888,
+            "down_proj": 4345298944,
+            "lm_head": 34879832064
+          },
+          "64": {
+            "qkv_proj": 2113929216,
+            "o_proj": 1644167168,
+            "gate_up_proj": 17381195776,
+            "down_proj": 8690597888,
+            "lm_head": 69759664128
+          },
+          "128": {
+            "qkv_proj": 4227858432,
+            "o_proj": 3288334336,
+            "gate_up_proj": 34762391552,
+            "down_proj": 17381195776,
+            "lm_head": 139519328256
+          }
+        },
+        "kv_cache_mib": {
+          "512": 28.0,
+          "2048": 112.0,
+          "4096": 224.0,
+          "8192": 448.0
+        }
+      },
+      "llama-3.2-3b-instruct": {
+        "shape": {
+          "family": "llama",
+          "hidden_size": 3072,
+          "intermediate_size": 8192,
+          "num_attention_heads": 24,
+          "num_key_value_heads": 8,
+          "head_dim": 128,
+          "num_hidden_layers": 28,
+          "vocab_size": 128256
+        },
+        "linear_shapes": {
+          "qkv_proj": {
+            "K": 3072,
+            "N": 5120
+          },
+          "o_proj": {
+            "K": 3072,
+            "N": 3072
+          },
+          "gate_up_proj": {
+            "K": 3072,
+            "N": 16384
+          },
+          "down_proj": {
+            "K": 8192,
+            "N": 3072
+          },
+          "lm_head": {
+            "K": 3072,
+            "N": 128256
+          }
+        },
+        "gemm_flops": {
+          "1": {
+            "qkv_proj": 31457280,
+            "o_proj": 18874368,
+            "gate_up_proj": 100663296,
+            "down_proj": 50331648,
+            "lm_head": 788004864
+          },
+          "2": {
+            "qkv_proj": 62914560,
+            "o_proj": 37748736,
+            "gate_up_proj": 201326592,
+            "down_proj": 100663296,
+            "lm_head": 1576009728
+          },
+          "4": {
+            "qkv_proj": 125829120,
+            "o_proj": 75497472,
+            "gate_up_proj": 402653184,
+            "down_proj": 201326592,
+            "lm_head": 3152019456
+          },
+          "8": {
+            "qkv_proj": 251658240,
+            "o_proj": 150994944,
+            "gate_up_proj": 805306368,
+            "down_proj": 402653184,
+            "lm_head": 6304038912
+          },
+          "16": {
+            "qkv_proj": 503316480,
+            "o_proj": 301989888,
+            "gate_up_proj": 1610612736,
+            "down_proj": 805306368,
+            "lm_head": 12608077824
+          },
+          "32": {
+            "qkv_proj": 1006632960,
+            "o_proj": 603979776,
+            "gate_up_proj": 3221225472,
+            "down_proj": 1610612736,
+            "lm_head": 25216155648
+          },
+          "64": {
+            "qkv_proj": 2013265920,
+            "o_proj": 1207959552,
+            "gate_up_proj": 6442450944,
+            "down_proj": 3221225472,
+            "lm_head": 50432311296
+          },
+          "128": {
+            "qkv_proj": 4026531840,
+            "o_proj": 2415919104,
+            "gate_up_proj": 12884901888,
+            "down_proj": 6442450944,
+            "lm_head": 100864622592
+          }
+        },
+        "kv_cache_mib": {
+          "512": 56.0,
+          "2048": 224.0,
+          "4096": 448.0,
+          "8192": 896.0
+        }
+      }
+    }
+  },
+  "environment": {
+    "hostname": "fe757180c98f",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.16",
+    "backend": "cuda",
+    "device": "cuda:0",
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "cudnn_version": 92800,
+    "gpu": {
+      "name": "Tesla T4",
+      "sku": "T4",
+      "total_vram_mib": 14912.7,
+      "available_vram_mib": 14805.8,
+      "driver_version": "580.82.07",
+      "torch_reports_cuda_version": "13.0",
+      "multi_processor_count": 40,
+      "bf16_supported": true,
+      "fp16_supported": true,
+      "clock_mem_mhz": 5000.0,
+      "clock_sm_mhz": 795.0
+    },
+    "cpu": {
+      "brand": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "logical_cores": 2,
+      "system_ram_gib": 12.67
+    }
+  },
+  "streaming_bandwidth": {
+    "definition": {
+      "read_write_GB_s": "copy_ throughput as 2*bytes/time: bytes read from DRAM plus bytes written back. Same convention as code/bandwidth.py.",
+      "read_only_GB_s": "unidirectional read throughput as bytes/time: reduction over an in-place tensor. Do not compare against read_write_GB_s.",
+      "bw_eff_GB_s": "effective streaming bandwidth used by the roofline model; equals read_write_GB_s (weight-streaming decode reads each weight once and writes only activations)."
+    },
+    "dtype": "torch.float16",
+    "samples": [
+      {
+        "buffer_mib": 64,
+        "elements": 33554432,
+        "payload_mib": 64.0,
+        "copy_rw_GB_s": 239.119,
+        "copy_read_only_GB_s": 119.559,
+        "read_only_GB_s": 246.039,
+        "write_only_GB_s": 228.606
+      },
+      {
+        "buffer_mib": 256,
+        "elements": 134217728,
+        "payload_mib": 256.0,
+        "copy_rw_GB_s": 240.179,
+        "copy_read_only_GB_s": 120.089,
+        "read_only_GB_s": 269.895,
+        "write_only_GB_s": 230.682
+      }
+    ],
+    "read_write_GB_s": 240.179,
+    "read_only_GB_s": 269.895,
+    "write_only_GB_s": 230.682,
+    "bw_eff_GB_s": 240.179,
+    "rw_GB_s": 240.179,
+    "note": "Use copy_read_only_GB_s when a single-direction figure is needed."
+  },
+  "gemm": {
+    "M_values": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "precisions": [
+      {
+        "dtype": "torch.float16",
+        "models": {
+          "qwen2.5-1.5b-instruct": {
+            "hidden_size": 1536,
+            "intermediate_size": 8960,
+            "vocab_size": 151936,
+            "per_shape": {
+              "1": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 6291456,
+                  "seconds": 3.810133288304011e-05,
+                  "tflops": 0.165
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 4718592,
+                  "seconds": 4.505600035190582e-05,
+                  "tflops": 0.105
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 55050240,
+                  "seconds": 0.0003159253398577372,
+                  "tflops": 0.174
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 27525120,
+                  "seconds": 0.00017881600062052408,
+                  "tflops": 0.154
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 466747392,
+                  "seconds": 0.0017981440226236978,
+                  "tflops": 0.26
+                }
+              },
+              "2": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 12582912,
+                  "seconds": 5.409066875775655e-05,
+                  "tflops": 0.233
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 9437184,
+                  "seconds": 3.9562667409578956e-05,
+                  "tflops": 0.239
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 110100480,
+                  "seconds": 0.0002835413416226705,
+                  "tflops": 0.388
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 55050240,
+                  "seconds": 0.00015085867047309875,
+                  "tflops": 0.365
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 933494784,
+                  "seconds": 0.001799733320871989,
+                  "tflops": 0.519
+                }
+              },
+              "4": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 25165824,
+                  "seconds": 5.393066505591075e-05,
+                  "tflops": 0.467
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 18874368,
+                  "seconds": 3.838933259248733e-05,
+                  "tflops": 0.492
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 220200960,
+                  "seconds": 0.00028125866254170737,
+                  "tflops": 0.783
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 110100480,
+                  "seconds": 0.00015223466356595357,
+                  "tflops": 0.723
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 1866989568,
+                  "seconds": 0.0018173546791076661,
+                  "tflops": 1.027
+                }
+              },
+              "8": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 50331648,
+                  "seconds": 5.53706685702006e-05,
+                  "tflops": 0.909
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 37748736,
+                  "seconds": 3.884800026814143e-05,
+                  "tflops": 0.972
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 440401920,
+                  "seconds": 0.00028106667598088586,
+                  "tflops": 1.567
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 220200960,
+                  "seconds": 0.00015583999951680503,
+                  "tflops": 1.413
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 3733979136,
+                  "seconds": 0.0018259520530700686,
+                  "tflops": 2.045
+                }
+              },
+              "16": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 100663296,
+                  "seconds": 5.605333546797434e-05,
+                  "tflops": 1.796
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 75497472,
+                  "seconds": 4.056533426046372e-05,
+                  "tflops": 1.861
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 880803840,
+                  "seconds": 0.0002814720074335734,
+                  "tflops": 3.129
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 440401920,
+                  "seconds": 0.00017001599073410034,
+                  "tflops": 2.59
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 7467958272,
+                  "seconds": 0.0018560853004455566,
+                  "tflops": 4.023
+                }
+              },
+              "32": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 201326592,
+                  "seconds": 5.063466727733612e-05,
+                  "tflops": 3.976
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 150994944,
+                  "seconds": 4.733866453170776e-05,
+                  "tflops": 3.19
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 1761607680,
+                  "seconds": 0.0002855786681175232,
+                  "tflops": 6.169
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 880803840,
+                  "seconds": 0.0001665600041548411,
+                  "tflops": 5.288
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 14935916544,
+                  "seconds": 0.0018782933553059898,
+                  "tflops": 7.952
+                }
+              },
+              "64": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 402653184,
+                  "seconds": 5.166933437188466e-05,
+                  "tflops": 7.793
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 301989888,
+                  "seconds": 5.0538669029871626e-05,
+                  "tflops": 5.975
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 3523215360,
+                  "seconds": 0.00029278934001922605,
+                  "tflops": 12.033
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 1761607680,
+                  "seconds": 0.00016851200660069783,
+                  "tflops": 10.454
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 29871833088,
+                  "seconds": 0.0019242773056030273,
+                  "tflops": 15.524
+                }
+              },
+              "128": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 805306368,
+                  "seconds": 6.424533327420552e-05,
+                  "tflops": 12.535
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 603979776,
+                  "seconds": 6.122666597366333e-05,
+                  "tflops": 9.865
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 7046430720,
+                  "seconds": 0.0003607680002848307,
+                  "tflops": 19.532
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 3523215360,
+                  "seconds": 0.00019457066059112548,
+                  "tflops": 18.108
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 59743666176,
+                  "seconds": 0.002226271947224935,
+                  "tflops": 26.836
+                }
+              }
+            },
+            "F_eff_tflops": {
+              "1": 0.236,
+              "2": 0.481,
+              "4": 0.957,
+              "8": 1.902,
+              "16": 3.729,
+              "32": 7.384,
+              "64": 14.415,
+              "128": 24.672
+            },
+            "unmeasured": {},
+            "efficiency": {
+              "1": 0.0036,
+              "2": 0.0074,
+              "4": 0.0147,
+              "8": 0.0293,
+              "16": 0.0574,
+              "32": 0.1136,
+              "64": 0.2218,
+              "128": 0.3796
+            }
+          },
+          "qwen2.5-3b-instruct": {
+            "hidden_size": 2048,
+            "intermediate_size": 11008,
+            "vocab_size": 151936,
+            "per_shape": {
+              "1": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 10485760,
+                  "seconds": 7.031466563542684e-05,
+                  "tflops": 0.149
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 8388608,
+                  "seconds": 5.758933226267496e-05,
+                  "tflops": 0.146
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 90177536,
+                  "seconds": 0.0006496213277180989,
+                  "tflops": 0.139
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 45088768,
+                  "seconds": 0.00028662399450937905,
+                  "tflops": 0.157
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 622329856,
+                  "seconds": 0.0024043520291646323,
+                  "tflops": 0.259
+                }
+              },
+              "2": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 20971520,
+                  "seconds": 7.577600081761678e-05,
+                  "tflops": 0.277
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 16777216,
+                  "seconds": 6.548266609509786e-05,
+                  "tflops": 0.256
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 180355072,
+                  "seconds": 0.0005130773385365804,
+                  "tflops": 0.352
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 90177536,
+                  "seconds": 0.0002451519966125488,
+                  "tflops": 0.368
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 1244659712,
+                  "seconds": 0.0023871679306030273,
+                  "tflops": 0.521
+                }
+              },
+              "4": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 41943040,
+                  "seconds": 6.826666494210561e-05,
+                  "tflops": 0.614
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 33554432,
+                  "seconds": 6.260266900062562e-05,
+                  "tflops": 0.536
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 360710144,
+                  "seconds": 0.0004867306550343831,
+                  "tflops": 0.741
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 180355072,
+                  "seconds": 0.0002355519930521647,
+                  "tflops": 0.766
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 2489319424,
+                  "seconds": 0.002393056074778239,
+                  "tflops": 1.04
+                }
+              },
+              "8": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 83886080,
+                  "seconds": 6.780800223350525e-05,
+                  "tflops": 1.237
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 67108864,
+                  "seconds": 6.307200094064076e-05,
+                  "tflops": 1.064
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 721420288,
+                  "seconds": 0.0004874240159988403,
+                  "tflops": 1.48
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 360710144,
+                  "seconds": 0.00023893332481384277,
+                  "tflops": 1.51
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 4978638848,
+                  "seconds": 0.0024038079579671223,
+                  "tflops": 2.071
+                }
+              },
+              "16": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 167772160,
+                  "seconds": 6.836266815662384e-05,
+                  "tflops": 2.454
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 134217728,
+                  "seconds": 6.690133114655812e-05,
+                  "tflops": 2.006
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 1442840576,
+                  "seconds": 0.00048690132300058996,
+                  "tflops": 2.963
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 721420288,
+                  "seconds": 0.0002452906568845113,
+                  "tflops": 2.941
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 9957277696,
+                  "seconds": 0.0024309760729471844,
+                  "tflops": 4.096
+                }
+              },
+              "32": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 335544320,
+                  "seconds": 7.670400043328603e-05,
+                  "tflops": 4.375
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 268435456,
+                  "seconds": 5.939200023810069e-05,
+                  "tflops": 4.52
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 2885681152,
+                  "seconds": 0.000483573317527771,
+                  "tflops": 5.967
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 1442840576,
+                  "seconds": 0.0002471359968185425,
+                  "tflops": 5.838
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 19914555392,
+                  "seconds": 0.002465792020161947,
+                  "tflops": 8.076
+                }
+              },
+              "64": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 671088640,
+                  "seconds": 7.768533130486806e-05,
+                  "tflops": 8.639
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 536870912,
+                  "seconds": 6.526933113733927e-05,
+                  "tflops": 8.225
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 5771362304,
+                  "seconds": 0.0005006080071131388,
+                  "tflops": 11.529
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 2885681152,
+                  "seconds": 0.0002558613419532776,
+                  "tflops": 11.278
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 39829110784,
+                  "seconds": 0.0025280532836914065,
+                  "tflops": 15.755
+                }
+              },
+              "128": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 1342177280,
+                  "seconds": 0.00011621333161989847,
+                  "tflops": 11.549
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 1073741824,
+                  "seconds": 8.449066678682963e-05,
+                  "tflops": 12.708
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 11542724608,
+                  "seconds": 0.0006238400141398112,
+                  "tflops": 18.503
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 5771362304,
+                  "seconds": 0.00028364799420038856,
+                  "tflops": 20.347
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 79658221568,
+                  "seconds": 0.0029044052759806312,
+                  "tflops": 27.427
+                }
+              }
+            },
+            "F_eff_tflops": {
+              "1": 0.224,
+              "2": 0.472,
+              "4": 0.957,
+              "8": 1.905,
+              "16": 3.766,
+              "32": 7.456,
+              "64": 14.499,
+              "128": 24.769
+            },
+            "unmeasured": {},
+            "efficiency": {
+              "1": 0.0034,
+              "2": 0.0073,
+              "4": 0.0147,
+              "8": 0.0293,
+              "16": 0.0579,
+              "32": 0.1147,
+              "64": 0.2231,
+              "128": 0.3811
+            }
+          },
+          "qwen2.5-7b-instruct": {
+            "hidden_size": 3584,
+            "intermediate_size": 18944,
+            "vocab_size": 152064,
+            "per_shape": {
+              "1": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 33030144,
+                  "seconds": 0.0001904639999071757,
+                  "tflops": 0.173
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 25690112,
+                  "seconds": 0.00021644800901412964,
+                  "tflops": 0.119
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 271581184,
+                  "seconds": 0.0011491519610087077,
+                  "tflops": 0.236
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 135790592,
+                  "seconds": 0.0006224853197733561,
+                  "tflops": 0.218
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 1089994752,
+                  "seconds": 0.004125941276550293,
+                  "tflops": 0.264
+                }
+              },
+              "2": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 66060288,
+                  "seconds": 0.00017211733261744181,
+                  "tflops": 0.384
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 51380224,
+                  "seconds": 0.00015018666783968607,
+                  "tflops": 0.342
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 543162368,
+                  "seconds": 0.0013132479985555013,
+                  "tflops": 0.414
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 271581184,
+                  "seconds": 0.0005301866531372071,
+                  "tflops": 0.512
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 2179989504,
+                  "seconds": 0.004098026593526204,
+                  "tflops": 0.532
+                }
+              },
+              "4": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 132120576,
+                  "seconds": 0.00017285333077112834,
+                  "tflops": 0.764
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 102760448,
+                  "seconds": 0.00014988799889882406,
+                  "tflops": 0.686
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 1086324736,
+                  "seconds": 0.0013127679824829102,
+                  "tflops": 0.828
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 543162368,
+                  "seconds": 0.000535210649172465,
+                  "tflops": 1.015
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 4359979008,
+                  "seconds": 0.004104874610900879,
+                  "tflops": 1.062
+                }
+              },
+              "8": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 264241152,
+                  "seconds": 0.00017244799931844077,
+                  "tflops": 1.532
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 205520896,
+                  "seconds": 0.0001512106657028198,
+                  "tflops": 1.359
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 2172649472,
+                  "seconds": 0.0013093866507212322,
+                  "tflops": 1.659
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 1086324736,
+                  "seconds": 0.0005884586572647095,
+                  "tflops": 1.846
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 8719958016,
+                  "seconds": 0.004119946797688802,
+                  "tflops": 2.117
+                }
+              },
+              "16": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 528482304,
+                  "seconds": 0.00017276799678802492,
+                  "tflops": 3.059
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 411041792,
+                  "seconds": 0.00015555199980735778,
+                  "tflops": 2.642
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 4345298944,
+                  "seconds": 0.001310208002726237,
+                  "tflops": 3.316
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 2172649472,
+                  "seconds": 0.0006712959607442221,
+                  "tflops": 3.237
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 17439916032,
+                  "seconds": 0.004150005340576172,
+                  "tflops": 4.202
+                }
+              },
+              "32": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 1056964608,
+                  "seconds": 0.00017822933197021482,
+                  "tflops": 5.93
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 822083584,
+                  "seconds": 0.00014246400197347005,
+                  "tflops": 5.77
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 8690597888,
+                  "seconds": 0.0013198293050130207,
+                  "tflops": 6.585
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 4345298944,
+                  "seconds": 0.0006471680005391439,
+                  "tflops": 6.714
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 34879832064,
+                  "seconds": 0.0041943572362264,
+                  "tflops": 8.316
+                }
+              },
+              "64": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 2113929216,
+                  "seconds": 0.00018022400140762327,
+                  "tflops": 11.729
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 1644167168,
+                  "seconds": 0.0001464640001455943,
+                  "tflops": 11.226
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 17381195776,
+                  "seconds": 0.00131878399848938,
+                  "tflops": 13.18
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 8690597888,
+                  "seconds": 0.0006685760021209716,
+                  "tflops": 12.999
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 69759664128,
+                  "seconds": 0.004262197176615397,
+                  "tflops": 16.367
+                }
+              },
+              "128": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 4227858432,
+                  "seconds": 0.0002463253339131673,
+                  "tflops": 17.164
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 3288334336,
+                  "seconds": 0.00023151999711990356,
+                  "tflops": 14.203
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 34762391552,
+                  "seconds": 0.0014682453473409017,
+                  "tflops": 23.676
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 17381195776,
+                  "seconds": 0.001052682638168335,
+                  "tflops": 16.511
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 139519328256,
+                  "seconds": 0.005310655911763509,
+                  "tflops": 26.272
+                }
+              }
+            },
+            "F_eff_tflops": {
+              "1": 0.247,
+              "2": 0.497,
+              "4": 0.992,
+              "8": 1.963,
+              "16": 3.854,
+              "32": 7.682,
+              "64": 15.144,
+              "128": 23.97
+            },
+            "unmeasured": {},
+            "efficiency": {
+              "1": 0.0038,
+              "2": 0.0076,
+              "4": 0.0153,
+              "8": 0.0302,
+              "16": 0.0593,
+              "32": 0.1182,
+              "64": 0.233,
+              "128": 0.3688
+            }
+          },
+          "llama-3.2-3b-instruct": {
+            "hidden_size": 3072,
+            "intermediate_size": 8192,
+            "vocab_size": 128256,
+            "per_shape": {
+              "1": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 31457280,
+                  "seconds": 0.00019038933515548706,
+                  "tflops": 0.165
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 18874368,
+                  "seconds": 0.0001934079925219218,
+                  "tflops": 0.098
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 100663296,
+                  "seconds": 0.0008872959613800049,
+                  "tflops": 0.113
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 50331648,
+                  "seconds": 0.00042441598574320476,
+                  "tflops": 0.119
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 788004864,
+                  "seconds": 0.0029773972829182944,
+                  "tflops": 0.265
+                }
+              },
+              "2": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 62914560,
+                  "seconds": 0.00016377600034077962,
+                  "tflops": 0.384
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 37748736,
+                  "seconds": 0.00010904533664385477,
+                  "tflops": 0.346
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 201326592,
+                  "seconds": 0.0004928746620814006,
+                  "tflops": 0.408
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 100663296,
+                  "seconds": 0.00025384533405303956,
+                  "tflops": 0.397
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 1576009728,
+                  "seconds": 0.002973973274230957,
+                  "tflops": 0.53
+                }
+              },
+              "4": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 125829120,
+                  "seconds": 0.0001658880015214284,
+                  "tflops": 0.759
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 75497472,
+                  "seconds": 0.00010648533701896668,
+                  "tflops": 0.709
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 402653184,
+                  "seconds": 0.0004979626735051473,
+                  "tflops": 0.809
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 201326592,
+                  "seconds": 0.0002557119925816854,
+                  "tflops": 0.787
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 3152019456,
+                  "seconds": 0.0029812053044637045,
+                  "tflops": 1.057
+                }
+              },
+              "8": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 251658240,
+                  "seconds": 0.00016793600718180337,
+                  "tflops": 1.499
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 150994944,
+                  "seconds": 0.00010805333654085794,
+                  "tflops": 1.397
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 805306368,
+                  "seconds": 0.0004904213349024455,
+                  "tflops": 1.642
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 402653184,
+                  "seconds": 0.0002540053327878316,
+                  "tflops": 1.585
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 6304038912,
+                  "seconds": 0.0029930880864461264,
+                  "tflops": 2.106
+                }
+              },
+              "16": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 503316480,
+                  "seconds": 0.0001676373283068339,
+                  "tflops": 3.002
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 301989888,
+                  "seconds": 0.00010922666390736898,
+                  "tflops": 2.765
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 1610612736,
+                  "seconds": 0.0004917759895324707,
+                  "tflops": 3.275
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 805306368,
+                  "seconds": 0.0002553813258806865,
+                  "tflops": 3.153
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 12608077824,
+                  "seconds": 0.003010431925455729,
+                  "tflops": 4.188
+                }
+              },
+              "32": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 1006632960,
+                  "seconds": 0.00016986666123072305,
+                  "tflops": 5.926
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 603979776,
+                  "seconds": 0.00011476266384124757,
+                  "tflops": 5.263
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 3221225472,
+                  "seconds": 0.0005272533496220906,
+                  "tflops": 6.109
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 1610612736,
+                  "seconds": 0.00026368000109990437,
+                  "tflops": 6.108
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 25216155648,
+                  "seconds": 0.0030422293345133463,
+                  "tflops": 8.289
+                }
+              },
+              "64": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 2013265920,
+                  "seconds": 0.00017281067371368406,
+                  "tflops": 11.65
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 1207959552,
+                  "seconds": 0.00011912533640861513,
+                  "tflops": 10.14
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 6442450944,
+                  "seconds": 0.000504970669746399,
+                  "tflops": 12.758
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 3221225472,
+                  "seconds": 0.000265557328859965,
+                  "tflops": 12.13
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 50432311296,
+                  "seconds": 0.003111157417297363,
+                  "tflops": 16.21
+                }
+              },
+              "128": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 4026531840,
+                  "seconds": 0.00022348799308141072,
+                  "tflops": 18.017
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 2415919104,
+                  "seconds": 0.00021169066429138183,
+                  "tflops": 11.412
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 12884901888,
+                  "seconds": 0.0006997439861297607,
+                  "tflops": 18.414
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 6442450944,
+                  "seconds": 0.00043021865685780844,
+                  "tflops": 14.975
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 100864622592,
+                  "seconds": 0.0036367041269938154,
+                  "tflops": 27.735
+                }
+              }
+            },
+            "F_eff_tflops": {
+              "1": 0.212,
+              "2": 0.495,
+              "4": 0.988,
+              "8": 1.972,
+              "16": 3.924,
+              "32": 7.688,
+              "64": 15.171,
+              "128": 24.344
+            },
+            "unmeasured": {},
+            "efficiency": {
+              "1": 0.0033,
+              "2": 0.0076,
+              "4": 0.0152,
+              "8": 0.0303,
+              "16": 0.0604,
+              "32": 0.1183,
+              "64": 0.2334,
+              "128": 0.3745
+            }
+          }
+        },
+        "precision": "float16",
+        "peak_tflops": 65.0
+      },
+      {
+        "dtype": "torch.bfloat16",
+        "models": {
+          "qwen2.5-1.5b-instruct": {
+            "hidden_size": 1536,
+            "intermediate_size": 8960,
+            "vocab_size": 151936,
+            "per_shape": {
+              "1": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 6291456,
+                  "seconds": 5.120000243186951e-05,
+                  "tflops": 0.123
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 4718592,
+                  "seconds": 4.619733492533366e-05,
+                  "tflops": 0.102
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 55050240,
+                  "seconds": 0.000289685328801473,
+                  "tflops": 0.19
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 27525120,
+                  "seconds": 0.00016436266899108888,
+                  "tflops": 0.167
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 466747392,
+                  "seconds": 0.002476074695587158,
+                  "tflops": 0.189
+                }
+              },
+              "2": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 12582912,
+                  "seconds": 0.00015031466881434123,
+                  "tflops": 0.084
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 9437184,
+                  "seconds": 0.00015288533767064412,
+                  "tflops": 0.062
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 110100480,
+                  "seconds": 0.0005270186662673951,
+                  "tflops": 0.209
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 55050240,
+                  "seconds": 0.0007487680117289225,
+                  "tflops": 0.074
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 933494784,
+                  "seconds": 0.004177226702372233,
+                  "tflops": 0.223
+                }
+              },
+              "4": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 25165824,
+                  "seconds": 0.0001904533306757609,
+                  "tflops": 0.132
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 18874368,
+                  "seconds": 0.00019524266322453818,
+                  "tflops": 0.097
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 220200960,
+                  "seconds": 0.0006341973145802816,
+                  "tflops": 0.347
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 110100480,
+                  "seconds": 0.0007931306362152099,
+                  "tflops": 0.139
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 1866989568,
+                  "seconds": 0.004377375920613606,
+                  "tflops": 0.427
+                }
+              },
+              "8": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 50331648,
+                  "seconds": 0.00019115734100341795,
+                  "tflops": 0.263
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 37748736,
+                  "seconds": 0.00019113600254058838,
+                  "tflops": 0.197
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 440401920,
+                  "seconds": 0.0006349120140075684,
+                  "tflops": 0.694
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 220200960,
+                  "seconds": 0.000847370704015096,
+                  "tflops": 0.26
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 3733979136,
+                  "seconds": 0.004402474721272786,
+                  "tflops": 0.848
+                }
+              },
+              "16": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 100663296,
+                  "seconds": 0.00019248000780741373,
+                  "tflops": 0.523
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 75497472,
+                  "seconds": 0.00019157334168752032,
+                  "tflops": 0.394
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 880803840,
+                  "seconds": 0.0006590400139490763,
+                  "tflops": 1.336
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 440401920,
+                  "seconds": 0.0008640426794687908,
+                  "tflops": 0.51
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 7467958272,
+                  "seconds": 0.004655253410339355,
+                  "tflops": 1.604
+                }
+              },
+              "32": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 201326592,
+                  "seconds": 0.0002016533414522807,
+                  "tflops": 0.998
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 150994944,
+                  "seconds": 0.000200053334236145,
+                  "tflops": 0.755
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 1761607680,
+                  "seconds": 0.0007413653532663981,
+                  "tflops": 2.376
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 880803840,
+                  "seconds": 0.0009150613149007162,
+                  "tflops": 0.963
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 14935916544,
+                  "seconds": 0.005141589482625325,
+                  "tflops": 2.905
+                }
+              },
+              "64": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 402653184,
+                  "seconds": 0.00034710399309794104,
+                  "tflops": 1.16
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 301989888,
+                  "seconds": 0.0003182400067647298,
+                  "tflops": 0.949
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 3523215360,
+                  "seconds": 0.0014827413558959961,
+                  "tflops": 2.376
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 1761607680,
+                  "seconds": 0.001454869270324707,
+                  "tflops": 1.211
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 29871833088,
+                  "seconds": 0.010321802775065104,
+                  "tflops": 2.894
+                }
+              },
+              "128": {
+                "qkv_proj": {
+                  "K": 1536,
+                  "N": 2048,
+                  "flops": 805306368,
+                  "seconds": 0.0004485013484954834,
+                  "tflops": 1.796
+                },
+                "o_proj": {
+                  "K": 1536,
+                  "N": 1536,
+                  "flops": 603979776,
+                  "seconds": 0.00038911998271942135,
+                  "tflops": 1.552
+                },
+                "gate_up_proj": {
+                  "K": 1536,
+                  "N": 17920,
+                  "flops": 7046430720,
+                  "seconds": 0.0027859414418538414,
+                  "tflops": 2.529
+                },
+                "down_proj": {
+                  "K": 8960,
+                  "N": 1536,
+                  "flops": 3523215360,
+                  "seconds": 0.0018900160789489745,
+                  "tflops": 1.864
+                },
+                "lm_head": {
+                  "K": 1536,
+                  "N": 151936,
+                  "flops": 59743666176,
+                  "seconds": 0.025711382548014323,
+                  "tflops": 2.324
+                }
+              }
+            },
+            "F_eff_tflops": {
+              "1": 0.185,
+              "2": 0.195,
+              "4": 0.362,
+              "8": 0.715,
+              "16": 1.366,
+              "32": 2.49,
+              "64": 2.575,
+              "128": 2.297
+            },
+            "unmeasured": {},
+            "efficiency": {
+              "1": null,
+              "2": null,
+              "4": null,
+              "8": null,
+              "16": null,
+              "32": null,
+              "64": null,
+              "128": null
+            }
+          },
+          "qwen2.5-3b-instruct": {
+            "hidden_size": 2048,
+            "intermediate_size": 11008,
+            "vocab_size": 151936,
+            "per_shape": {
+              "1": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 10485760,
+                  "seconds": 6.679466863473257e-05,
+                  "tflops": 0.157
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 8388608,
+                  "seconds": 5.525333185990651e-05,
+                  "tflops": 0.152
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 90177536,
+                  "seconds": 0.0005809493462244669,
+                  "tflops": 0.155
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 45088768,
+                  "seconds": 0.0002519039909044902,
+                  "tflops": 0.179
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 622329856,
+                  "seconds": 0.0034374186197916666,
+                  "tflops": 0.181
+                }
+              },
+              "2": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 20971520,
+                  "seconds": 0.00022667733828226724,
+                  "tflops": 0.093
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 16777216,
+                  "seconds": 0.0002212160031000773,
+                  "tflops": 0.076
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 180355072,
+                  "seconds": 0.000972767988840739,
+                  "tflops": 0.185
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 90177536,
+                  "seconds": 0.000985088030497233,
+                  "tflops": 0.092
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 1244659712,
+                  "seconds": 0.0056697813669840495,
+                  "tflops": 0.22
+                }
+              },
+              "4": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 41943040,
+                  "seconds": 0.0002471253275871277,
+                  "tflops": 0.17
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 33554432,
+                  "seconds": 0.00024302933613459267,
+                  "tflops": 0.138
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 360710144,
+                  "seconds": 0.001060213327407837,
+                  "tflops": 0.34
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 180355072,
+                  "seconds": 0.001005568027496338,
+                  "tflops": 0.179
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 2489319424,
+                  "seconds": 0.0058702507019042964,
+                  "tflops": 0.424
+                }
+              },
+              "8": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 83886080,
+                  "seconds": 0.0002518933415412903,
+                  "tflops": 0.333
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 67108864,
+                  "seconds": 0.00024965333938598635,
+                  "tflops": 0.269
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 721420288,
+                  "seconds": 0.0010518080393473307,
+                  "tflops": 0.686
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 360710144,
+                  "seconds": 0.0010506239732106526,
+                  "tflops": 0.343
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 4978638848,
+                  "seconds": 0.005986997604370117,
+                  "tflops": 0.832
+                }
+              },
+              "16": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 167772160,
+                  "seconds": 0.00025663999716440836,
+                  "tflops": 0.654
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 134217728,
+                  "seconds": 0.00023347200949986777,
+                  "tflops": 0.575
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 1442840576,
+                  "seconds": 0.0011369919776916505,
+                  "tflops": 1.269
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 721420288,
+                  "seconds": 0.0010719679991404215,
+                  "tflops": 0.673
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 9957277696,
+                  "seconds": 0.00629917844136556,
+                  "tflops": 1.581
+                }
+              },
+              "32": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 335544320,
+                  "seconds": 0.0002580373287200928,
+                  "tflops": 1.3
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 268435456,
+                  "seconds": 0.0002558186650276184,
+                  "tflops": 1.049
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 2885681152,
+                  "seconds": 0.001199509302775065,
+                  "tflops": 2.406
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 1442840576,
+                  "seconds": 0.0011125439802805582,
+                  "tflops": 1.297
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 19914555392,
+                  "seconds": 0.0067611948649088545,
+                  "tflops": 2.945
+                }
+              },
+              "64": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 671088640,
+                  "seconds": 0.0004560319979985555,
+                  "tflops": 1.472
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 536870912,
+                  "seconds": 0.0004224746624628703,
+                  "tflops": 1.271
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 5771362304,
+                  "seconds": 0.0022664532661437987,
+                  "tflops": 2.546
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 2885681152,
+                  "seconds": 0.001951082706451416,
+                  "tflops": 1.479
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 39829110784,
+                  "seconds": 0.016024789174397785,
+                  "tflops": 2.485
+                }
+              },
+              "128": {
+                "qkv_proj": {
+                  "K": 2048,
+                  "N": 2560,
+                  "flops": 1342177280,
+                  "seconds": 0.0006219199895858765,
+                  "tflops": 2.158
+                },
+                "o_proj": {
+                  "K": 2048,
+                  "N": 2048,
+                  "flops": 1073741824,
+                  "seconds": 0.0005837653477986654,
+                  "tflops": 1.839
+                },
+                "gate_up_proj": {
+                  "K": 2048,
+                  "N": 22016,
+                  "flops": 11542724608,
+                  "seconds": 0.004588287989298502,
+                  "tflops": 2.516
+                },
+                "down_proj": {
+                  "K": 11008,
+                  "N": 2048,
+                  "flops": 5771362304,
+                  "seconds": 0.0026853227615356444,
+                  "tflops": 2.149
+                },
+                "lm_head": {
+                  "K": 2048,
+                  "N": 151936,
+                  "flops": 79658221568,
+                  "seconds": 0.03485100809733073,
+                  "tflops": 2.286
+                }
+              }
+            },
+            "F_eff_tflops": {
+              "1": 0.177,
+              "2": 0.192,
+              "4": 0.369,
+              "8": 0.723,
+              "16": 1.381,
+              "32": 2.592,
+              "64": 2.353,
+              "128": 2.294
+            },
+            "unmeasured": {},
+            "efficiency": {
+              "1": null,
+              "2": null,
+              "4": null,
+              "8": null,
+              "16": null,
+              "32": null,
+              "64": null,
+              "128": null
+            }
+          },
+          "qwen2.5-7b-instruct": {
+            "hidden_size": 3584,
+            "intermediate_size": 18944,
+            "vocab_size": 152064,
+            "per_shape": {
+              "1": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 33030144,
+                  "seconds": 0.00019241599241892496,
+                  "tflops": 0.172
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 25690112,
+                  "seconds": 0.00020046933492024737,
+                  "tflops": 0.128
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 271581184,
+                  "seconds": 0.001467722733815511,
+                  "tflops": 0.185
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 135790592,
+                  "seconds": 0.00071943465868632,
+                  "tflops": 0.189
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 1089994752,
+                  "seconds": 0.005831637064615885,
+                  "tflops": 0.187
+                }
+              },
+              "2": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 66060288,
+                  "seconds": 0.0006191360155741373,
+                  "tflops": 0.107
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 51380224,
+                  "seconds": 0.0006124800046284994,
+                  "tflops": 0.084
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 543162368,
+                  "seconds": 0.0026112000147501626,
+                  "tflops": 0.208
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 271581184,
+                  "seconds": 0.002828543980916341,
+                  "tflops": 0.096
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 2179989504,
+                  "seconds": 0.011053290049235026,
+                  "tflops": 0.197
+                }
+              },
+              "4": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 132120576,
+                  "seconds": 0.0006922132968902587,
+                  "tflops": 0.191
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 102760448,
+                  "seconds": 0.0005985706647237142,
+                  "tflops": 0.172
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 1086324736,
+                  "seconds": 0.0027743040720621744,
+                  "tflops": 0.392
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 543162368,
+                  "seconds": 0.0026864748001098632,
+                  "tflops": 0.202
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 4359979008,
+                  "seconds": 0.01115822982788086,
+                  "tflops": 0.391
+                }
+              },
+              "8": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 264241152,
+                  "seconds": 0.0007017813523610433,
+                  "tflops": 0.377
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 205520896,
+                  "seconds": 0.0006738879680633545,
+                  "tflops": 0.305
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 2172649472,
+                  "seconds": 0.0029293225606282555,
+                  "tflops": 0.742
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 1086324736,
+                  "seconds": 0.0028162240982055665,
+                  "tflops": 0.386
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 8719958016,
+                  "seconds": 0.011770538330078123,
+                  "tflops": 0.741
+                }
+              },
+              "16": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 528482304,
+                  "seconds": 0.0007267200152079265,
+                  "tflops": 0.727
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 411041792,
+                  "seconds": 0.0006219093402226767,
+                  "tflops": 0.661
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 4345298944,
+                  "seconds": 0.002871978759765625,
+                  "tflops": 1.513
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 2172649472,
+                  "seconds": 0.0027584212621053063,
+                  "tflops": 0.788
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 17439916032,
+                  "seconds": 0.011294400533040365,
+                  "tflops": 1.544
+                }
+              },
+              "32": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 1056964608,
+                  "seconds": 0.0007366293271382649,
+                  "tflops": 1.435
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 822083584,
+                  "seconds": 0.000628053347269694,
+                  "tflops": 1.309
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 8690597888,
+                  "seconds": 0.003294368108113607,
+                  "tflops": 2.638
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 4345298944,
+                  "seconds": 0.002973642667134603,
+                  "tflops": 1.461
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 34879832064,
+                  "seconds": 0.013603946685791015,
+                  "tflops": 2.564
+                }
+              },
+              "64": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 2113929216,
+                  "seconds": 0.0010077866713205973,
+                  "tflops": 2.098
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 1644167168,
+                  "seconds": 0.0008089493115743001,
+                  "tflops": 2.032
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 17381195776,
+                  "seconds": 0.006349578857421875,
+                  "tflops": 2.737
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 8690597888,
+                  "seconds": 0.004003125190734863,
+                  "tflops": 2.171
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 69759664128,
+                  "seconds": 0.030245630900065105,
+                  "tflops": 2.306
+                }
+              },
+              "128": {
+                "qkv_proj": {
+                  "K": 3584,
+                  "N": 4608,
+                  "flops": 4227858432,
+                  "seconds": 0.0018514666557312013,
+                  "tflops": 2.284
+                },
+                "o_proj": {
+                  "K": 3584,
+                  "N": 3584,
+                  "flops": 3288334336,
+                  "seconds": 0.0015113919576009115,
+                  "tflops": 2.176
+                },
+                "gate_up_proj": {
+                  "K": 3584,
+                  "N": 37888,
+                  "flops": 34762391552,
+                  "seconds": 0.013715211232503256,
+                  "tflops": 2.535
+                },
+                "down_proj": {
+                  "K": 18944,
+                  "N": 3584,
+                  "flops": 17381195776,
+                  "seconds": 0.007844853083292644,
+                  "tflops": 2.216
+                },
+                "lm_head": {
+                  "K": 3584,
+                  "N": 152064,
+                  "flops": 139519328256,
+                  "seconds": 0.0605694834391276,
+                  "tflops": 2.303
+                }
+              }
+            },
+            "F_eff_tflops": {
+              "1": 0.185,
+              "2": 0.176,
+              "4": 0.348,
+              "8": 0.659,
+              "16": 1.362,
+              "32": 2.345,
+              "64": 2.348,
+              "128": 2.33
+            },
+            "unmeasured": {},
+            "efficiency": {
+              "1": null,
+              "2": null,
+              "4": null,
+              "8": null,
+              "16": null,
+              "32": null,
+              "64": null,
+              "128": null
+            }
+          },
+          "llama-3.2-3b-instruct": {
+            "hidden_size": 3072,
+            "intermediate_size": 8192,
+            "vocab_size": 128256,
+            "per_shape": {
+              "1": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 31457280,
+                  "seconds": 0.00018661334117253624,
+                  "tflops": 0.169
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 18874368,
+                  "seconds": 0.00016695467631022134,
+                  "tflops": 0.113
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 100663296,
+                  "seconds": 0.0007106773058573405,
+                  "tflops": 0.142
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 50331648,
+                  "seconds": 0.0003955413500467936,
+                  "tflops": 0.127
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 788004864,
+                  "seconds": 0.004464000066121419,
+                  "tflops": 0.177
+                }
+              },
+              "2": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 62914560,
+                  "seconds": 0.0005099519888559977,
+                  "tflops": 0.123
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 37748736,
+                  "seconds": 0.0004985813299814859,
+                  "tflops": 0.076
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 201326592,
+                  "seconds": 0.0010519893169403077,
+                  "tflops": 0.191
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 100663296,
+                  "seconds": 0.0012397653261820476,
+                  "tflops": 0.081
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 1576009728,
+                  "seconds": 0.007508810679117839,
+                  "tflops": 0.21
+                }
+              },
+              "4": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 125829120,
+                  "seconds": 0.0006147626638412475,
+                  "tflops": 0.205
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 75497472,
+                  "seconds": 0.0005388160149256389,
+                  "tflops": 0.14
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 402653184,
+                  "seconds": 0.0011539413134256998,
+                  "tflops": 0.349
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 201326592,
+                  "seconds": 0.001221280018488566,
+                  "tflops": 0.165
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 3152019456,
+                  "seconds": 0.007354976018269857,
+                  "tflops": 0.429
+                }
+              },
+              "8": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 251658240,
+                  "seconds": 0.0006054720083872477,
+                  "tflops": 0.416
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 150994944,
+                  "seconds": 0.0005980266729990641,
+                  "tflops": 0.252
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 805306368,
+                  "seconds": 0.0011930239995320638,
+                  "tflops": 0.675
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 402653184,
+                  "seconds": 0.0012683946291605632,
+                  "tflops": 0.317
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 6304038912,
+                  "seconds": 0.008020650863647462,
+                  "tflops": 0.786
+                }
+              },
+              "16": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 503316480,
+                  "seconds": 0.0006252906719843547,
+                  "tflops": 0.805
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 301989888,
+                  "seconds": 0.0006186986764272054,
+                  "tflops": 0.488
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 1610612736,
+                  "seconds": 0.0012684160073598227,
+                  "tflops": 1.27
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 805306368,
+                  "seconds": 0.0012391359806060791,
+                  "tflops": 0.65
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 12608077824,
+                  "seconds": 0.008278698603312174,
+                  "tflops": 1.523
+                }
+              },
+              "32": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 1006632960,
+                  "seconds": 0.0006348799864451091,
+                  "tflops": 1.586
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 603979776,
+                  "seconds": 0.000566645344098409,
+                  "tflops": 1.066
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 3221225472,
+                  "seconds": 0.0013189120292663576,
+                  "tflops": 2.442
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 1610612736,
+                  "seconds": 0.0013286506334940593,
+                  "tflops": 1.212
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 25216155648,
+                  "seconds": 0.008919935862223307,
+                  "tflops": 2.827
+                }
+              },
+              "64": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 2013265920,
+                  "seconds": 0.0008586880366007487,
+                  "tflops": 2.345
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 1207959552,
+                  "seconds": 0.0007052160104115804,
+                  "tflops": 1.713
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 6442450944,
+                  "seconds": 0.00260426664352417,
+                  "tflops": 2.474
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 3221225472,
+                  "seconds": 0.001709397315979004,
+                  "tflops": 1.884
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 50432311296,
+                  "seconds": 0.021531316121419272,
+                  "tflops": 2.342
+                }
+              },
+              "128": {
+                "qkv_proj": {
+                  "K": 3072,
+                  "N": 5120,
+                  "flops": 4026531840,
+                  "seconds": 0.0017094186147054036,
+                  "tflops": 2.355
+                },
+                "o_proj": {
+                  "K": 3072,
+                  "N": 3072,
+                  "flops": 2415919104,
+                  "seconds": 0.0011345280011494953,
+                  "tflops": 2.129
+                },
+                "gate_up_proj": {
+                  "K": 3072,
+                  "N": 16384,
+                  "flops": 12884901888,
+                  "seconds": 0.005192362785339356,
+                  "tflops": 2.482
+                },
+                "down_proj": {
+                  "K": 8192,
+                  "N": 3072,
+                  "flops": 6442450944,
+                  "seconds": 0.002935210545857747,
+                  "tflops": 2.195
+                },
+                "lm_head": {
+                  "K": 3072,
+                  "N": 128256,
+                  "flops": 100864622592,
+                  "seconds": 0.04426068115234375,
+                  "tflops": 2.279
+                }
+              }
+            },
+            "F_eff_tflops": {
+              "1": 0.167,
+              "2": 0.183,
+              "4": 0.364,
+              "8": 0.677,
+              "16": 1.316,
+              "32": 2.479,
+              "64": 2.31,
+              "128": 2.293
+            },
+            "unmeasured": {},
+            "efficiency": {
+              "1": null,
+              "2": null,
+              "4": null,
+              "8": null,
+              "16": null,
+              "32": null,
+              "64": null,
+              "128": null
+            }
+          }
+        },
+        "precision": "bfloat16",
+        "peak_tflops": null
+      }
+    ],
+    "note": "F_eff(M) is the FLOPs-weighted effective throughput of the decode-step linear GEMMs (qkv/o/gate_up/down/lm_head) executed serially; it already contains wave quantization and launch cost. peak_tflops is nominal and only used for the efficiency ratio."
+  },
+  "attention_kv": {
+    "dtype": "torch.float16",
+    "contexts": [
+      512,
+      2048,
+      4096,
+      8192
+    ],
+    "models": {
+      "qwen2.5-1.5b-instruct": {
+        "num_hidden_layers": 28,
+        "num_attention_heads": 12,
+        "num_key_value_heads": 2,
+        "head_dim": 128,
+        "points": {
+          "512": {
+            "kv_cache_mib": 14.0,
+            "kv_cache_one_layer_kib": 512.0,
+            "kv_read_GB_s": 179.317,
+            "attn_ms_per_layer": 0.066,
+            "attn_kv_GB_s": 7.896,
+            "attn_ms_full_cache_extrapolated": 1.859,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          },
+          "2048": {
+            "kv_cache_mib": 56.0,
+            "kv_cache_one_layer_kib": 2048.0,
+            "kv_read_GB_s": 220.775,
+            "attn_ms_per_layer": 0.144,
+            "attn_kv_GB_s": 14.559,
+            "attn_ms_full_cache_extrapolated": 4.033,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          },
+          "4096": {
+            "kv_cache_mib": 112.0,
+            "kv_cache_one_layer_kib": 4096.0,
+            "kv_read_GB_s": 267.105,
+            "attn_ms_per_layer": 0.235,
+            "attn_kv_GB_s": 17.825,
+            "attn_ms_full_cache_extrapolated": 6.589,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          },
+          "8192": {
+            "kv_cache_mib": 224.0,
+            "kv_cache_one_layer_kib": 8192.0,
+            "kv_read_GB_s": 272.455,
+            "attn_ms_per_layer": 0.485,
+            "attn_kv_GB_s": 17.309,
+            "attn_ms_full_cache_extrapolated": 13.57,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          }
+        }
+      },
+      "qwen2.5-3b-instruct": {
+        "num_hidden_layers": 36,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 2,
+        "head_dim": 128,
+        "points": {
+          "512": {
+            "kv_cache_mib": 18.0,
+            "kv_cache_one_layer_kib": 512.0,
+            "kv_read_GB_s": 235.772,
+            "attn_ms_per_layer": 0.044,
+            "attn_kv_GB_s": 11.956,
+            "attn_ms_full_cache_extrapolated": 1.579,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          },
+          "2048": {
+            "kv_cache_mib": 72.0,
+            "kv_cache_one_layer_kib": 2048.0,
+            "kv_read_GB_s": 261.447,
+            "attn_ms_per_layer": 0.118,
+            "attn_kv_GB_s": 17.773,
+            "attn_ms_full_cache_extrapolated": 4.248,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          },
+          "4096": {
+            "kv_cache_mib": 144.0,
+            "kv_cache_one_layer_kib": 4096.0,
+            "kv_read_GB_s": 270.076,
+            "attn_ms_per_layer": 0.217,
+            "attn_kv_GB_s": 19.296,
+            "attn_ms_full_cache_extrapolated": 7.825,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          },
+          "8192": {
+            "kv_cache_mib": 288.0,
+            "kv_cache_one_layer_kib": 8192.0,
+            "kv_read_GB_s": 274.082,
+            "attn_ms_per_layer": 0.466,
+            "attn_kv_GB_s": 17.994,
+            "attn_ms_full_cache_extrapolated": 16.783,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          }
+        }
+      },
+      "qwen2.5-7b-instruct": {
+        "num_hidden_layers": 28,
+        "num_attention_heads": 28,
+        "num_key_value_heads": 4,
+        "head_dim": 128,
+        "points": {
+          "512": {
+            "kv_cache_mib": 28.0,
+            "kv_cache_one_layer_kib": 1024.0,
+            "kv_read_GB_s": 247.172,
+            "attn_ms_per_layer": 0.045,
+            "attn_kv_GB_s": 23.535,
+            "attn_ms_full_cache_extrapolated": 1.248,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          },
+          "2048": {
+            "kv_cache_mib": 112.0,
+            "kv_cache_one_layer_kib": 4096.0,
+            "kv_read_GB_s": 268.485,
+            "attn_ms_per_layer": 0.119,
+            "attn_kv_GB_s": 35.171,
+            "attn_ms_full_cache_extrapolated": 3.339,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          },
+          "4096": {
+            "kv_cache_mib": 224.0,
+            "kv_cache_one_layer_kib": 8192.0,
+            "kv_read_GB_s": 273.511,
+            "attn_ms_per_layer": 0.24,
+            "attn_kv_GB_s": 34.909,
+            "attn_ms_full_cache_extrapolated": 6.728,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          },
+          "8192": {
+            "kv_cache_mib": 448.0,
+            "kv_cache_one_layer_kib": 16384.0,
+            "kv_read_GB_s": 274.81,
+            "attn_ms_per_layer": 0.475,
+            "attn_kv_GB_s": 35.303,
+            "attn_ms_full_cache_extrapolated": 13.306,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          }
+        }
+      },
+      "llama-3.2-3b-instruct": {
+        "num_hidden_layers": 28,
+        "num_attention_heads": 24,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "points": {
+          "512": {
+            "kv_cache_mib": 56.0,
+            "kv_cache_one_layer_kib": 2048.0,
+            "kv_read_GB_s": 261.484,
+            "attn_ms_per_layer": 0.045,
+            "attn_kv_GB_s": 46.601,
+            "attn_ms_full_cache_extrapolated": 1.26,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          },
+          "2048": {
+            "kv_cache_mib": 224.0,
+            "kv_cache_one_layer_kib": 8192.0,
+            "kv_read_GB_s": 272.833,
+            "attn_ms_per_layer": 0.137,
+            "attn_kv_GB_s": 61.134,
+            "attn_ms_full_cache_extrapolated": 3.842,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          },
+          "4096": {
+            "kv_cache_mib": 448.0,
+            "kv_cache_one_layer_kib": 16384.0,
+            "kv_read_GB_s": 273.38,
+            "attn_ms_per_layer": 0.265,
+            "attn_kv_GB_s": 63.366,
+            "attn_ms_full_cache_extrapolated": 7.414,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          },
+          "8192": {
+            "kv_cache_mib": 896.0,
+            "kv_cache_one_layer_kib": 32768.0,
+            "kv_read_GB_s": 274.805,
+            "attn_ms_per_layer": 0.513,
+            "attn_kv_GB_s": 65.419,
+            "attn_ms_full_cache_extrapolated": 14.362,
+            "gqa_mode": "enable_gqa",
+            "skipped": null
+          }
+        }
+      }
+    }
+  },
+  "launch_overhead": {
+    "tau_launch_us": 8.03,
+    "sync_us": 5.85,
+    "launch_plus_sync_us": 17.8,
+    "launches_per_measure": 200,
+    "backend": "cuda",
+    "note": "tau_launch_us is the queue-side per-kernel dispatch cost measured with inner-loop amortisation; launch_plus_sync_us is the launch+wait round trip that dominates serial decode loops."
+  },
+  "peak_allocated_mib": 1368.1,
+  "errors": [],
+  "notes": [
+    "bw_eff_GB_s uses the read+write (copy) convention; compare T_Linear denominators against bw_eff_GB_s, never against read_only_GB_s."
+  ]
+}
