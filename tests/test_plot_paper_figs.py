@@ -156,8 +156,13 @@ class TestRenderedFigures(unittest.TestCase):
     # -- structure ------------------------------------------------------
     def test_manifest_records_inputs_and_counts(self) -> None:
         self.assertEqual(self.manifest["schema"], pf.SCHEMA)
-        self.assertEqual(self.manifest["counts"]["rendered"], 3)
-        self.assertEqual(self.manifest["counts"]["skipped_missing_input"], 2)
+        self.assertGreaterEqual(self.manifest["counts"]["rendered"], 3)
+        self.assertEqual(
+            self.manifest["counts"]["rendered"]
+            + self.manifest["counts"]["skipped_missing_input"]
+            + self.manifest["counts"].get("skipped_no_usable_rows", 0),
+            5,
+        )
         inputs = self.manifest["inputs"]
         self.assertTrue(inputs["archive_audit"].endswith("archive_audit.json"))
         self.assertTrue(inputs["stage1_l4_results"].endswith("stage1_l4_results.json"))
@@ -341,20 +346,30 @@ class TestRenderedFigures(unittest.TestCase):
 
     # -- graceful skip ---------------------------------------------------
     def test_optional_figures_skip_without_error(self) -> None:
-        for key in ("fig4", "fig5"):
-            entry = self.figure(key)
-            self.assertEqual(entry["status"], "skipped_missing_input")
-            self.assertIsNone(entry["file"])
-            self.assertTrue(entry["missing_inputs"])
-            self.assertFalse((self.tmp / pf.FIGURE_FILES[key]).exists())
+        with tempfile.TemporaryDirectory(prefix="figs-skip-") as tmp:
+            root = Path(tmp)
+            copy_inputs(root)
+            manifest = pf.build(root, root / "out", export=False)
+            self.assertEqual(manifest["counts"]["rendered"], 3)
+            self.assertEqual(manifest["counts"]["skipped_missing_input"], 2)
+            by_key = {item["figure"]: item for item in manifest["figures"]}
+            for key in ("fig4", "fig5"):
+                entry = by_key[key]
+                self.assertEqual(entry["status"], "skipped_missing_input")
+                self.assertIsNone(entry["file"])
+                self.assertTrue(entry["missing_inputs"])
+                self.assertFalse((root / "out" / pf.FIGURE_FILES[key]).exists())
 
     def test_main_returns_zero_when_optional_inputs_are_absent(self) -> None:
         with tempfile.TemporaryDirectory(prefix="figs-cli-") as tmp:
+            root = Path(tmp) / "repo"
+            out = Path(tmp) / "out"
+            copy_inputs(root)
             buffer = io.StringIO()
             with contextlib.redirect_stdout(buffer):
-                code = pf.main(["--root", str(ROOT), "--out-dir", tmp, "--no-export"])
+                code = pf.main(["--root", str(root), "--out-dir", str(out), "--no-export"])
             self.assertEqual(code, 0)
-            self.assertTrue((Path(tmp) / pf.MANIFEST_NAME).exists())
+            self.assertTrue((out / pf.MANIFEST_NAME).exists())
             self.assertIn("skipped_missing_input", buffer.getvalue())
 
 
@@ -429,7 +444,8 @@ class TestSimulatedOptionalInputs(unittest.TestCase):
     def test_fig4_renders_parity_summary(self) -> None:
         entry = self.entry("fig4")
         self.assertEqual(entry["status"], "rendered")
-        path = Path(entry["file"])
+        raw_path = Path(entry["file"])
+        path = raw_path if raw_path.is_absolute() else (self.tmp / raw_path)
         self.assertTrue(path.exists())
         ET.parse(str(path))  # well-formed
         texts = " | ".join(texts_of(path))
@@ -459,7 +475,8 @@ class TestSimulatedOptionalInputs(unittest.TestCase):
     def test_fig5_renders_pareto_front(self) -> None:
         entry = self.entry("fig5")
         self.assertEqual(entry["status"], "rendered")
-        path = Path(entry["file"])
+        raw_path = Path(entry["file"])
+        path = raw_path if raw_path.is_absolute() else (self.tmp / raw_path)
         self.assertTrue(path.exists())
         ET.parse(str(path))
         texts = " | ".join(texts_of(path))

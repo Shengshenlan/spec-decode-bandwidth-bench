@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1040" height="620" viewBox="0 0 1040 620">
+  <title>Fig. 5 - Online serving Pareto front</title>
+  <g>
+    <rect x="0.00" y="0.00" width="1040.00" height="620.00" fill="#ffffff"/>
+    <text x="28.00" y="26.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15.00" font-weight="bold" fill="#0b1220" text-anchor="start" dominant-baseline="middle">Fig. 5 - Online serving Pareto front</text>
+    <text x="28.00" y="44.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#5b6673" text-anchor="start" dominant-baseline="middle">Goodput against tail latency for the replayed mixed arrival stream</text>
+    <line x1="96.00" y1="435.84" x2="496.00" y2="435.84" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="96.00" y1="296.38" x2="496.00" y2="296.38" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="96.00" y1="156.92" x2="496.00" y2="156.92" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="92.00" y1="435.84" x2="96.00" y2="435.84" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="89.00" y="435.84" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">40</text>
+    <line x1="92.00" y1="296.38" x2="96.00" y2="296.38" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="89.00" y="296.38" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">45</text>
+    <line x1="92.00" y1="156.92" x2="96.00" y2="156.92" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="89.00" y="156.92" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">50</text>
+    <line x1="157.26" y1="534.00" x2="157.26" y2="538.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="157.26" y="542.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">2000</text>
+    <line x1="280.47" y1="534.00" x2="280.47" y2="538.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="280.47" y="542.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">2500</text>
+    <line x1="403.67" y1="534.00" x2="403.67" y2="538.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="403.67" y="542.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">3000</text>
+    <rect x="96.00" y="104.00" width="400.00" height="430.00" fill="none" stroke="#2b3441" stroke-width="1.10"/>
+    <text x="296.00" y="567.50" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#0b1220" text-anchor="middle" dominant-baseline="middle">E2E P95 (ms)</text>
+    <text x="44.00" y="319.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#0b1220" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.00 44.00 319.00)">goodput (tok/s)</text>
+    <polyline points="172.16,295.29 173.00,293.86 245.46,292.81" fill="none" stroke="#475569" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+    <circle cx="387.54" cy="354.44" r="4.25" fill="#1d4ed8"/>
+    <text x="387.54" y="340.44" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">always_ar</text>
+    <circle cx="173.00" cy="293.86" r="4.25" fill="#1d4ed8"/>
+    <text x="173.00" y="279.86" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">best_static_k</text>
+    <circle cx="173.00" cy="293.86" r="4.25" fill="#1d4ed8"/>
+    <text x="173.00" y="265.99" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">lookup_table</text>
+    <circle cx="302.61" cy="305.12" r="4.25" fill="#1d4ed8"/>
+    <text x="302.61" y="291.12" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">hf_heuristic</text>
+    <circle cx="172.93" cy="299.23" r="4.25" fill="#1d4ed8"/>
+    <text x="172.93" y="243.60" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">confidence_threshold</text>
+    <circle cx="211.24" cy="303.19" r="4.25" fill="#1d4ed8"/>
+    <text x="211.24" y="219.82" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">smartspec_style</text>
+    <polygon points="172.16,286.65 169.87,292.15 163.94,292.62 168.46,296.49 167.08,302.28 172.16,299.18 177.24,302.28 175.86,296.49 180.37,292.62 174.44,292.15" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+    <text x="172.16" y="206.92" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="bold" fill="#0f766e" text-anchor="middle" dominant-baseline="middle">delayed_spec_gate</text>
+    <circle cx="245.46" cy="292.81" r="4.25" fill="#1d4ed8"/>
+    <text x="245.46" y="278.81" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">oracle</text>
+    <rect x="106.00" y="112.00" width="210.53" height="51.50" fill="#ffffff" stroke="#c8cedb" stroke-width="0.90" rx="3.00" ry="3.00"/>
+    <line x1="114.00" y1="123.25" x2="132.00" y2="123.25" stroke="#0f766e" stroke-width="2.00"/>
+    <polygon points="123.00,118.93 121.86,121.68 118.89,121.92 121.15,123.85 120.46,126.74 123.00,125.19 125.54,126.74 124.85,123.85 127.11,121.92 124.14,121.68" fill="#ffffff" stroke="#ffffff" stroke-width="0.6"/>
+    <polygon points="123.00,120.37 122.24,122.20 120.26,122.36 121.77,123.65 121.31,125.58 123.00,124.55 124.69,125.58 124.23,123.65 125.74,122.36 123.76,122.20" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+    <text x="140.00" y="123.25" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#39424f" text-anchor="start" dominant-baseline="middle">Delayed Speculation Gate (ours)</text>
+    <line x1="114.00" y1="137.75" x2="132.00" y2="137.75" stroke="#1d4ed8" stroke-width="2.00"/>
+    <circle cx="123.00" cy="137.75" r="3.00" fill="#ffffff"/>
+    <circle cx="123.00" cy="137.75" r="2.00" fill="#1d4ed8"/>
+    <text x="140.00" y="137.75" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#39424f" text-anchor="start" dominant-baseline="middle">baseline policy</text>
+    <line x1="114.00" y1="152.25" x2="132.00" y2="152.25" stroke="#475569" stroke-width="2.00" stroke-dasharray="5 4"/>
+    <text x="140.00" y="152.25" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#39424f" text-anchor="start" dominant-baseline="middle">Pareto front</text>
+    <line x1="600.00" y1="435.84" x2="1000.00" y2="435.84" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="600.00" y1="296.38" x2="1000.00" y2="296.38" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="600.00" y1="156.92" x2="1000.00" y2="156.92" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="596.00" y1="435.84" x2="600.00" y2="435.84" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="593.00" y="435.84" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">40</text>
+    <line x1="596.00" y1="296.38" x2="600.00" y2="296.38" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="593.00" y="296.38" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">45</text>
+    <line x1="596.00" y1="156.92" x2="600.00" y2="156.92" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="593.00" y="156.92" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">50</text>
+    <line x1="651.35" y1="534.00" x2="651.35" y2="538.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="651.35" y="542.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">100</text>
+    <line x1="768.57" y1="534.00" x2="768.57" y2="538.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="768.57" y="542.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">120</text>
+    <line x1="885.79" y1="534.00" x2="885.79" y2="538.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="885.79" y="542.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">140</text>
+    <rect x="600.00" y="104.00" width="400.00" height="430.00" fill="none" stroke="#2b3441" stroke-width="1.10"/>
+    <text x="800.00" y="567.50" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#0b1220" text-anchor="middle" dominant-baseline="middle">TTFT P95 (ms)</text>
+    <text x="548.00" y="319.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#0b1220" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.00 548.00 319.00)">goodput (tok/s)</text>
+    <polyline points="694.37,295.29 818.75,293.86 878.07,292.81" fill="none" stroke="#475569" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+    <circle cx="694.37" cy="354.44" r="4.25" fill="#1d4ed8"/>
+    <text x="694.37" y="340.44" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">always_ar</text>
+    <circle cx="818.75" cy="293.86" r="4.25" fill="#1d4ed8"/>
+    <text x="818.75" y="279.86" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">best_static_k</text>
+    <circle cx="818.75" cy="293.86" r="4.25" fill="#1d4ed8"/>
+    <text x="818.75" y="265.99" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">lookup_table</text>
+    <circle cx="818.75" cy="305.12" r="4.25" fill="#1d4ed8"/>
+    <text x="818.75" y="249.50" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">hf_heuristic</text>
+    <circle cx="794.41" cy="299.23" r="4.25" fill="#1d4ed8"/>
+    <text x="794.41" y="229.73" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">confidence_threshold</text>
+    <circle cx="729.44" cy="303.19" r="4.25" fill="#1d4ed8"/>
+    <text x="729.44" y="289.19" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">smartspec_style</text>
+    <polygon points="694.37,286.65 692.09,292.15 686.15,292.62 690.67,296.49 689.29,302.28 694.37,299.18 699.45,302.28 698.07,296.49 702.59,292.62 696.66,292.15" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+    <text x="694.37" y="276.29" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="bold" fill="#0f766e" text-anchor="middle" dominant-baseline="middle">delayed_spec_gate</text>
+    <circle cx="878.07" cy="292.81" r="4.25" fill="#1d4ed8"/>
+    <text x="878.07" y="278.81" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">oracle</text>
+    <rect x="610.00" y="112.00" width="210.53" height="51.50" fill="#ffffff" stroke="#c8cedb" stroke-width="0.90" rx="3.00" ry="3.00"/>
+    <line x1="618.00" y1="123.25" x2="636.00" y2="123.25" stroke="#0f766e" stroke-width="2.00"/>
+    <polygon points="627.00,118.93 625.86,121.68 622.89,121.92 625.15,123.85 624.46,126.74 627.00,125.19 629.54,126.74 628.85,123.85 631.11,121.92 628.14,121.68" fill="#ffffff" stroke="#ffffff" stroke-width="0.6"/>
+    <polygon points="627.00,120.37 626.24,122.20 624.26,122.36 625.77,123.65 625.31,125.58 627.00,124.55 628.69,125.58 628.23,123.65 629.74,122.36 627.76,122.20" fill="#0f766e" stroke="#ffffff" stroke-width="0.6"/>
+    <text x="644.00" y="123.25" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#39424f" text-anchor="start" dominant-baseline="middle">Delayed Speculation Gate (ours)</text>
+    <line x1="618.00" y1="137.75" x2="636.00" y2="137.75" stroke="#1d4ed8" stroke-width="2.00"/>
+    <circle cx="627.00" cy="137.75" r="3.00" fill="#ffffff"/>
+    <circle cx="627.00" cy="137.75" r="2.00" fill="#1d4ed8"/>
+    <text x="644.00" y="137.75" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#39424f" text-anchor="start" dominant-baseline="middle">baseline policy</text>
+    <line x1="618.00" y1="152.25" x2="636.00" y2="152.25" stroke="#475569" stroke-width="2.00" stroke-dasharray="5 4"/>
+    <text x="644.00" y="152.25" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#39424f" text-anchor="start" dominant-baseline="middle">Pareto front</text>
+    <text x="28.00" y="608.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.00" font-weight="normal" fill="#5b6673" text-anchor="start" dominant-baseline="middle">Source: results/v2_paper/serving_replay.json  |  8 policies  |  vector SVG</text>
+  </g>
+</svg>

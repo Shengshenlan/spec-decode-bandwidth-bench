@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="760" height="660" viewBox="0 0 760 660">
+  <title>Fig. 4 - Held-out parity and cross-device transfer</title>
+  <g>
+    <rect x="0.00" y="0.00" width="760.00" height="660.00" fill="#ffffff"/>
+    <text x="28.00" y="26.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15.00" font-weight="bold" fill="#0b1220" text-anchor="start" dominant-baseline="middle">Fig. 4 - Held-out parity and cross-device transfer</text>
+    <text x="28.00" y="44.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#5b6673" text-anchor="start" dominant-baseline="middle">Predicted vs measured decode speedup on held-out shapes</text>
+    <line x1="112.00" y1="475.52" x2="592.00" y2="475.52" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="112.00" y1="338.23" x2="592.00" y2="338.23" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="112.00" y1="200.95" x2="592.00" y2="200.95" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="108.00" y1="475.52" x2="112.00" y2="475.52" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="105.00" y="475.52" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">1</text>
+    <line x1="108.00" y1="338.23" x2="112.00" y2="338.23" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="105.00" y="338.23" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">1.5</text>
+    <line x1="108.00" y1="200.95" x2="112.00" y2="200.95" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="105.00" y="200.95" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">2</text>
+    <line x1="186.71" y1="544.00" x2="186.71" y2="548.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="186.71" y="552.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">1</text>
+    <line x1="336.47" y1="544.00" x2="336.47" y2="548.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="336.47" y="552.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">1.5</text>
+    <line x1="486.23" y1="544.00" x2="486.23" y2="548.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="486.23" y="552.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">2</text>
+    <rect x="112.00" y="104.00" width="480.00" height="440.00" fill="none" stroke="#2b3441" stroke-width="1.10"/>
+    <text x="352.00" y="577.50" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#0b1220" text-anchor="middle" dominant-baseline="middle">measured speedup</text>
+    <text x="60.00" y="324.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#0b1220" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.00 60.00 324.00)">predicted speedup</text>
+    <polyline points="112.00,544.00 592.00,104.00" fill="none" stroke="#5b6673" stroke-width="1.30" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+    <polyline points="112.00,523.39 592.00,39.39" fill="none" stroke="#b6bfcd" stroke-width="0.90" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 3"/>
+    <polyline points="112.00,564.61 592.00,168.61" fill="none" stroke="#b6bfcd" stroke-width="0.90" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 3"/>
+    <circle cx="279.66" cy="393.61" r="3.50" fill="#ffffff"/>
+    <circle cx="279.66" cy="393.61" r="2.50" fill="#1d4ed8"/>
+    <circle cx="308.51" cy="352.49" r="3.50" fill="#ffffff"/>
+    <circle cx="308.51" cy="352.49" r="2.50" fill="#1d4ed8"/>
+    <circle cx="290.90" cy="339.35" r="3.50" fill="#ffffff"/>
+    <circle cx="290.90" cy="339.35" r="2.50" fill="#1d4ed8"/>
+    <circle cx="243.34" cy="373.76" r="3.50" fill="#ffffff"/>
+    <circle cx="243.34" cy="373.76" r="2.50" fill="#1d4ed8"/>
+    <circle cx="400.80" cy="288.09" r="3.50" fill="#ffffff"/>
+    <circle cx="400.80" cy="288.09" r="2.50" fill="#1d4ed8"/>
+    <circle cx="299.59" cy="373.97" r="3.50" fill="#ffffff"/>
+    <circle cx="299.59" cy="373.97" r="2.50" fill="#1d4ed8"/>
+    <circle cx="191.78" cy="464.70" r="3.50" fill="#ffffff"/>
+    <circle cx="191.78" cy="464.70" r="2.50" fill="#1d4ed8"/>
+    <circle cx="152.87" cy="493.68" r="3.50" fill="#ffffff"/>
+    <circle cx="152.87" cy="493.68" r="2.50" fill="#1d4ed8"/>
+    <circle cx="308.14" cy="342.50" r="3.50" fill="#ffffff"/>
+    <circle cx="308.14" cy="342.50" r="2.50" fill="#1d4ed8"/>
+    <circle cx="241.76" cy="406.72" r="3.50" fill="#ffffff"/>
+    <circle cx="241.76" cy="406.72" r="2.50" fill="#1d4ed8"/>
+    <circle cx="172.02" cy="481.95" r="3.50" fill="#ffffff"/>
+    <circle cx="172.02" cy="481.95" r="2.50" fill="#1d4ed8"/>
+    <circle cx="136.98" cy="507.47" r="3.50" fill="#ffffff"/>
+    <circle cx="136.98" cy="507.47" r="2.50" fill="#1d4ed8"/>
+    <circle cx="349.25" cy="336.03" r="3.50" fill="#ffffff"/>
+    <circle cx="349.25" cy="336.03" r="2.50" fill="#1d4ed8"/>
+    <circle cx="485.36" cy="194.71" r="3.50" fill="#ffffff"/>
+    <circle cx="485.36" cy="194.71" r="2.50" fill="#1d4ed8"/>
+    <circle cx="510.34" cy="151.86" r="3.50" fill="#ffffff"/>
+    <circle cx="510.34" cy="151.86" r="2.50" fill="#1d4ed8"/>
+    <circle cx="476.46" cy="159.12" r="3.50" fill="#ffffff"/>
+    <circle cx="476.46" cy="159.12" r="2.50" fill="#1d4ed8"/>
+    <text x="124.00" y="122.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.00" font-weight="normal" fill="#1d4ed8" text-anchor="start" dominant-baseline="middle">analytic: n=16, MAPE 4.8%, dir-err 0%</text>
+    <circle cx="279.66" cy="475.52" r="3.50" fill="#ffffff"/>
+    <circle cx="279.66" cy="475.52" r="2.50" fill="#b91c1c"/>
+    <circle cx="308.51" cy="263.20" r="3.50" fill="#ffffff"/>
+    <circle cx="308.51" cy="263.20" r="2.50" fill="#b91c1c"/>
+    <circle cx="290.90" cy="263.20" r="3.50" fill="#ffffff"/>
+    <circle cx="290.90" cy="263.20" r="2.50" fill="#b91c1c"/>
+    <circle cx="243.34" cy="263.20" r="3.50" fill="#ffffff"/>
+    <circle cx="243.34" cy="263.20" r="2.50" fill="#b91c1c"/>
+    <circle cx="349.25" cy="475.52" r="3.50" fill="#ffffff"/>
+    <circle cx="349.25" cy="475.52" r="2.50" fill="#b91c1c"/>
+    <circle cx="485.36" cy="263.20" r="3.50" fill="#ffffff"/>
+    <circle cx="485.36" cy="263.20" r="2.50" fill="#b91c1c"/>
+    <circle cx="510.34" cy="263.20" r="3.50" fill="#ffffff"/>
+    <circle cx="510.34" cy="263.20" r="2.50" fill="#b91c1c"/>
+    <circle cx="476.46" cy="263.20" r="3.50" fill="#ffffff"/>
+    <circle cx="476.46" cy="263.20" r="2.50" fill="#b91c1c"/>
+    <text x="124.00" y="142.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.00" font-weight="normal" fill="#b91c1c" text-anchor="start" dominant-baseline="middle">same_budget_lookup: n=8, MAPE 25.2%, dir-err 25%</text>
+    <text x="584.00" y="532.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.50" font-weight="normal" fill="#5b6673" text-anchor="end" dominant-baseline="middle">+/-10% band</text>
+    <text x="28.00" y="648.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.00" font-weight="normal" fill="#5b6673" text-anchor="start" dominant-baseline="middle">Source: results/v2_paper/stage1_l4_calibration.json  |  24 held-out points  |  vector SVG</text>
+  </g>
+</svg>

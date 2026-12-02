@@ -1,8 +1,8 @@
 {
   "schema": "paper-figures/v1",
-  "generated_utc": "2026-12-02T07:48:59Z",
-  "root": "/Users/zhulan/.t3/worktrees/spec-decode-bandwidth-bench/t3-f09888a5-665187a12a8ecbbd",
-  "out_dir": "/Users/zhulan/.t3/worktrees/spec-decode-bandwidth-bench/t3-f09888a5-665187a12a8ecbbd/results/v2_paper/figs",
+  "generated_utc": "2026-12-02T08:18:14Z",
+  "root": "/Users/zhulan/projects/spec-decode-bandwidth-bench",
+  "out_dir": "/Users/zhulan/projects/spec-decode-bandwidth-bench/results/v2_paper/figs",
   "renderer": "none (pure-stdlib SVG)",
   "inputs": {
     "archive_audit": "results/v2_paper/archive_audit.json",
@@ -11,8 +11,12 @@
       "l4": "results/v2_paper/hardware_profile_l4.json",
       "t4": "results/v2_paper/hardware_profile_t4.json"
     },
-    "optional_calibration": [],
-    "optional_serving": []
+    "optional_calibration": [
+      "results/v2_paper/stage1_l4_calibration.json"
+    ],
+    "optional_serving": [
+      "results/v2_paper/serving_replay.json"
+    ]
   },
   "figures": [
     {
@@ -326,33 +330,74 @@
     {
       "figure": "fig4",
       "title": "Fig. 4 - Held-out parity and cross-device transfer",
-      "file": null,
-      "status": "skipped_missing_input",
-      "missing_inputs": [
-        "results/v2_paper/stage1_l4_calibration.json",
-        "results/v2_paper/stage1_calibration.json",
-        "results/v2_paper/stage2_l4_calibration.json"
+      "file": "results/v2_paper/figs/fig4_parity_plot.svg",
+      "status": "rendered",
+      "missing_inputs": [],
+      "searched": [
+        "results/v2_paper/stage1_l4_calibration.json"
       ],
-      "searched": [],
-      "layout": {}
+      "layout": {
+        "text_collisions": 0,
+        "width": 760.0
+      },
+      "bytes": 8185,
+      "exports": {
+        ".png": "skipped_no_renderer",
+        ".pdf": "skipped_no_renderer"
+      },
+      "key_values": {
+        "n_total": 24,
+        "mape": {
+          "analytic": 0.04847578051713511,
+          "same_budget_lookup": 0.2518226034643513
+        },
+        "direction_error_rate": {
+          "analytic": 0.0,
+          "same_budget_lookup": 0.25
+        }
+      }
     },
     {
       "figure": "fig5",
       "title": "Fig. 5 - Online serving Pareto front",
-      "file": null,
-      "status": "skipped_missing_input",
-      "missing_inputs": [
-        "results/v2_paper/serving_replay.json",
-        "results/v2_paper/serving_replay_l4.json",
-        "results/v2_paper/serving_replay_a100.json"
+      "file": "results/v2_paper/figs/fig5_serving_pareto.svg",
+      "status": "rendered",
+      "missing_inputs": [],
+      "searched": [
+        "results/v2_paper/serving_replay.json"
       ],
-      "searched": [],
-      "layout": {}
+      "layout": {
+        "text_collisions": 0,
+        "width": 1040.0
+      },
+      "bytes": 15488,
+      "exports": {
+        ".png": "skipped_no_renderer",
+        ".pdf": "skipped_no_renderer"
+      },
+      "key_values": {
+        "n": 8,
+        "policies": [
+          "always_ar",
+          "best_static_k",
+          "lookup_table",
+          "hf_heuristic",
+          "confidence_threshold",
+          "smartspec_style",
+          "delayed_spec_gate",
+          "oracle"
+        ],
+        "frontier": [
+          "delayed_spec_gate",
+          "best_static_k",
+          "oracle"
+        ]
+      }
     }
   ],
   "counts": {
-    "rendered": 3,
-    "skipped_missing_input": 2,
+    "rendered": 5,
+    "skipped_missing_input": 0,
     "skipped_no_usable_rows": 0
   }
 }

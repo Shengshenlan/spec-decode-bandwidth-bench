@@ -1286,10 +1286,10 @@ def analyze_hardware(devices: Dict[str, Dict[str, Any]]) -> Optional[Dict[str, A
 # Analysis: optional Stage-2 / Stage-4 inputs (Fig 4, Fig 5)
 # ---------------------------------------------------------------------------
 
-_PICK_PREDICTED = ("predicted_speedup", "predicted", "prediction", "speedup_pred",
-                   "pred", "model_speedup", "y_pred")
-_PICK_ACTUAL = ("measured_speedup", "actual_speedup", "actual", "measured", "observed",
-                "truth", "y_true", "speedup_measured")
+_PICK_PREDICTED = ("predicted_speedup", "predicted_speedup_e2e", "predicted", "prediction",
+                   "speedup_pred", "pred", "model_speedup", "y_pred")
+_PICK_ACTUAL = ("measured_speedup", "measured_speedup_e2e", "actual_speedup", "actual",
+                "measured", "observed", "truth", "y_true", "speedup_measured")
 _PICK_PREDICTOR = ("predictor", "method", "model_name", "strategy", "arm")
 _PICK_OVERHEAD = ("overhead_ms", "misfire_ms", "extra_ms", "penalty_ms")
 _PICK_POLICY = ("policy", "name", "label", "strategy", "arm", "controller")
@@ -1351,7 +1351,39 @@ def _direction(value: float) -> int:
 def analyze_parity(payload: Optional[Dict[str, Any]],
                    path: Optional[Path] = None,
                    root: Path = REPO_ROOT) -> Optional[Dict[str, Any]]:
-    rows = _rows_of(payload, ("predictions", "rows", "points", "records", "parity"))
+    rows: List[Dict[str, Any]] = []
+    if isinstance(payload, dict) and isinstance(payload.get("holdout"), dict):
+        # Native stage1-l4-calibration/v1 schema (Issue #7)
+        holdout = payload["holdout"]
+        for split in ("gamma_m1", "batch_m1", "m2_zero_shot"):
+            section = holdout.get(split)
+            if not isinstance(section, dict):
+                continue
+            s_rows = section.get("rows") or []
+            lookup_preds = section.get("lookup_predictions") or []
+            for idx, r in enumerate(s_rows):
+                if not isinstance(r, dict):
+                    continue
+                row_a = dict(r)
+                row_a.setdefault("predictor", "analytic")
+                row_a.setdefault("split", split)
+                row_a.setdefault("id", f"{split}-{r.get('model')}-b{r.get('batch')}-g{r.get('gamma')}")
+                rows.append(row_a)
+                if idx < len(lookup_preds) and _num(lookup_preds[idx]) is not None:
+                    row_l = dict(r)
+                    row_l["predictor"] = "same_budget_lookup"
+                    row_l["predicted_speedup"] = float(lookup_preds[idx])
+                    row_l["split"] = split
+                    row_l["id"] = f"{split}-{r.get('model')}-b{r.get('batch')}-g{r.get('gamma')}"
+                    rows.append(row_l)
+        if not rows and isinstance(holdout.get("pooled"), dict):
+            for r in holdout["pooled"].get("rows") or []:
+                if isinstance(r, dict):
+                    row_a = dict(r)
+                    row_a.setdefault("predictor", "analytic")
+                    rows.append(row_a)
+    if not rows:
+        rows = _rows_of(payload, ("predictions", "rows", "points", "records", "parity"))
     grouped: Dict[str, List[Dict[str, Any]]] = {}
     for row in rows:
         predicted = _first_number(row, _PICK_PREDICTED)
@@ -1399,6 +1431,29 @@ def analyze_serving(payload: Optional[Dict[str, Any]],
                     root: Path = REPO_ROOT) -> Optional[Dict[str, Any]]:
     rows = _rows_of(payload, ("policies", "results", "arms", "baselines", "points",
                               "serve", "serving"))
+    if not rows and isinstance(payload, dict) and isinstance(payload.get("trajectories"), dict):
+        # Native serving_replay.py schema (Issue #9)
+        trajs = payload["trajectories"]
+        chosen = None
+        for pref in ("bursty-load0.95", "poisson-load0.95", "bursty-load0.5", "poisson-load0.5"):
+            if isinstance(trajs.get(pref), dict) and isinstance(trajs[pref].get("policies"), dict):
+                chosen = trajs[pref]["policies"]
+                break
+        if chosen is None:
+            for val in trajs.values():
+                if isinstance(val, dict) and isinstance(val.get("policies"), dict):
+                    chosen = val["policies"]
+                    break
+        if chosen:
+            has_best_static = "best_static_k" in chosen
+            for key, entry in chosen.items():
+                if not isinstance(entry, dict):
+                    continue
+                if has_best_static and key.startswith("static_k_"):
+                    continue
+                row = dict(entry)
+                row.setdefault("policy", key)
+                rows.append(row)
     points: List[Dict[str, Any]] = []
     for row in rows:
         goodput = _first_number(row, _PICK_GOODPUT)
