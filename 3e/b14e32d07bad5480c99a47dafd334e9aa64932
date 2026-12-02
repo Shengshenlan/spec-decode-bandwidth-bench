@@ -1,0 +1,28 @@
+code/stage2_matrix_experiment.py
+  s_36a27116aa62cd::t_f2b6b3c0136971 50
+  s_36a27116aa62cd::t_94dd800ca5d0c8 841-842,1189-1194
+  s_36a27116aa62cd::t_2c8ab80ad7dbf6 766-771,800,839-840
+  s_36a27116aa62cd::t_6c97b1890b42f8 1-49,51-765,772-799,801-838,843-1188,1195-1771,1774-1934
+  s_36a27116aa62cd::t_e5b9f6a3b44bd9 1772-1773
+tests/test_stage2_matrix_experiment.py
+  s_36a27116aa62cd::t_07bdf6ab49ee74 400-410,412
+  s_36a27116aa62cd::t_99a0e956738efc 496-498,531,598-603,697,704
+  s_36a27116aa62cd::t_509200f1acca25 1-399,411,413-495,499-530,532-595,604-696,698-703,705-779
+  s_36a27116aa62cd::t_1fd86e9e8036ef 596-597
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3eb14e32d07bad5480c99a47dafd334e9aa64932",
+  "prompts": {},
+  "sessions": {
+    "s_36a27116aa62cd": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a235a9-442a-704b-872a-183d81782a52",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
