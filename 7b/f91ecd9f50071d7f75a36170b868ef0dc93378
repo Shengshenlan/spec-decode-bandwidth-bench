@@ -1,0 +1,19 @@
+paper/protocol.md
+  s_09d0123bee7055::t_da12857a5e1e11 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7bf91ecd9f50071d7f75a36170b868ef0dc93378",
+  "prompts": {},
+  "sessions": {
+    "s_09d0123bee7055": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2361f-62d7-7450-8188-d99cbdbdc85e",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
