@@ -45,6 +45,7 @@ def main():
     p.add_argument('--inputs',type=Path)
     p.add_argument('--minutes',type=int,default=33,choices=range(5,61),metavar='5..60')
     p.add_argument('--out-dir',type=Path,required=True,help='a NEW directory on the local host')
+    p.add_argument('--high-mem',action='store_true',help='request a high host-RAM T4 or A100 shape')
     p.add_argument('--confirm',action='store_true')
     a=p.parse_args()
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,40}',a.label): p.error('invalid session label')
@@ -52,7 +53,8 @@ def main():
     if not a.confirm: print(remote_job(a)); return 0
     dest=a.out_dir; dest.mkdir(parents=True,exist_ok=False)
     session='paper-'+a.label
-    status={'label':a.label,'requested_gpu':a.gpu,'models':a.models,'suites':a.suites,'budget_minutes':a.minutes}
+    status={'label':a.label,'requested_gpu':a.gpu,'models':a.models,'suites':a.suites,'budget_minutes':a.minutes,
+            'high_mem':a.high_mem,'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
     def save(): (dest/'status.json').write_text(json.dumps(status,indent=2)+'\n')
     save()
     def interrupt(*_): raise KeyboardInterrupt
@@ -76,10 +78,11 @@ def main():
                 for name in FILES: z.write(CODE/name,name)
                 if a.inputs: z.write(a.inputs,'inputs.jsonl')
                 z.writestr('job.sh',remote_job(a))
-            r=call('new','--gpu',a.gpu,'-s',session,timeout=180)
+            shape=['--high-mem','true'] if a.high_mem else []
+            r=call('new','--gpu',a.gpu,'-s',session,*shape,timeout=180)
             if r.returncode:
                 output=r.stderr+r.stdout
-                status['state']='allocation_failed'; status['detail']=next((s for s in ('Service Unavailable','Forbidden','Too Many Requests','Too many assignments','Unauthorized') if s in output),'CLI allocation failure'); save(); print(status,flush=True); return 2
+                status['state']='allocation_failed'; status['detail']=next((s for s in ('Service Unavailable','Forbidden','Too Many Requests','Too many assignments','Unauthorized','Gateway Timeout','Read timed out','SSLError','ProxyError','ConnectionError') if s in output),'CLI allocation failure'); save(); print(status,flush=True); return 2
             allocated=True
             end=time.monotonic()+60*a.minutes
             status['state']='allocated'; save(); print(f'{session}: allocated',flush=True)

@@ -1424,14 +1424,14 @@
           "measured_speedup_decode": 1.5882171812880186,
           "predicted_speedup_decode": 1.5868151692142787,
           "measured_speedup_e2e": 1.465180239045146,
-          "predicted_speedup_e2e": 1.5005159292936476,
+          "predicted_speedup_e2e": 1.5067385775275224,
           "mean_yield_measured": 3.100609756097561,
           "mean_yield_predicted": 3.100609756097561,
           "round_ms_measured": 27.682507268292927,
           "round_ms_predicted": 27.999146238705453,
           "ar_latency_ms": 1023.2087465624886,
           "spec_latency_ms": 641.7097107500069,
-          "error_e2e": 0.024116957973395747,
+          "error_e2e": 0.028363976918948763,
           "error_decode": -0.0008827584100323804
         },
         {
@@ -1533,7 +1533,7 @@
         "predicted": {
           "1": 1.2983099257134665,
           "2": 1.448092588267268,
-          "3": 1.5005159292936476,
+          "3": 1.5067385775275224,
           "5": 1.4959442466194264,
           "8": 1.3706002950351472
         },
@@ -2439,7 +2439,7 @@
           "short_output_gain_m2_vs_m1": 0.15346408905842757,
           "nq_crossing_from_below_confirmed": false
         },
-        "note": "Stage 1 L4 results contain GSM8K/fixed-length prompts only, so the NQ-Open crossover is a model extrapolation. The model predicts both M1 and M2 already exceed 1.0x on vLLM CUDA Graph at L>=4, i.e. the hypothesis that M2 is the first to cross 1.0x cannot be confirmed here; Stage 2 must measure NQ-Open directly. M2 nevertheless reaches a higher short-output speedup and an equal-or-earlier L_crit."
+        "note": "Stage 1 includes eight natural NQ-Open development prompts per arm, not a measured fixed-output sweep at t=256. The model predicts both M1 and M2 already exceed 1.0x on vLLM CUDA Graph at L>=4, i.e. the hypothesis that M2 is the first to cross 1.0x cannot be confirmed here; an independent paired sweep is required. M2 is predicted to have a higher short-output speedup and an equal-or-earlier L_crit."
       },
       "transfer_mode": "zero-shot: hardware constants and survival frozen from M1"
     },
@@ -2954,7 +2954,7 @@
         "observations": {
           "analytic_over_lookup_mape_ratio": 0.2486880435427845,
           "analytic_direction_error": 0.0,
-          "lookup_direction_error": 0.0
+          "lookup_direction_error": 0.1875
         },
         "criterion": "MAPE <= 75% of lookup and direction error not worse",
         "passed": true
@@ -2963,11 +2963,12 @@
     "all_passed": true,
     "decision": "GO",
     "unverified_claims": [
-      "NQ-Open short-output crossover: no NQ-Open rows exist in the Stage 1 L4 archive; the model predicts both M1 and M2 above 1.0x at L>=4 (M1 L_crit=4, M2 L_crit=4), so the 'M2 crosses 1.0x first' hypothesis is neither confirmed nor refuted -- Stage 2 must measure it."
+      "NQ-Open short-output crossover: natural development rows do not identify a fixed-length threshold; the model first predicts a win at L=4 (M1 L_crit=4, M2 L_crit=4), so the 'M2 crosses 1.0x first' hypothesis is neither confirmed nor refuted -- Stage 2 must measure it."
     ],
     "rationale": "Stage 2-3 proceed only if every held-out error gate passes; a NO-GO means the analytic model must not replace the simple lookup baseline in the online controller."
   },
   "notes": [
+    "The legacy lookup_same_budget key denotes eight table records, not equal data access. The analytic fit uses 14 engine/batch conditions and hardware microbenchmarks. The natural-length sweep uses shared development prompts and realized output lengths: conditional prediction, not an online policy.",
     "The hardware profile stores F_eff and lm_head at the eight powers of two M in [1, 128]; the model interpolates log-log between samples, so 'M = 1..128' is the measured range, not 128 separate measurements.",
     "BW_eff uses the read+write (copy) convention of the hardware profile; the measured lm_head wall time independently implies ~252 GB/s, consistent with that convention.",
     "The 0.5B draft is not profiled: it borrows the measured 1.5B F_eff(M) curve, which varies by <5% across the four profiled model shapes.",

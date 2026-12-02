@@ -22,7 +22,8 @@ What this script does
 2. Fits a small, dimensionally explicit parameter set on a deliberately tiny
    *calibration* subset only (M1, vLLM CUDA Graph, ``gamma in {0, 3}``,
    ``B in {1, 4, 16}``).
-3. Runs leakage-free held-out prediction and reports the error:
+3. Holds out configurations (not prompts); the natural-length predictions
+   are conditioned on the measured output length, not available at arrival:
      * unseen draft lengths M1 ``gamma in {1, 2, 5, 8}``;
      * unseen batch sizes ``B in {2, 8, 32, 64}`` and the measured vs
        predicted ``B_crit`` (identical-prompt and heterogeneous prompt mixes);
@@ -30,7 +31,8 @@ What this script does
        ``gamma*`` moves from 3 to 5 and whether short outputs (the NQ-Open
        regime) cross ``1.0x``.
    Every held-out number is compared against the repository's
-   :class:`roofline_model.LookupTableBaseline` at the *same* calibration budget.
+   :class:`roofline_model.LookupTableBaseline` with eight records (not an
+   equal-measurement-budget comparison).
 4. Applies explicit Stage 2-3 Go/No-Go gates and writes the structured report
    to ``results/v2_paper/stage1_l4_calibration.json``.
 
@@ -940,8 +942,9 @@ def _predict_gamma_e2e(calibration: Calibration, results: Stage1Results,
     ar_seconds = 0.0
     spec_seconds = 0.0
     blocks = list(results.raw["vllm"][section])
-    if section != "engine_axis_m1":
-        blocks.extend(results.raw["vllm"]["engine_axis_m1"])
+    if model == M1 and section == "gamma_sweep_m1" and gamma == 3:
+        blocks.extend(row for row in results.raw["vllm"]["engine_axis_m1"]
+                      if row["cudagraph_mode"] == "DEFAULT")
     for block in blocks:
         if int(block["gamma"]) != gamma:
             continue
@@ -1293,8 +1296,8 @@ def short_output_probe(calibration: Calibration,
 
     NQ-Open answers are a handful of tokens, so this probe sweeps the output
     length at a fixed short prompt and reports the smallest ``L`` for which
-    speculation reaches ``1.0x``.  The Stage 1 archive contains no NQ-Open
-    records, therefore the result is a *model prediction*, not a validation.
+    speculation reaches ``1.0x``. Stage 1 includes naturally stopping NQ-Open
+    development prompts, not a controlled sweep at this fixed prompt length.
     """
     prompt_tokens = 256.0
     lengths = (2, 3, 4, 5, 6, 8, 12, 16, 32, 64, 128, 256)
@@ -1327,11 +1330,11 @@ def short_output_probe(calibration: Calibration,
         "nq_crossing_from_below_confirmed": False,
     }
     out["note"] = (
-        "Stage 1 L4 results contain GSM8K/fixed-length prompts only, so the "
-        "NQ-Open crossover is a model extrapolation. The model predicts both M1 "
+        "Stage 1 includes eight natural NQ-Open development prompts per arm, "
+        "not a measured fixed-output sweep at t=256. The model predicts both M1 "
         "and M2 already exceed 1.0x on vLLM CUDA Graph at L>=4, i.e. the "
         "hypothesis that M2 is the first to cross 1.0x cannot be confirmed here; "
-        "Stage 2 must measure NQ-Open directly. M2 nevertheless reaches a higher "
+        "an independent paired sweep is required. M2 is predicted to have a higher "
         "short-output speedup and an equal-or-earlier L_crit."
     )
     return out
@@ -1420,7 +1423,7 @@ def build_gates(sections: Mapping[str, object]) -> dict:
             "observations": {
                 "analytic_over_lookup_mape_ratio": analytic_lookup_ratio,
                 "analytic_direction_error": pooled["direction_error_rate"],
-                "lookup_direction_error": lookup["pooled"]["direction_error_rate"],
+                "lookup_direction_error": lookup["pooled_lookup"]["direction_error_rate"],
             },
             "criterion": (
                 f"MAPE <= {GATE_MAX_LOOKUP_MAPE_RATIO:.0%} of lookup and "
@@ -1428,7 +1431,7 @@ def build_gates(sections: Mapping[str, object]) -> dict:
             ),
             "passed": analytic_lookup_ratio <= GATE_MAX_LOOKUP_MAPE_RATIO
             and pooled["direction_error_rate"]
-            <= lookup["pooled"]["direction_error_rate"],
+            <= lookup["pooled_lookup"]["direction_error_rate"],
         },
     ]
     passed = all(check["passed"] for check in checks)
@@ -1437,8 +1440,8 @@ def build_gates(sections: Mapping[str, object]) -> dict:
         "all_passed": passed,
         "decision": "GO" if passed else "NO-GO",
         "unverified_claims": [
-            "NQ-Open short-output crossover: no NQ-Open rows exist in the Stage 1 "
-            "L4 archive; the model predicts both M1 and M2 above 1.0x at L>=4 "
+            "NQ-Open short-output crossover: natural development rows do not identify "
+            "a fixed-length threshold; the model first predicts a win at L=4 "
             f"(M1 L_crit={probe['m1_l_crit']}, M2 L_crit={probe['m2_l_crit']}), "
             "so the 'M2 crosses 1.0x first' hypothesis is neither confirmed nor "
             "refuted -- Stage 2 must measure it.",
@@ -1654,6 +1657,10 @@ def build_report(profile_path: Path = PROFILE_PATH,
         "lookup_baseline": lookup_comparison,
         "gates": build_gates(sections),
         "notes": [
+            "The legacy lookup_same_budget key denotes eight table records, not equal "
+            "data access. The analytic fit uses 14 engine/batch conditions and hardware "
+            "microbenchmarks. The natural-length sweep uses shared development prompts "
+            "and realized output lengths: conditional prediction, not an online policy.",
             "The hardware profile stores F_eff and lm_head at the eight powers of "
             "two M in [1, 128]; the model interpolates log-log between samples, so "
             "'M = 1..128' is the measured range, not 128 separate measurements.",

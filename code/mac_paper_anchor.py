@@ -15,6 +15,8 @@ import json
 from pathlib import Path
 import platform
 import random
+import re
+import string
 import subprocess
 import time
 
@@ -32,6 +34,12 @@ def file_sha(path):
     with open(path,'rb') as f:
         for b in iter(lambda:f.read(4<<20),b''): h.update(b)
     return h.hexdigest()
+
+
+def normalize_answer(text):
+    """English QA diagnostic: lowercase, strip ASCII punctuation/articles, collapse spaces."""
+    plain = text.lower().translate(str.maketrans('', '', string.punctuation))
+    return ' '.join(re.sub(r'\b(a|an|the)\b', ' ', plain).split())
 
 
 def time_request(mx, generators, target, draft, tok, case, gamma):
@@ -61,7 +69,8 @@ def time_request(mx, generators, target, draft, tok, case, gamma):
     v=len(tok.encode(visible,add_special_tokens=False)) if visible else 0
     return dict(seconds=elapsed, ttft_ms=1000*first, raw_tokens=len(ids), visible_tokens=v,
                 delivered_tokens=len(ids) if case['fixed'] else v, accepted_emitted=accepted,
-                raw_sha256=digest(ids), visible_sha256=sha256_text(visible), finish_reason=reason,
+                raw_sha256=digest(ids), visible_sha256=sha256_text(visible),
+                normalized_sha256=sha256_text(normalize_answer(visible)), finish_reason=reason,
                 stop_reason=stop)
 
 
@@ -70,6 +79,7 @@ def main():
     for key in MODELS: p.add_argument('--'+key,type=Path)
     p.add_argument('--suites',nargs='+',choices=['fixed','context','nq_open','spec_bench'],required=True)
     p.add_argument('--inputs',type=Path); p.add_argument('--session',required=True)
+    p.add_argument('--reverse-arms', action='store_true')
     p.add_argument('--output',type=Path,required=True)
     a=p.parse_args()
     if a.output.exists(): p.error('use a fresh file per session; never mix or overwrite runs')
@@ -94,7 +104,7 @@ def main():
     with a.output.open('x') as f:
         append(f,dict(record='engine',**common,models=meta,suites=a.suites,planned_pairs=len(cases),
                       input_sha256=file_sha(a.inputs) if a.inputs else None,
-                      runner_sha256=file_sha(__file__),case_generator_sha256=file_sha(Path(__file__).with_name('paper_measure.py')),
+                      reverse_arms=a.reverse_arms,runner_sha256=file_sha(__file__),case_generator_sha256=file_sha(Path(__file__).with_name('paper_measure.py')),
                       device=subprocess.check_output(['sysctl','-n','machdep.cpu.brand_string'],text=True).strip(),
                       memory_bytes=int(subprocess.check_output(['sysctl','-n','hw.memsize'])),
                       os=platform.platform(),python=platform.python_version(),
@@ -103,6 +113,7 @@ def main():
         for g in (0,3,3,0): time_request(mx,generators,target,draft,tok,warm,g)
         for i,c in enumerate(cases):
             arms=[0,3]; rng.shuffle(arms)
+            if a.reverse_arms: arms.reverse()
             for pos,g in enumerate(arms):
                 data=time_request(mx,generators,target,draft,tok,c,g)
                 append(f,dict(record='request',**common,gamma=g,pair_position=pos,sequence=i,
