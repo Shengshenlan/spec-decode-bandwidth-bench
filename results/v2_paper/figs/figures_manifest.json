@@ -1,0 +1,358 @@
+{
+  "schema": "paper-figures/v1",
+  "generated_utc": "2026-12-02T07:48:59Z",
+  "root": "/Users/zhulan/.t3/worktrees/spec-decode-bandwidth-bench/t3-f09888a5-665187a12a8ecbbd",
+  "out_dir": "/Users/zhulan/.t3/worktrees/spec-decode-bandwidth-bench/t3-f09888a5-665187a12a8ecbbd/results/v2_paper/figs",
+  "renderer": "none (pure-stdlib SVG)",
+  "inputs": {
+    "archive_audit": "results/v2_paper/archive_audit.json",
+    "stage1_l4_results": "results/v2_paper/stage1_l4_results.json",
+    "hardware": {
+      "l4": "results/v2_paper/hardware_profile_l4.json",
+      "t4": "results/v2_paper/hardware_profile_t4.json"
+    },
+    "optional_calibration": [],
+    "optional_serving": []
+  },
+  "figures": [
+    {
+      "figure": "fig1",
+      "title": "Fig. 1 - Evaluation pitfalls and the engine-overhead axis",
+      "file": "results/v2_paper/figs/fig1_pitfalls_and_engine_axis.svg",
+      "status": "rendered",
+      "missing_inputs": [],
+      "layout": {
+        "text_collisions": 0,
+        "width": 1240.0
+      },
+      "key_values": {
+        "naive_relative_error": {
+          "gsm8k": -0.16685437419193871,
+          "nq_open": -0.26112122788761705
+        },
+        "naive_yield": {
+          "gsm8k": 2.6312265535504396,
+          "nq_open": 1.5254271424255648
+        },
+        "measured_yield": {
+          "gsm8k": 3.1581832419733753,
+          "nq_open": 2.064516129032258
+        },
+        "nq_goodput_inflation": 1.1162790697674418,
+        "engine_speedup": {
+          "hf_sdpa": {
+            "gsm8k": 0.8054477892243574,
+            "nq_open": 0.49867023015547823
+          },
+          "vllm_eager": {
+            "gsm8k": 1.0201055121114984,
+            "nq_open": 0.4118518325913565
+          },
+          "vllm_cudagraph": {
+            "gsm8k": 1.577231558632516,
+            "nq_open": 0.6447253794975932
+          }
+        }
+      },
+      "bytes": 18890,
+      "exports": {
+        ".png": "skipped_no_renderer",
+        ".pdf": "skipped_no_renderer"
+      }
+    },
+    {
+      "figure": "fig2",
+      "title": "Fig. 2 - Hardware bandwidth axis and narrow-matrix efficiency",
+      "file": "results/v2_paper/figs/fig2_hardware_skinny_gemm.svg",
+      "status": "rendered",
+      "missing_inputs": [],
+      "layout": {
+        "text_collisions": 0,
+        "width": 1240.0
+      },
+      "key_values": {
+        "bandwidth_GB_s": {
+          "l4": 230.49,
+          "t4": 240.179
+        },
+        "lm_head_share": {
+          "l4": {
+            "qwen2.5-1.5b-instruct": 0.1511909310915807,
+            "qwen2.5-3b-instruct": 0.10084105003822955,
+            "qwen2.5-7b-instruct": 0.07708279262912017,
+            "llama-3.2-3b-instruct": 0.12264381884944921
+          },
+          "t4": {
+            "qwen2.5-1.5b-instruct": 0.1511909310915807,
+            "qwen2.5-3b-instruct": 0.10084105003822955,
+            "qwen2.5-7b-instruct": 0.07708279262912017,
+            "llama-3.2-3b-instruct": 0.12264381884944921
+          }
+        },
+        "F_eff_max_tflops": {
+          "l4": {
+            "qwen2.5-1.5b-instruct": 29.245,
+            "qwen2.5-3b-instruct": 29.498,
+            "qwen2.5-7b-instruct": 29.123,
+            "llama-3.2-3b-instruct": 30.623
+          },
+          "t4": {
+            "qwen2.5-1.5b-instruct": 24.672,
+            "qwen2.5-3b-instruct": 24.769,
+            "qwen2.5-7b-instruct": 23.97,
+            "llama-3.2-3b-instruct": 24.344
+          }
+        }
+      },
+      "bytes": 26808,
+      "exports": {
+        ".png": "skipped_no_renderer",
+        ".pdf": "skipped_no_renderer"
+      }
+    },
+    {
+      "figure": "fig3",
+      "title": "Fig. 3 - Batch knee and the gamma* shift",
+      "file": "results/v2_paper/figs/fig3_batch_knee_and_gamma_shift.svg",
+      "status": "rendered",
+      "missing_inputs": [],
+      "layout": {
+        "text_collisions": 0,
+        "width": 1260.0
+      },
+      "key_values": {
+        "b_crit": {
+          "identical": 34.84309191561035,
+          "diverse": 22.83908794255488
+        },
+        "b_crit_method": "batch where the measured spec/AR aggregate-goodput speedup crosses 1.0x, interpolated geometrically in log-batch and log-ratio between the two bracketing sampled batch sizes",
+        "curves": {
+          "m1": {
+            "gsm8k": [
+              [
+                0,
+                1.0
+              ],
+              [
+                1,
+                1.3656281891643218
+              ],
+              [
+                2,
+                1.5021579248859498
+              ],
+              [
+                3,
+                1.577231558632516
+              ],
+              [
+                5,
+                1.4918654568344807
+              ],
+              [
+                8,
+                1.357368901742341
+              ]
+            ],
+            "nq_open": [
+              [
+                0,
+                1.0
+              ],
+              [
+                1,
+                0.7631070382656047
+              ],
+              [
+                2,
+                0.6583195031611874
+              ],
+              [
+                3,
+                0.6447253794975932
+              ],
+              [
+                5,
+                0.49262797579563156
+              ],
+              [
+                8,
+                0.36747748577764305
+              ]
+            ]
+          },
+          "m2": {
+            "gsm8k": [
+              [
+                0,
+                1.0
+              ],
+              [
+                1,
+                1.5731341902373928
+              ],
+              [
+                3,
+                2.0895323778915036
+              ],
+              [
+                5,
+                2.214439554629175
+              ],
+              [
+                8,
+                2.1365420944916953
+              ]
+            ],
+            "nq_open": [
+              [
+                0,
+                1.0
+              ],
+              [
+                1,
+                1.2204798019744953
+              ],
+              [
+                3,
+                1.2313239505734734
+              ],
+              [
+                5,
+                1.12112293046734
+              ],
+              [
+                8,
+                0.9260272866983196
+              ]
+            ]
+          }
+        },
+        "spec_vs_ar_speedup": {
+          "identical": [
+            [
+              1,
+              1.7694249315706285
+            ],
+            [
+              2,
+              1.7147837740082077
+            ],
+            [
+              4,
+              1.594878557002304
+            ],
+            [
+              8,
+              1.376872438194209
+            ],
+            [
+              16,
+              1.175590328021603
+            ],
+            [
+              32,
+              1.0169242249581822
+            ],
+            [
+              64,
+              0.8870244477327219
+            ]
+          ],
+          "diverse": [
+            [
+              1,
+              1.7771380437031983
+            ],
+            [
+              2,
+              1.4054151368874157
+            ],
+            [
+              4,
+              1.3263373781533032
+            ],
+            [
+              8,
+              1.1837895160731517
+            ],
+            [
+              16,
+              1.0544952051131167
+            ],
+            [
+              32,
+              0.9509577876761965
+            ],
+            [
+              64,
+              0.8339637508331595
+            ]
+          ]
+        },
+        "best": {
+          "m1": {
+            "gsm8k": {
+              "gamma_star": 3,
+              "speedup": 1.577231558632516,
+              "goodput_tok_s": 105.74598959353894
+            },
+            "nq_open": {
+              "gamma_star": 0,
+              "speedup": 1.0,
+              "goodput_tok_s": 50.96403206303768
+            }
+          },
+          "m2": {
+            "gsm8k": {
+              "gamma_star": 5,
+              "speedup": 2.214439554629175,
+              "goodput_tok_s": 79.19682207930427
+            },
+            "nq_open": {
+              "gamma_star": 3,
+              "speedup": 1.2313239505734734,
+              "goodput_tok_s": 39.64245724878038
+            }
+          }
+        }
+      },
+      "bytes": 25366,
+      "exports": {
+        ".png": "skipped_no_renderer",
+        ".pdf": "skipped_no_renderer"
+      }
+    },
+    {
+      "figure": "fig4",
+      "title": "Fig. 4 - Held-out parity and cross-device transfer",
+      "file": null,
+      "status": "skipped_missing_input",
+      "missing_inputs": [
+        "results/v2_paper/stage1_l4_calibration.json",
+        "results/v2_paper/stage1_calibration.json",
+        "results/v2_paper/stage2_l4_calibration.json"
+      ],
+      "searched": [],
+      "layout": {}
+    },
+    {
+      "figure": "fig5",
+      "title": "Fig. 5 - Online serving Pareto front",
+      "file": null,
+      "status": "skipped_missing_input",
+      "missing_inputs": [
+        "results/v2_paper/serving_replay.json",
+        "results/v2_paper/serving_replay_l4.json",
+        "results/v2_paper/serving_replay_a100.json"
+      ],
+      "searched": [],
+      "layout": {}
+    }
+  ],
+  "counts": {
+    "rendered": 3,
+    "skipped_missing_input": 2,
+    "skipped_no_usable_rows": 0
+  }
+}
