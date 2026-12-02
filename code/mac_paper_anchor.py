@@ -20,13 +20,32 @@ import string
 import subprocess
 import time
 
-from paper_measure import SEED, append, digest, exact_prompt, planned_cases
+from paper_measure import GAMMAS, SEED, append, digest, exact_prompt, planned_cases
+from roofline_model import derive_seed
 from stage1_l4_experiment import sha256_text, truncate_text_at_stops
 
 MODELS = {
     'target': ('mlx-community/Qwen2.5-1.5B-Instruct-4bit','8b403126fc14f14cfc99bb4cfa72ecbc129ea677'),
     'draft': ('mlx-community/Qwen2.5-0.5B-Instruct-4bit','a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3'),
 }
+
+
+M2_TARGET = ('mlx-community/Qwen2.5-3B-Instruct-4bit','4f83f8f146fdf28b512a06562b671d7af4fab457')
+
+
+def only_specbench_holdout(cases):
+    selected=set()
+    sb=[c for c in cases if c['suite']=='spec_bench']
+    for task in sorted({c['task'] for c in sb}):
+        ids=sorted(int(c['item'].rsplit('-',1)[1]) for c in sb if c['task']==task)
+        if len(set(ids))!=80: raise ValueError('need full Spec-Bench as input')
+        random.Random(derive_seed('calibration','spec_bench:'+task)).shuffle(ids)
+        selected.update(ids[40:])
+    kept=[]
+    for c in cases:
+        if c['suite']!='spec_bench': kept.append(c)
+        elif int(c['item'].rsplit('-',1)[1]) in selected: kept.append(dict(c,suite='spec_bench_heldout'))
+    return kept
 
 
 def file_sha(path):
@@ -80,6 +99,8 @@ def main():
     p.add_argument('--suites',nargs='+',choices=['fixed','context','nq_open','spec_bench'],required=True)
     p.add_argument('--inputs',type=Path); p.add_argument('--session',required=True)
     p.add_argument('--reverse-arms', action='store_true')
+    p.add_argument('--model', choices=GAMMAS, default='M1')
+    p.add_argument('--spec-heldout-only', action='store_true')
     p.add_argument('--output',type=Path,required=True)
     a=p.parse_args()
     if a.output.exists(): p.error('use a fresh file per session; never mix or overwrite runs')
@@ -89,7 +110,9 @@ def main():
     from huggingface_hub import snapshot_download
     if not mx.metal.is_available(): raise RuntimeError('Metal GPU unavailable')
     models={}; meta={}
-    for key,(repo,rev) in MODELS.items():
+    snapshots=dict(MODELS)
+    if a.model=='M2': snapshots['target']=M2_TARGET
+    for key,(repo,rev) in snapshots.items():
         path=getattr(a,key) or Path(snapshot_download(repo,revision=rev))
         models[key]=load(str(path),lazy=False)
         meta[key]=dict(repo=repo,revision=rev,weights_sha256=file_sha(path/'model.safetensors'),
@@ -99,10 +122,12 @@ def main():
     if tok.get_vocab()!=dtok.get_vocab(): raise ValueError('draft token IDs differ')
     raw=[json.loads(s) for s in a.inputs.read_text().splitlines() if s] if a.inputs else []
     cases=planned_cases(tok,a.suites,raw)
-    rng=random.Random(SEED); generators=(generate_step,speculative_generate_step,generation_stream)
-    common=dict(session=a.session,model='M1'); a.output.parent.mkdir(parents=True,exist_ok=True)
+    if a.spec_heldout_only: cases=only_specbench_holdout(cases)
+    suites=list(dict.fromkeys(c['suite'] for c in cases))
+    gamma=GAMMAS[a.model]; rng=random.Random(SEED); generators=(generate_step,speculative_generate_step,generation_stream)
+    common=dict(session=a.session,model=a.model); a.output.parent.mkdir(parents=True,exist_ok=True)
     with a.output.open('x') as f:
-        append(f,dict(record='engine',**common,models=meta,suites=a.suites,planned_pairs=len(cases),
+        append(f,dict(record='engine',**common,models=meta,suites=suites,planned_pairs=len(cases),
                       input_sha256=file_sha(a.inputs) if a.inputs else None,
                       reverse_arms=a.reverse_arms,runner_sha256=file_sha(__file__),case_generator_sha256=file_sha(Path(__file__).with_name('paper_measure.py')),
                       device=subprocess.check_output(['sysctl','-n','machdep.cpu.brand_string'],text=True).strip(),
@@ -110,9 +135,9 @@ def main():
                       os=platform.platform(),python=platform.python_version(),
                       packages={k:importlib.metadata.version(k) for k in ('mlx','mlx-lm','mlx-metal','transformers')}))
         warm=dict(ids=exact_prompt(tok,'Warm up. Count to ten:',256),cap=16,fixed=True,stops=[])
-        for g in (0,3,3,0): time_request(mx,generators,target,draft,tok,warm,g)
+        for g in (0,gamma,gamma,0): time_request(mx,generators,target,draft,tok,warm,g)
         for i,c in enumerate(cases):
-            arms=[0,3]; rng.shuffle(arms)
+            arms=[0,gamma]; rng.shuffle(arms)
             if a.reverse_arms: arms.reverse()
             for pos,g in enumerate(arms):
                 data=time_request(mx,generators,target,draft,tok,c,g)
@@ -120,7 +145,7 @@ def main():
                               **{k:v for k,v in c.items() if k not in ('ids','stops')},
                               prompt_tokens=len(c['ids']),prompt_sha256=digest(c['ids']),**data))
             if i%8==0: print(f'[M4] {a.session}: {i+1}/{len(cases)} pairs',flush=True)
-        append(f,dict(record='complete',**common,suites=a.suites,count=2*len(cases)))
+        append(f,dict(record='complete',**common,suites=suites,count=2*len(cases)))
 
 
 if __name__=='__main__': main()

@@ -86,14 +86,14 @@ def summarize(path, draws=2000):
                     sub[str(shape)]=cell(sample,draws)
                 if len(group)!=sum(r['n_pairs'] for r in sub.values()): raise ValueError('unexpected shape')
             else:
-                expect={'nq_open':100,'spec_bench':480,'temp':24}[suite]
+                expect={'nq_open':100,'spec_bench':480,'spec_bench_heldout':240,'temp':24}[suite]
                 if len(group)!=expect or len({a['item'] for a,_ in group})!=expect: raise ValueError(f'incomplete {suite}')
-                if suite in ('spec_bench','temp'):
+                if suite in ('spec_bench','spec_bench_heldout','temp'):
                     for task in sorted({a['task'] for a,_ in group}):
                         task_pairs=[p for p in group if p[0]['task']==task]
                         if len(task_pairs)!=expect//6: raise ValueError('wrong task count')
                         sub[task]=cell(task_pairs,draws)
-                sub['all']=cell(group,draws,stratified=suite in ('spec_bench','temp'))
+                sub['all']=cell(group,draws,stratified=suite in ('spec_bench','spec_bench_heldout','temp'))
             data[suite]=sub
         all_cells[m]=data
     return dict(raw_file=path.name,raw_sha256=hashlib.sha256(payload).hexdigest(),session=engines[0]['session'],
