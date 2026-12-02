@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1240" height="660" viewBox="0 0 1240 660">
+  <title>Fig. 1 - Evaluation pitfalls and the engine-overhead axis</title>
+  <g>
+    <rect x="0.00" y="0.00" width="1240.00" height="660.00" fill="#ffffff"/>
+    <text x="28.00" y="26.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15.00" font-weight="bold" fill="#0b1220" text-anchor="start" dominant-baseline="middle">Fig. 1 - Evaluation pitfalls and the engine-overhead axis</text>
+    <text x="28.00" y="44.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#5b6673" text-anchor="start" dominant-baseline="middle">Old ratio formula bias and the engine-overhead axis (L4, identical tokenised prompts)</text>
+    <text x="78.00" y="76.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="bold" fill="#0b1220" text-anchor="start" dominant-baseline="middle">(a)  Round yield, gamma = 3</text>
+    <line x1="78.00" y1="350.00" x2="598.00" y2="350.00" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="78.00" y1="285.90" x2="598.00" y2="285.90" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="78.00" y1="221.79" x2="598.00" y2="221.79" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="78.00" y1="157.69" x2="598.00" y2="157.69" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="74.00" y1="350.00" x2="78.00" y2="350.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="71.00" y="350.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">0</text>
+    <line x1="74.00" y1="285.90" x2="78.00" y2="285.90" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="71.00" y="285.90" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">1</text>
+    <line x1="74.00" y1="221.79" x2="78.00" y2="221.79" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="71.00" y="221.79" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">2</text>
+    <line x1="74.00" y1="157.69" x2="78.00" y2="157.69" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="71.00" y="157.69" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">3</text>
+    <line x1="208.00" y1="350.00" x2="208.00" y2="354.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="208.00" y="358.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">GSM8K</text>
+    <line x1="468.00" y1="350.00" x2="468.00" y2="354.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="468.00" y="358.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">NQ-Open</text>
+    <rect x="78.00" y="100.00" width="520.00" height="250.00" fill="none" stroke="#2b3441" stroke-width="1.10"/>
+    <text x="26.00" y="225.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#0b1220" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.00 26.00 225.00)">tokens / round</text>
+    <rect x="132.70" y="147.55" width="70.00" height="202.45" fill="#1d4ed8" fill-opacity="0.920"/>
+    <text x="167.70" y="136.55" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="bold" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">3.16</text>
+    <rect x="213.30" y="181.33" width="70.00" height="168.67" fill="#b91c1c" fill-opacity="0.920"/>
+    <text x="248.30" y="170.33" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="bold" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle">2.63</text>
+    <rect x="392.70" y="217.66" width="70.00" height="132.34" fill="#1d4ed8" fill-opacity="0.920"/>
+    <text x="427.70" y="206.66" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="bold" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">2.06</text>
+    <rect x="473.30" y="252.22" width="70.00" height="97.78" fill="#b91c1c" fill-opacity="0.920"/>
+    <text x="508.30" y="241.22" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="bold" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle">1.53</text>
+    <text x="248.30" y="204.95" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.50" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">-16.7%</text>
+    <text x="508.30" y="265.91" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.50" font-weight="bold" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">-26.1%</text>
+    <rect x="78.00" y="373.50" width="14.00" height="13.00" fill="#1d4ed8" rx="2.00" ry="2.00"/>
+    <text x="98.00" y="380.50" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.00" font-weight="normal" fill="#39424f" text-anchor="start" dominant-baseline="middle">measured  mu(gamma) = 1 + sum_j S_j</text>
+    <rect x="309.20" y="373.50" width="14.00" height="13.00" fill="#b91c1c" rx="2.00" ry="2.00"/>
+    <text x="329.20" y="380.50" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.00" font-weight="normal" fill="#39424f" text-anchor="start" dominant-baseline="middle">old  (1 - a^(gamma+1)) / (1 - a),  a = acc/draft</text>
+    <text x="78.00" y="404.50" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="start" dominant-baseline="middle">the old formula under-counts round yield by -16.7% (GSM8K) and -26.1% (NQ-Open)</text>
+    <text x="78.00" y="464.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="bold" fill="#0b1220" text-anchor="start" dominant-baseline="middle">(b)  NQ-Open goodput inflation (stop-control run)</text>
+    <line x1="78.00" y1="582.00" x2="598.00" y2="582.00" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="78.00" y1="549.57" x2="598.00" y2="549.57" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="78.00" y1="517.14" x2="598.00" y2="517.14" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="74.00" y1="582.00" x2="78.00" y2="582.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="71.00" y="582.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">0</text>
+    <line x1="74.00" y1="549.57" x2="78.00" y2="549.57" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="71.00" y="549.57" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">0.5</text>
+    <line x1="74.00" y1="517.14" x2="78.00" y2="517.14" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="71.00" y="517.14" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">1</text>
+    <line x1="208.00" y1="582.00" x2="208.00" y2="586.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="208.00" y="590.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">raw tokens/s</text>
+    <line x1="468.00" y1="582.00" x2="468.00" y2="586.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="468.00" y="590.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">questions/s</text>
+    <rect x="78.00" y="486.00" width="520.00" height="96.00" fill="none" stroke="#2b3441" stroke-width="1.10"/>
+    <text x="26.00" y="534.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#0b1220" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.00 26.00 534.00)">spec / AR</text>
+    <rect x="169.00" y="528.89" width="78.00" height="53.11" fill="#b91c1c" fill-opacity="0.920"/>
+    <text x="208.00" y="518.89" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="bold" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle">0.819</text>
+    <rect x="429.00" y="534.42" width="78.00" height="47.58" fill="#0f766e" fill-opacity="0.920"/>
+    <text x="468.00" y="524.42" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="bold" fill="#0f766e" text-anchor="middle" dominant-baseline="middle">0.733</text>
+    <line x1="78.00" y1="517.14" x2="598.00" y2="517.14" stroke="#5b6673" stroke-width="1.20" stroke-dasharray="4 3"/>
+    <text x="592.00" y="510.14" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.00" font-weight="normal" fill="#5b6673" text-anchor="end" dominant-baseline="middle">1.0x (no speculation)</text>
+    <text x="338.00" y="491.19" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="bold" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle">+11.6% inflated by stop-word spill</text>
+    <text x="712.00" y="76.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="bold" fill="#0b1220" text-anchor="start" dominant-baseline="middle">(c)  Same 16 prompts, L4 engine axis</text>
+    <line x1="712.00" y1="388.75" x2="1198.00" y2="388.75" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="712.00" y1="285.62" x2="1198.00" y2="285.62" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="712.00" y1="182.50" x2="1198.00" y2="182.50" stroke="#e3e7ee" stroke-width="0.80"/>
+    <line x1="708.00" y1="388.75" x2="712.00" y2="388.75" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="705.00" y="388.75" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">0.5</text>
+    <line x1="708.00" y1="285.62" x2="712.00" y2="285.62" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="705.00" y="285.62" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">1</text>
+    <line x1="708.00" y1="182.50" x2="712.00" y2="182.50" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="705.00" y="182.50" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="end" dominant-baseline="middle">1.5</text>
+    <line x1="775.00" y1="430.00" x2="775.00" y2="434.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="775.00" y="438.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">HF</text>
+    <text x="775.00" y="450.50" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">SDPA</text>
+    <line x1="955.00" y1="430.00" x2="955.00" y2="434.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="955.00" y="438.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">vLLM</text>
+    <text x="955.00" y="450.50" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">Eager</text>
+    <line x1="1135.00" y1="430.00" x2="1135.00" y2="434.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="1135.00" y="438.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">vLLM</text>
+    <text x="1135.00" y="450.50" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">CUDA-Graph</text>
+    <rect x="712.00" y="100.00" width="486.00" height="330.00" fill="none" stroke="#2b3441" stroke-width="1.10"/>
+    <text x="955.00" y="476.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#0b1220" text-anchor="middle" dominant-baseline="middle">engine  (gamma = 3 vs gamma = 0)</text>
+    <text x="660.00" y="265.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#0b1220" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.00 660.00 265.00)">spec / AR goodput</text>
+    <line x1="712.00" y1="285.62" x2="1198.00" y2="285.62" stroke="#5b6673" stroke-width="1.20" stroke-dasharray="5 4"/>
+    <text x="1192.00" y="278.62" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.00" font-weight="normal" fill="#5b6673" text-anchor="end" dominant-baseline="middle">1.0x (spec = AR)</text>
+    <polyline points="775.00,325.75 955.00,281.48 1135.00,166.57" fill="none" stroke="#1d4ed8" stroke-width="2.00" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="775.00" cy="325.75" r="4.00" fill="#ffffff"/>
+    <circle cx="775.00" cy="325.75" r="2.90" fill="#1d4ed8"/>
+    <circle cx="955.00" cy="281.48" r="4.00" fill="#ffffff"/>
+    <circle cx="955.00" cy="281.48" r="2.90" fill="#1d4ed8"/>
+    <circle cx="1135.00" cy="166.57" r="4.00" fill="#ffffff"/>
+    <circle cx="1135.00" cy="166.57" r="2.90" fill="#1d4ed8"/>
+    <text x="775.00" y="340.75" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="bold" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">0.81x</text>
+    <text x="955.00" y="266.48" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="bold" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">1.02x</text>
+    <text x="1135.00" y="151.57" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="bold" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">1.58x</text>
+    <polyline points="775.00,389.02 955.00,406.93 1135.00,358.90" fill="none" stroke="#b91c1c" stroke-width="2.00" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 3"/>
+    <rect x="771.00" y="385.02" width="8.00" height="8.00" fill="#ffffff" stroke="#ffffff" stroke-width="1.00"/>
+    <rect x="772.10" y="386.12" width="5.80" height="5.80" fill="#b91c1c" stroke="#b91c1c" stroke-width="1.00"/>
+    <rect x="951.00" y="402.93" width="8.00" height="8.00" fill="#ffffff" stroke="#ffffff" stroke-width="1.00"/>
+    <rect x="952.10" y="404.03" width="5.80" height="5.80" fill="#b91c1c" stroke="#b91c1c" stroke-width="1.00"/>
+    <rect x="1131.00" y="354.90" width="8.00" height="8.00" fill="#ffffff" stroke="#ffffff" stroke-width="1.00"/>
+    <rect x="1132.10" y="356.00" width="5.80" height="5.80" fill="#b91c1c" stroke="#b91c1c" stroke-width="1.00"/>
+    <text x="775.00" y="404.02" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="bold" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle">0.50x</text>
+    <text x="955.00" y="421.93" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="bold" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle">0.41x</text>
+    <text x="1135.00" y="373.90" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="bold" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle">0.64x</text>
+    <rect x="724.00" y="110.00" width="84.84" height="39.00" fill="#ffffff" stroke="#c8cedb" stroke-width="0.90" rx="3.00" ry="3.00"/>
+    <line x1="732.00" y1="121.75" x2="750.00" y2="121.75" stroke="#1d4ed8" stroke-width="2.00"/>
+    <circle cx="741.00" cy="121.75" r="3.00" fill="#ffffff"/>
+    <circle cx="741.00" cy="121.75" r="2.00" fill="#1d4ed8"/>
+    <text x="758.00" y="121.75" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="start" dominant-baseline="middle">GSM8K</text>
+    <line x1="732.00" y1="137.25" x2="750.00" y2="137.25" stroke="#b91c1c" stroke-width="2.00" stroke-dasharray="6 3"/>
+    <rect x="738.00" y="134.25" width="6.00" height="6.00" fill="#ffffff" stroke="#ffffff" stroke-width="1.00"/>
+    <rect x="739.00" y="135.25" width="4.00" height="4.00" fill="#b91c1c" stroke="#b91c1c" stroke-width="1.00"/>
+    <text x="758.00" y="137.25" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.50" font-weight="normal" fill="#39424f" text-anchor="start" dominant-baseline="middle">NQ-Open</text>
+    <text x="712.00" y="503.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.00" font-weight="normal" fill="#5b6673" text-anchor="start" dominant-baseline="middle">HF SDPA -&gt; vLLM eager -&gt; vLLM CUDA-graph on the same 16 prompts (8 GSM8K + 8 NQ-Open)</text>
+    <text x="28.00" y="648.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.00" font-weight="normal" fill="#5b6673" text-anchor="start" dominant-baseline="middle">Sources: results/v2_paper/archive_audit.json, results/v2_paper/stage1_l4_results.json  |  vector SVG</text>
+  </g>
+</svg>
