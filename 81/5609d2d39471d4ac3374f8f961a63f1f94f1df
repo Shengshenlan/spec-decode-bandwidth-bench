@@ -1,0 +1,25 @@
+code/plot_paper_figs.py
+  s_1900f8ca0e79fe::t_60db33064ab945 1289-1292,1354-1386,1434-1456
+results/v2_paper/figs/fig4_parity_plot.svg
+  s_1900f8ca0e79fe::t_d8f2c2e30c7921 1-82
+results/v2_paper/figs/fig5_serving_pareto.svg
+  s_1900f8ca0e79fe::t_ac5641a6effb06 1-102
+results/v2_paper/figs/figures_manifest.json
+  s_1900f8ca0e79fe::t_39fa935023dbbe 3-5,14-19,333-337,339-358,363-367,369-395,399-400
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "815609d2d39471d4ac3374f8f961a63f1f94f1df",
+  "prompts": {},
+  "sessions": {
+    "s_1900f8ca0e79fe": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a23576-3841-7409-b924-2ba14d33762a",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
