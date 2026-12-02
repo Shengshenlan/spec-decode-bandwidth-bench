@@ -1,0 +1,23 @@
+paper/protocol.md
+  s_09d0123bee7055::t_177a6410441cfc 20-21
+code/mac_paper_anchor.py
+  s_09d0123bee7055::t_b4a3a2339f5887 23-24,33-50,102-103,113-115,125-128,130,138,140,148
+code/paper_paired_summary.py
+  s_09d0123bee7055::t_febad62311977b 89,91,96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "687a89a3349feb0f255ab5796910227bdaec4726",
+  "prompts": {},
+  "sessions": {
+    "s_09d0123bee7055": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2361f-62d7-7450-8188-d99cbdbdc85e",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
