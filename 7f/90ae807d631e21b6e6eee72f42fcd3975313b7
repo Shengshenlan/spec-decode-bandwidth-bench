@@ -1,0 +1,29 @@
+code/stage1_l4_experiment.py
+  s_9d9bd6d427284c::t_d9f097987c6296 1-558
+results/v2_paper/stage1_prompts.jsonl
+  s_90d1da37e45b89::t_5c19a01127c9fd 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7f90ae807d631e21b6e6eee72f42fcd3975313b7",
+  "prompts": {},
+  "sessions": {
+    "s_90d1da37e45b89": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2356b-18ed-7389-9069-d5cdeece852c",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    },
+    "s_9d9bd6d427284c": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2356b-2caa-7444-819a-b6beeb6b4f2b",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
