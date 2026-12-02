@@ -1,0 +1,30 @@
+tests/test_serving_replay.py
+  s_d1492aa892038b::t_6400a90125043f 1-137,139-254
+  s_d1492aa892038b::t_3bb41b02f379e5 138
+code/serving_replay.py
+  s_d1492aa892038b::t_3d79cb9ffc22a8 1743,1747
+  s_d1492aa892038b::t_cebd72146f30b5 1-52,54-890,892-1220,1222-1299,1301-1312,1314-1319,1321-1339,1341-1351
+  s_d1492aa892038b::t_f30b280314e58b 53
+  s_d1492aa892038b::t_cbbb4982a6955c 1221,1300,1313,1320
+  s_d1492aa892038b::t_96460e7bbdaf08 1340
+  s_d1492aa892038b::t_8d0e5b2a653ffc 1560,1789-1790,1808
+  s_d1492aa892038b::t_e3c3a735654b9d 1400-1406,1444-1446
+  s_d1492aa892038b::t_a205be1e22064c 1352-1399,1407-1443,1447-1551,1553-1559,1561-1742,1744-1746,1748-1788,1791-1807,1809-1821
+  s_d1492aa892038b::t_028d51019b3c42 891,1552
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7c9c156ae43748117f3b1e89b1ad257fe2a681ab",
+  "prompts": {},
+  "sessions": {
+    "s_d1492aa892038b": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a235a9-4d45-72a9-bdf7-a9ca47004adf",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
