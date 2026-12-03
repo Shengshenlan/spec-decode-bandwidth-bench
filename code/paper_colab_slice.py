@@ -52,6 +52,7 @@ def main():
     if set(a.suites)-{'fixed','context'} and (not a.inputs or not a.inputs.is_file()): p.error('real workload JSONL required')
     if not a.confirm: print(remote_job(a)); return 0
     dest=a.out_dir; dest.mkdir(parents=True,exist_ok=False)
+    os.umask(0o077)
     session='paper-'+a.label
     status={'label':a.label,'requested_gpu':a.gpu,'models':a.models,'suites':a.suites,'budget_minutes':a.minutes,
             'high_mem':a.high_mem,'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
@@ -59,8 +60,13 @@ def main():
     save()
     def interrupt(*_): raise KeyboardInterrupt
     signal.signal(signal.SIGTERM,interrupt)
+    # The session config carries credentials, so it lives beside the run in a
+    # private 0600 file (never in the repo): it lets you re-enter the session
+    # with `colab --config <dest>/session.json exec -s <session> ...` while the
+    # slice is running, which is the only way to see the remote log live.
+    cfg=dest/'session.json'
     with tempfile.TemporaryDirectory(prefix='paper-colab-') as temp:
-        tmp=Path(temp); cfg=tmp/'session.json'
+        tmp=Path(temp)
         base=['colab','--config',str(cfg)]
         def call(*args, text=None, timeout=50):
             return subprocess.run([*base,*args],input=text,capture_output=True,text=True,timeout=timeout,
