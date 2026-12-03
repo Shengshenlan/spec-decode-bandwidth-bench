@@ -1,0 +1,86 @@
+results/v2_paper/prospective/a100-natural-1-M2.summary.json
+  s_ca8344f0cea80d::t_3bd79395cadbd7 1-316
+results/v2_paper/prospective/t4-shapes-1.engine.log
+  s_09d0123bee7055::t_cc394e7770c570 1-1034
+results/v2_paper/prospective/l4-shapes-1-M1.summary.json
+  s_07c09be6659cbb::t_8948888225ed63 1-575
+results/v2_paper/prospective/a100-shapes-1-M1.summary.json
+  s_ca8344f0cea80d::t_3bd79395cadbd7 1-575
+results/v2_paper/prospective/CAMPAIGN.md
+  s_07c09be6659cbb::t_b0a07514fe52d7 5-6
+  s_07c09be6659cbb::t_f60d20def4c2c9 1,7-14
+  s_07c09be6659cbb::t_4aeb537be35500 16-20
+  s_ca8344f0cea80d::t_b57e218f4fcfbe 310-312,330-333
+  s_ca8344f0cea80d::t_6d0c7ca1e032d6 123-309,313-329,334
+  s_07c09be6659cbb::t_c2f9d902f5b5f7 2-4,15,23,36-111,116-118
+  s_07c09be6659cbb::t_ffa0515d15c9f2 21-22,24-35,112-115,119-122
+results/v2_paper/prospective/l4-grab-1.engine.log
+  s_07c09be6659cbb::t_0a442a71ed584e 1-542
+results/v2_paper/prospective/l4-shapes-1-M1.jsonl
+  s_07c09be6659cbb::t_8948888225ed63 1-220
+results/v2_paper/prospective/t4-shapes-1-M2.jsonl
+  s_09d0123bee7055::t_dc4cf5df652553 1-220
+results/v2_paper/prospective/l4-shapes-1-M2.jsonl
+  s_07c09be6659cbb::t_036f9c7ed3a73a 1-220
+results/v2_paper/prospective/a100-natural-1-M1.jsonl
+  s_ca8344f0cea80d::t_7bf8a3e58784c8 1-582
+  s_ca8344f0cea80d::t_3bd79395cadbd7 583-1164
+results/v2_paper/prospective/a100-natural-1-M2.jsonl
+  s_ca8344f0cea80d::t_3bd79395cadbd7 1-582
+  s_ca8344f0cea80d::t_7bf8a3e58784c8 583-1164
+results/v2_paper/prospective/colab_attempts.jsonl
+  s_07c09be6659cbb::t_d98aed086e5e2c 10-12
+  s_09d0123bee7055::t_5dc6c6e7cdd60b 5
+  s_07c09be6659cbb::t_7c0cad910b3f80 9
+  s_07c09be6659cbb::t_8150315aff0c9b 6-8
+results/v2_paper/prospective/a100-shapes-1-M2.jsonl
+  s_ca8344f0cea80d::t_7bf8a3e58784c8 111-220
+  s_ca8344f0cea80d::t_3bd79395cadbd7 1-110
+results/v2_paper/prospective/a100-natural-1-M1.summary.json
+  s_ca8344f0cea80d::t_3bd79395cadbd7 1-316
+results/v2_paper/prospective/a100-shapes-1-M2.summary.json
+  s_ca8344f0cea80d::t_3bd79395cadbd7 1-575
+results/v2_paper/prospective/l4-grab-2.engine.log
+  s_07c09be6659cbb::t_0a442a71ed584e 1-397
+results/v2_paper/hardware_profile_a100.json
+  s_ca8344f0cea80d::t_a4369ec12aef6a 1-3361
+results/v2_paper/prospective/t4-shapes-1-M2.summary.json
+  s_09d0123bee7055::t_dc4cf5df652553 1-575
+results/v2_paper/prospective/a100-shapes-1-M1.jsonl
+  s_ca8344f0cea80d::t_7bf8a3e58784c8 1-110
+  s_ca8344f0cea80d::t_3bd79395cadbd7 111-220
+results/v2_paper/prospective/l4-shapes-1-M2.summary.json
+  s_07c09be6659cbb::t_036f9c7ed3a73a 1-575
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ae109bb25e5066a978c14caa5421bc0c5808f906",
+  "prompts": {},
+  "sessions": {
+    "s_07c09be6659cbb": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a239f5-2425-725b-b9e8-80719df3605e",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    },
+    "s_09d0123bee7055": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2361f-62d7-7450-8188-d99cbdbdc85e",
+        "model": "DeepSeek-V4.1-Flash-think"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    },
+    "s_ca8344f0cea80d": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a23a34-f25e-7592-b0a8-16f005a507cb",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
