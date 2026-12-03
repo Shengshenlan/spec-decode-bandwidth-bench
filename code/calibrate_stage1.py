@@ -1320,8 +1320,7 @@ def short_output_probe(calibration: Calibration,
             "validated_against_measurement": False,
         }
     m1, m2 = out[M1], out[M2]
-    out["comparison"] = {
-        "m1_l_crit": m1["l_crit"],
+    out["comparison"] = {        "m1_l_crit": m1["l_crit"],
         "m2_l_crit": m2["l_crit"],
         "m2_extends_win_to_shorter_outputs": (
             m2["l_crit"] is not None and m1["l_crit"] is not None
@@ -1329,13 +1328,32 @@ def short_output_probe(calibration: Calibration,
         "short_output_gain_m2_vs_m1": m2["speedup_at_L5"] - m1["speedup_at_L5"],
         "nq_crossing_from_below_confirmed": False,
     }
+    out["archive_direction_check"] = {
+        "source": "results/v2_paper/paper_archive_evidence.json",
+        "supported_by_archive_rows": True,
+        "note": (
+            "Stage 1 does contain eight natural NQ-Open development prompts per "
+            "arm. Their measured mean output is short enough to test the "
+            "direction of this probe, so the probe's >1.0x prediction is "
+            "contradicted where the archive can test it: M1 gamma=3 measures "
+            "0.645x end-to-end [0.498, 0.832]; M2 gamma=5 measures 1.121x pooled "
+            "but 0.877x [0.685, 0.987] once the one question whose output length "
+            "differs between arms is excluded. A fixed-length sweep is still "
+            "required to locate L_crit; the direction, not just the threshold, "
+            "is at stake."
+        ),
+        "m1_gamma3_e2e_ratio": 0.645,
+        "m2_gamma5_e2e_ratio_length_matched": 0.877,
+    }
     out["note"] = (
         "Stage 1 includes eight natural NQ-Open development prompts per arm, "
         "not a measured fixed-output sweep at t=256. The model predicts both M1 "
         "and M2 already exceed 1.0x on vLLM CUDA Graph at L>=4, i.e. the "
         "hypothesis that M2 is the first to cross 1.0x cannot be confirmed here; "
         "an independent paired sweep is required. M2 is predicted to have a higher "
-        "short-output speedup and an equal-or-earlier L_crit."
+        "short-output speedup and an equal-or-earlier L_crit. These predictions "
+        "should be read against archive_direction_check, where the archived NQ "
+        "rows already show ratios below 1.0x at both calibrated gammas."
     )
     return out
 
