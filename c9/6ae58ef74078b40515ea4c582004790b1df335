@@ -1,0 +1,160 @@
+results/v2_paper/prospective/m4-nq_open-2.summary.json
+  s_09d0123bee7055::t_11fbbf68c0540b 1-55
+results/v2_paper/prospective/nq-repeat-quality.json
+  s_09d0123bee7055::t_7d92cad27f9467 1-7,9-16
+  s_09d0123bee7055::t_9d5ffabc81b599 8
+paper/figures/length.svg
+  s_09d0123bee7055::t_dcb22ff0415af6 2-3,5-127
+results/v2_paper/prospective/m4-shapes-1.summary.json
+  s_09d0123bee7055::t_81a7e2f0d888e0 1-575
+results/v2_paper/prospective/m4-shapes-1.jsonl
+  s_83492e5f059bf6::t_be278b494d4c99 1-19,27,30-84,86-122,128-218
+  s_09d0123bee7055::t_5b712cb006a668 20-22
+  s_09d0123bee7055::t_0ea5b1955c5dbf 85
+  s_52154134d7c126::t_6fe03bc8697bcd 123-124
+  s_52154134d7c126::t_7c8cec55836eca 125-127
+  s_52154134d7c126::t_e6a4d85df61cad 28-29
+  s_09d0123bee7055::t_648da06ef52ec1 23-26
+results/v2_paper/prospective/routing.json
+  s_09d0123bee7055::t_2cff7412656cb2 1-619
+paper/build.py
+  s_09d0123bee7055::t_9ffa9b5aac4576 37,65,70
+paper/review-template.tex
+  s_09d0123bee7055::t_ebb8c061897bd7 8-11,13
+  s_09d0123bee7055::t_398fb072a6289f 12
+  s_09d0123bee7055::t_9806569673a757 14-19
+code/paper_nq_repeat.py
+  s_09d0123bee7055::t_9d5ffabc81b599 35
+paper/manuscript.md
+  s_09d0123bee7055::t_6d1fb349a09e6f 103,113,122,124,134,465-466
+  s_09d0123bee7055::t_2c3a93c9cade5d 288
+  s_09d0123bee7055::t_630109f5038ea8 368,370-411
+  s_09d0123bee7055::t_9a53d7187fa364 451-459,462-464
+  s_09d0123bee7055::t_3a248885ea30e7 6,30,32,55-56,58
+  s_09d0123bee7055::t_d1e129f526b9d2 421-422,424
+  s_09d0123bee7055::t_736c34403ca31e 117-120,128-132,460-461,469,473
+  s_09d0123bee7055::t_7837ea44ea06a2 418
+  s_09d0123bee7055::t_c568356a21c64b 444,471,475
+  s_09d0123bee7055::t_b61555c688da5b 412-414,419-420,423,426,428,430,432
+  s_09d0123bee7055::t_1235eab40ade5c 425
+results/v2_paper/prospective/m4-spec_bench-1.jsonl
+  s_51d81c732af148::t_cb307c6aea385a 935-941
+  s_51d81c732af148::t_0f861de80ee187 754
+  s_09d0123bee7055::t_a7adcfcddd29d2 536
+  s_51d81c732af148::t_7b0449ba6c38fb 217-219
+  s_51d81c732af148::t_7a4584bc0f1f35 489-507
+  s_51d81c732af148::t_046c359be0a2f1 688
+  s_51d81c732af148::t_b15dbd8df868ca 237-238
+  s_83492e5f059bf6::t_d0b25a28d22a38 276
+  s_51d81c732af148::t_0f6b280c66e989 270
+  s_52154134d7c126::t_d3ad184e6337dc 528
+  s_09d0123bee7055::t_51726a40017978 839
+  s_09d0123bee7055::t_b27edcdbd2aad2 674-679
+  s_51d81c732af148::t_6e4c411e940f01 845
+  s_51d81c732af148::t_2d63ecd8b6bfa5 537-542
+  s_09d0123bee7055::t_0fba4259437ab7 271-273
+  s_51d81c732af148::t_dbe76454e4c2b2 169-173
+  s_51d81c732af148::t_8078468021a9fd 830
+  s_09d0123bee7055::t_114ac18a6a7172 101
+  s_51d81c732af148::t_c156ed5886c58b 913-925
+  s_51d81c732af148::t_9bc59266b58fbb 1-100,102-168,174-216,220-236,239-269,274-275,277-488,508-527,529-535,543-673,680-687,689-707,740-753,755-829,831-838,840-844,846-895,898-912,926-934,942-962
+  s_51d81c732af148::t_34235222ca19dd 708-739
+  s_51d81c732af148::t_0e0b5b77f4fc6b 896-897
+results/v2_paper/prospective/m4-m2-1.summary.json
+  s_09d0123bee7055::t_4f9e451e7c86da 1-762
+results/v2_paper/prospective/m4-nq_open-1.summary.json
+  s_09d0123bee7055::t_114ac18a6a7172 1-55
+code/paper_figures.py
+  s_09d0123bee7055::t_2ae602169dce49 5,7-9,11-15,17-35,39-60,65-88,93-104,108,110-112
+results/v2_paper/prospective/m4-m2-1.jsonl
+  s_83492e5f059bf6::t_628de1f9c054a0 7-14,19-33,37-51,57-76,97-133,137-272,288,290,292-298,300-316,328-375,380-387,396-415,437,449-480,482-513,518-599,604-709,717-805,813-874
+  s_83492e5f059bf6::t_d5168db11f86c2 600
+  s_52154134d7c126::t_f9c93a0fd0c886 34-36
+  s_51d81c732af148::t_a95027392caca9 80-96
+  s_52154134d7c126::t_1639a948b3d501 299
+  s_52154134d7c126::t_8bc8a98b5292f2 391-392
+  s_52154134d7c126::t_83b6bb1927379e 376
+  s_52154134d7c126::t_bc80d7cd8c7964 289
+  s_52154134d7c126::t_8f8668d0319b1f 514-517
+  s_51d81c732af148::t_98e0bd4ee7f20e 18
+  s_83492e5f059bf6::t_b24aa902953af0 481
+  s_83492e5f059bf6::t_8b6213e6817575 809
+  s_52154134d7c126::t_25d998fdeb1349 419-433
+  s_52154134d7c126::t_4f6e3c7f14813e 393-395,416-418
+  s_51d81c732af148::t_86401047a26a20 317-327
+  s_83492e5f059bf6::t_034ca9cc320ab2 713
+  s_51d81c732af148::t_9bbf81a7e0de49 4-6,15-17
+  s_52154134d7c126::t_35388c41692ad3 134-136
+  s_51d81c732af148::t_252bf2cb22b26b 54-56,77-79
+  s_51d81c732af148::t_871521b2e9c75f 1-3
+  s_83492e5f059bf6::t_bc148d7cb7b3f3 601-603,710-712
+  s_51d81c732af148::t_5afbc6fcbf7ed2 291
+  s_83492e5f059bf6::t_f16471ba7fa90d 714-716,806-808
+  s_51d81c732af148::t_6a36dddb3bf525 52-53
+  s_52154134d7c126::t_d3975de0be05d0 377-379,388-390
+  s_52154134d7c126::t_432f04a7a8d2c0 441-448
+  s_51d81c732af148::t_e4e96230e6c5e1 273-287
+  s_52154134d7c126::t_742de9bda37225 434-436,438-440
+  s_83492e5f059bf6::t_31249aac78b3a9 810-812
+paper/figures/workloads.svg
+  s_09d0123bee7055::t_dcb22ff0415af6 1-70
+paper/results_section.py
+  s_09d0123bee7055::t_1faa32548ef027 1,5-7,10-11,14-19,21-49,53,55-57,63,65,69,71,73,75-83,85,87,91-100
+  s_09d0123bee7055::t_ed488a06fd8f7f 61,67
+results/v2_paper/prospective/m4-nq_open-2.jsonl
+  s_51d81c732af148::t_871521b2e9c75f 191-202
+  s_51d81c732af148::t_e88fcfa48d929c 1,19-158,167-190
+  s_52154134d7c126::t_0e6ed4f9c15a4e 159-166
+  s_51d81c732af148::t_b797c32a587de1 2-18
+paper/measured-results.md
+  s_09d0123bee7055::t_a282d631adffc9 1-14,16-20,22-43
+  s_09d0123bee7055::t_ed488a06fd8f7f 15,21
+results/v2_paper/prospective/m4-spec_bench-1.summary.json
+  s_09d0123bee7055::t_3ff365b2a77ac7 1-277
+README.md
+  s_09d0123bee7055::t_fbfda07e91d730 154-186
+paper/protocol.md
+  s_09d0123bee7055::t_2d106e6749ec6d 25-40
+results/v2_paper/prospective/m4-nq_open-1.jsonl
+  s_09d0123bee7055::t_c6b38612e07d15 1-202
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c96ae58ef74078b40515ea4c582004790b1df335",
+  "prompts": {},
+  "sessions": {
+    "s_09d0123bee7055": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2361f-62d7-7450-8188-d99cbdbdc85e",
+        "model": "DeepSeek-V4.1-Flash-think"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    },
+    "s_51d81c732af148": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a23621-a608-728f-bbc4-b1119c668ce9",
+        "model": "DeepSeek-V4.1-Flash-think"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    },
+    "s_52154134d7c126": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a23621-a5c1-709f-a5a6-f10e482e78da",
+        "model": "DeepSeek-V4.1-Flash-think"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    },
+    "s_83492e5f059bf6": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a23621-a588-7254-8257-6cb0787f5212",
+        "model": "DeepSeek-V4.1-Flash-think"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
