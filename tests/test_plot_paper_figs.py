@@ -166,7 +166,7 @@ class TestRenderedFigures(unittest.TestCase):
         inputs = self.manifest["inputs"]
         self.assertTrue(inputs["archive_audit"].endswith("archive_audit.json"))
         self.assertTrue(inputs["stage1_l4_results"].endswith("stage1_l4_results.json"))
-        self.assertEqual(set(inputs["hardware"]), {"t4", "l4"})
+        self.assertEqual(set(inputs["hardware"]), {"t4", "l4", "a100"})
 
     def test_svg_documents_are_wellformed(self) -> None:
         for key in ("fig1", "fig2", "fig3"):
