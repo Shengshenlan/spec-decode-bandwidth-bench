@@ -1,0 +1,21 @@
+paper/assemble.py
+  s_09d0123bee7055::t_6f6b6ed8bece0a 1-22
+paper/manuscript.md
+  s_09d0123bee7055::t_6f6b6ed8bece0a 368,412
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f957c892ec20cc7a8c9d2e90da08c3280f03a0de",
+  "prompts": {},
+  "sessions": {
+    "s_09d0123bee7055": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2361f-62d7-7450-8188-d99cbdbdc85e",
+        "model": "DeepSeek-V4.1-Flash-think"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
