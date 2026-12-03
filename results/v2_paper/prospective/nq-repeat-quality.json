@@ -1,0 +1,16 @@
+{
+  "n_questions": 100,
+  "raw_sha256": [
+    "e0e8a620704418e5ca967bfb8c25cf693f6bc4cb9015eb632ccfab54c44a0b92",
+    "6def0ac5fec0858e8d3ccc18e202ccd315eb68ee92c986798751b30cced2ea07"
+  ],
+  "normalization": "lowercase, ASCII punctuation and English articles removed, whitespace collapsed",
+  "exact_match_note": "strict normalized equality against any gold alias; runs store only hashes of the answer text, so no lenient or partial-credit score is available or claimed",
+  "scores": {
+    "ar_correct": 11,
+    "ar_visible_repeat_matches": 100,
+    "spec_correct": 11,
+    "spec_visible_repeat_matches": 100
+  },
+  "answer_correctness_disagreements": []
+}

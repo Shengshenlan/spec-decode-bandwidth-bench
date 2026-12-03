@@ -22,3 +22,19 @@ Before summarizing any Spec-Bench output, fix a cheap comparison. Per category u
 **Post-hoc reproducibility check.** After observing the first 100 NQ pairs, repeat *all* 100, not just disagreements, in a new process on the same physical Mac after Spec-Bench. Reverse the within-pair arm order. Compute lowercased, punctuation/article/extra-space normalized exact match against all validation aliases, after generation and outside timing. Report separately; do not count this as a second GPU, 200 distinct questions, or a preregistered quality endpoint.
 
 This smaller, falsifiable study is not a substitute for all tasks of #5 or for the in-engine serving policy and quantization tests of #6. Neither a descriptive offline replay nor a positive planning gate authorizes a production-performance claim.
+
+### Execution record (appended after the measurements; the text above is unchanged)
+
+Everything above was committed before any prospective timing was taken. What was then executed, on 2026-12-02 UTC on the author's Apple M4:
+
+| Suite | File | Pairs | Result |
+|---|---|---:|---|
+| fixed + context, M1, γ=3 | `results/v2_paper/prospective/m4-shapes-1.jsonl` | 108 | no length at parity; 0.761× at L=4, 0.933× at L=256 |
+| NQ-Open, M1 | `m4-nq_open-1.jsonl` | 100 | 0.760× [0.744, 0.775] |
+| NQ-Open, M1, reversed arms, new process | `m4-nq_open-2.jsonl` | 100 | 0.732× [0.717, 0.746]; 99/100 visible hashes identical to pass 1 |
+| Spec-Bench, M1 | `m4-spec_bench-1.jsonl` | 480 | 0.784× [0.777, 0.792]; all responses hit the 64-token cap |
+| fixed + NQ-Open + 240 held-out Spec-Bench, M2 (3B), γ=5 | `m4-m2-1.jsonl` | 436 | 0.898× at L=4, 1.006× [0.819, 1.300] at L=256; NQ 0.817×; Spec-Bench 0.881× |
+
+The L4, T4 and A100 slices were attempted six times (`l4-fixed1/2`, `l4-holdout1`, `t4-fixed1`, `t4-transfer1`, `a100-fixed1`) and never allocated: HTTP 503 `Service Unavailable` or a CLI allocation failure. No Colab session was created, no request executed, and the compute-unit balance was unchanged. Under the rule above this is a resource failure, not a negative performance result, and no in-engine (vLLM) prospective timing exists.
+
+Summaries, routing and the repeat-quality check are regenerated from the raw files by `code/paper_paired_summary.py`, `code/paper_routing.py` and `code/paper_nq_repeat.py`; all three fail closed unless every planned pair of both arms is present.

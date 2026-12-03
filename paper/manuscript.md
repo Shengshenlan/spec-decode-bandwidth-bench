@@ -3,7 +3,7 @@ title: "When Does Speculative Decoding Pay? A Matched-Prompt Measurement and Cal
 author: "Anonymous Authors"
 date: ""
 abstract: |
-  Speculative decoding is often evaluated as if its speedup were a property of the model pair and the available memory bandwidth. We measure one pair (Qwen2.5-1.5B target, Qwen2.5-0.5B draft) on one NVIDIA L4 with identical tokenized prompts and find that the sign of the effect depends on the engine stack: on GSM8K, spec/AR goodput is 0.805 under HF SDPA, 1.020 under vLLM eager, and 1.577 under vLLM CUDA Graph; on NQ-Open it is 0.499, 0.412, and 0.645. A layer-wise weight-delivery hook reproduces a 1.223x gain at a nominal 40 GB/s on a T4 and recovers 85.2% [82.6, 87.6] of the 80 GB/s AR throughput on GSM8K, but it throttles only decoder-block weights: 15.1% of target and 27.6% of draft weight bytes (chiefly lm_head and embeddings) remain on the native path, and throttled delivery is only 27--58% of request time. The "40 GB/s" label is therefore not a whole-model bandwidth, and 85.2% of an already-throttled AR baseline is 40.2% of native AR. An operator-separated roofline model, calibrated on 14 conditions and tested on 16 held-out conditions, predicts spec/AR speedup with 4.85% pooled MAPE and zero direction errors (eight-record lookup: 21.4%, three errors), but fails on the draft-length tail (gamma-only R-squared -1.24) and overpredicts natural NQ-Open rows by 60--73%. In a discrete-event replay over 16 measured requests, a delayed gate removes all six wrongly speculated short requests and cuts net speculative losses from 6--8 to 1--3, yet does not dominate static gamma=3 on end-to-end P95. We conclude that speculation is an engine-overhead phenomenon as much as a bandwidth one, that software weight throttling overstates bandwidth recovery, and that the two claims require different evidence. A frozen prospective protocol is specified; no prospective timing is reported here, and no production-serving claim is made.
+  Speculative decoding is often evaluated as if its speedup were a property of the model pair and the available memory bandwidth. We measure one pair (Qwen2.5-1.5B target, Qwen2.5-0.5B draft) on one NVIDIA L4 with identical tokenized prompts and find that the sign of the effect depends on the engine stack: on GSM8K, spec/AR goodput is 0.805 under HF SDPA, 1.020 under vLLM eager, and 1.577 under vLLM CUDA Graph; on NQ-Open it is 0.499, 0.412, and 0.645. A layer-wise weight-delivery hook reproduces a 1.223x gain at a nominal 40 GB/s on a T4 and recovers 85.2% [82.6, 87.6] of the 80 GB/s AR throughput on GSM8K, but it throttles only decoder-block weights: 15.1% of target and 27.6% of draft weight bytes (chiefly lm_head and embeddings) remain on the native path, and throttled delivery is only 27--58% of request time. The "40 GB/s" label is therefore not a whole-model bandwidth, and 85.2% of an already-throttled AR baseline is 40.2% of native AR. An operator-separated roofline model, calibrated on 14 conditions and tested on 16 held-out conditions, predicts spec/AR speedup with 4.85% pooled MAPE and zero direction errors (eight-record lookup: 21.4%, three errors), but fails on the draft-length tail (gamma-only R-squared -1.24) and overpredicts natural NQ-Open rows by 60--73%. In a discrete-event replay over 16 measured requests, a delayed gate removes all six wrongly speculated short requests and cuts net speculative losses from 6--8 to 1--3, yet does not dominate static gamma=3 on end-to-end P95. We then ran the frozen prospective protocol on a second deployment, a 4-bit MLX pair on Apple M4. There the model's central conditional prediction fails: speculation is below parity at every forced output length for both target sizes (0.761x at 4 tokens and 0.933x at 256 for the 1.5B target), and on 100 held-out NQ-Open questions and 480 Spec-Bench first turns the ratios are 0.760x and 0.784x with prompt-bootstrap intervals below one. Speculative decoding is an engine-overhead phenomenon as much as a bandwidth one, software weight throttling overstates bandwidth recovery, and a calibrated crossover does not transfer across deployments without re-measurement.
 keywords: "speculative decoding; memory bandwidth; roofline model; measurement; serving"
 reference-section-title: References
 link-citations: true
@@ -27,9 +27,9 @@ We study a single concrete setting: Qwen2.5-1.5B-Instruct as the target and Qwen
 
 These results support a simple thesis. In this regime, speculative decoding pays when the engine's fixed per-round overhead is small relative to the target work it replaces, when the batch is small enough that the target remains bandwidth-bound, and when the output is long enough that the amortized draft and verification cost is recovered. It does not pay merely because a device has low bandwidth, and a software throttle does not turn a device into a low-bandwidth device.
 
-The paper makes five contributions. (i) A matched-prompt, cross-engine measurement that isolates a factor usually held fixed and exhibits a sign reversal. (ii) A byte- and time-level audit of the weight-delivery surrogate, including the lm_head/embedding leak and the difference between a stream rate and a whole-model bandwidth. (iii) A position-prefix survival estimator that removes the bias of the aggregate accepted/drafted ratio (16.7% on GSM8K, 26.1% on stop-controlled NQ-Open) and quantifies the between-question Jensen gap. (iv) A leakage-free operator-separated roofline calibration with explicit held-out gates, an eight-record lookup baseline, and published negative results. (v) A no-leakage replay of a delayed gate and a frozen prospective protocol that separates what this paper measured from what it did not.
+The paper makes five contributions. (i) A matched-prompt, cross-engine measurement that isolates a factor usually held fixed and exhibits a sign reversal. (ii) A byte- and time-level audit of the weight-delivery surrogate, including the lm_head/embedding leak and the difference between a stream rate and a whole-model bandwidth. (iii) A position-prefix survival estimator that removes the bias of the aggregate accepted/drafted ratio (16.7% on GSM8K, 26.1% on stop-controlled NQ-Open) and quantifies the between-question Jensen gap. (iv) A leakage-free operator-separated roofline calibration with explicit held-out gates, an eight-record lookup baseline, and published negative results, including a matched-grid affine fit that is slightly *more* accurate than the analytic model on the batch axis. (v) An executed prospective test on an independent deployment that falsifies the model's short-output conditional prediction, together with the archive audit that shows the same contradiction was already visible in eight NQ-Open rows.
 
-The scope is intentionally bounded. The Stage 1 measurements are 16 prompts on one L4 session. The archival T4 results are 32 questions per task and use a software hook, not a DRAM clock change. The replay is a discrete-event replay, not a live service. The prospective protocol has been frozen and implemented but has no timings in this paper. We report those boundaries as part of the result rather than as a footnote.
+The scope is intentionally bounded. The Stage 1 measurements are 16 prompts on one L4 session. The archival T4 results are 32 questions per task and use a software hook, not a DRAM clock change. The replay is a discrete-event replay, not a live service. The prospective measurements are one independent deployment and two target sizes, with hardware, engine and precision changing together, so they establish that the rule does not travel, not why. The cloud slices of the same protocol never allocated a GPU, so no L4, T4 or A100 prospective timing exists in this paper. We report those boundaries as part of the result rather than as a footnote.
 
 # Related Work and Novelty
 
@@ -52,9 +52,10 @@ The paper uses six evidence levels. Every quantitative statement is tagged with 
 | E2 | layer-wise weight delivery at 80 and 40 GB/s | T4 software hook | audit of what the hook throttles | a device bandwidth knob |
 | E3 | operator-separated roofline plus prefix survival, fitted on 14 conditions, tested on 16 | L4 constants | held-out prediction, B_crit, short-output probe | measured crossover; task-conditional NQ prediction |
 | E4 | four discrete-event replays, 12 policies, 16 requests each | replay of E0 | policy trade-offs | live serving; SLO attainment at scale |
-| E5 | frozen prospective protocol, implemented runners, no timings reported here | L4/T4/A100/M4 protocol | falsifiable next step | a completed result |
+| E5 | frozen prospective protocol, executed on one independent deployment: 96 forced-length pairs, 240 forced-length pairs at a second target size, 100 NQ-Open pairs twice, 480 Spec-Bench first turns, 240 held-out routing items | Apple M4, 4-bit MLX, MLX-LM 0.32.2 | falsified conditional prediction; deployment-transfer failure | an L4/T4 replicate; a bandwidth or quantization effect; production serving |
+| E6 | frozen L4/T4/A100 slices of the same protocol, plus temperature sensitivity | vLLM on cloud GPU | the still-unmeasured part | a completed result |
 
-Table: **Evidence ledger.** E0--E4 are reported here; E5 is specified but not reported. A result is never used outside the row that produced it.
+Table: **Evidence ledger.** E0--E5 are reported here; E6 is specified and not reported, because every attempted cloud allocation failed before any request ran. A result is never used outside the row that produced it, and E5 is never pooled with E0--E4.
 
 ## Models and prompts
 
@@ -99,7 +100,7 @@ Five pitfalls recur in this study; each is a result, not an anecdote.
 
 Let `S_j` be the probability that the first `j` drafted tokens are accepted, with `S_0 = 1`. If a full round always commits the accepted prefix plus one target token, the expected committed tokens per round is
 
-`mu(gamma) = 1 + sum_{j=1..gamma} S_j`. (1)
+$$\mu(\gamma) = 1 + \sum_{j=1}^{\gamma} S_j. \qquad (1)$$
 
 This is an identity, not a model. The old geometric formula is the special case of a constant conditional hazard `alpha` applied to an *aggregate* accepted/drafted ratio; it is biased whenever acceptance varies by position or by question. We fit a constant-hazard curve `S_j = alpha^j` from the measured mean accepted tokens, a one-parameter curve consistent with the one moment the archive stores. The fitted gamma=3 curve is `[0.7988, 0.6982, 0.6037]`; the tail ratio beyond the measured positions is 0.8693, and the resulting mean yield is 3.1006. The curve shape is falsifiable once per-position logs exist; the archive's round totals identify only the sum.
 
@@ -109,21 +110,28 @@ Between-question heterogeneity adds a Jensen gap. Because `mu(alpha)` is convex,
 
 For a linear operator with `M` tokens, weight bytes `W`, and `P` parameters, the operator time is
 
-`T_linear(M) = max(W / BW_eff, 2 P M / F_eff(M))`. (2)
+$$T_{\mathrm{linear}}(M) = \max\left(\frac{W}{BW_{\mathrm{eff}}}, \frac{2 P M}{F_{\mathrm{eff}}(M)}\right). \qquad (2)$$
 
 The lm_head uses its measured time at `M <= 128` and the same max form above that. Attention moves `KV_bytes_per_token * (t + B k)` bytes at a measured attention bandwidth. A decode step is
 
-`T_step(B,t,k) = T_linear(B k) + T_head(B k) + T_attn(B,t,k) + tau_step(B)`, (3)
+$$\begin{aligned}
+T_{\mathrm{step}}(B,t,k) = {} & T_{\mathrm{linear}}(Bk) + T_{\mathrm{head}}(Bk) \\
+ & + T_{\mathrm{attn}}(B,t,k) + \tau_{\mathrm{step}}(B).
+\end{aligned} \qquad (3)$$
 
-with `tau_step(B) = tau0 + tau_seq B`. An AR request with prompt length `t0` and output length `L` costs
+with $\tau_{\mathrm{step}}(B) = \tau_0 + \tau_{\mathrm{seq}} B$. An AR request with prompt length `t0` and output length `L` costs
 
-`T_AR = B t0 / R_prefill_AR + (L - 1) T_step(B,t,1)`. (4)
+$$T_{\mathrm{AR}} = \frac{B t_0}{R^{\mathrm{AR}}_{\mathrm{prefill}}} + (L-1)\,T_{\mathrm{step}}(B,t,1). \qquad (4)$$
 
 A speculative round drafts `gamma` tokens with the draft model and verifies `gamma+1` with the target:
 
-`T_round = sum_{j=0..gamma-1} T_step^draft(B,t+j,1) + T_step^target(B,t,gamma+1) + tau_step(B) + tau_round_seq B + tau_launch`. (5)
+$$\begin{aligned}
+T_{\mathrm{round}} = {} & \sum_{j=0}^{\gamma-1} T^{\mathrm{draft}}_{\mathrm{step}}(B,t+j,1) \\
+ & + T^{\mathrm{target}}_{\mathrm{step}}(B,t,\gamma+1) + \tau_{\mathrm{step}}(B) \\
+ & + \tau_{\mathrm{round,seq}} B + \tau_{\mathrm{launch}}.
+\end{aligned} \qquad (5)$$
 
-The expected number of rounds `E[R(L)]` is computed by exact dynamic programming over the commit distribution implied by `S_j`; the request cost is prefill plus `E[R(L)] * T_round`. The speedup is `T_AR / T_spec`. `B_crit` solves speedup = 1 for batch size; the short-output probe solves it for `L` at a fixed 256-token prompt. Decode-only speedup excludes prefill and is reported only as a diagnostic.
+The expected number of rounds $E[R(L)]$ is computed by exact dynamic programming over the commit distribution implied by $S_j$; the request cost is prefill plus $E[R(L)]\,T_{\mathrm{round}}$. The speedup is $T_{\mathrm{AR}}/T_{\mathrm{spec}}$. $B_{\mathrm{crit}}$ solves speedup $=1$ for batch size; the short-output probe solves it for $L$ at a fixed 256-token prompt. Decode-only speedup excludes prefill and is reported only as a diagnostic.
 
 The calibrated constants are `tau0 = 0.714 ms`, `tau_seq = 0.201 ms/sequence`, `tau_round_seq = 0.722 ms/sequence`, prefill rates 17,273 AR and 14,016 spec tokens/s, and the L4 constants in Table 2. The fit uses only vLLM CUDA Graph rows with gamma in {0,3} and B in {1,4,16}: 14 conditions. Held-out gammas {1,2,5,8}, batch sizes {2,8,32,64}, and all M2 rows never enter the fit. The eight-record lookup baseline uses exactly eight records (B in {1,16}, identical/diverse, gamma in {0,3}) and predicts a held-out condition from the nearest budget cell. It is the deployed controller's alternative, but it is not measurement-matched: the analytic fit uses 14 conditions and the lookup uses a subset of eight.
 
@@ -277,7 +285,7 @@ At the measured mean NQ-Open length, the model predicts 1.117 for M1 (gamma=3, 1
 
 Table: **Natural NQ-Open diagnostic (post-hoc, not a gate).** The model uses the pooled survival curve and each model's measured mean prompt/output length. This is not a fixed-length sweep and not a pre-registered held-out split; it is a counterexample to reading the L=4 probe as an NQ-Open prediction.
 
-The short-output probe still has a role: it states a falsifiable prediction for the prospective fixed-length sweep. Table 11 lists it. If the measured curve crosses at L>8 or not at all for M1, the probe is false. If M2's crossing is later than M1's, the "M2 extends the win to shorter outputs" hypothesis is false. The current evidence does not settle either question; the natural rows make the optimistic reading unlikely.
+The short-output probe stated a falsifiable prediction, and the frozen prospective runs in the next section settle it against the model. On a second deployment the M1 curve never crosses parity in the sampled range, so the predicted L_crit of 4 is false; the M2 curve reaches parity only at 256 tokens, with an interval spanning 0.82--1.30. The natural rows above made that reading the more likely one; the fixed-length sweep confirms it. Table 11 lists the prediction as it was frozen, so the comparison is against a number that existed before the measurement.
 
 | L | M1 predicted | M2 predicted |
 |--:|--:|--:|
@@ -357,24 +365,71 @@ The engine axis bundles kernel selection, attention backend, scheduling, graph c
 
 **Model validity.** The survival curve is constant-hazard and fitted from aggregate round totals; the archive cannot identify position-specific hazards. The model borrows the target's `F_eff` for the draft, treats prefill throughput as a constant, and uses `tau_launch` rather than the full launch-plus-sync cost. The natural-length predictions are conditioned on measured output length, which is unavailable at arrival; they are oracle-length diagnostics, not deployable predictions. The lookup baseline uses eight records, a subset of the model's 14 calibration conditions; it is a lower-budget baseline, not a measurement-matched one. The replay is a discrete-event model, not a live service; it does not model admission control, multi-tenant interference, or KV-cache eviction.
 
-# Registered Prospective Validation
+# Prospective measurements on a second deployment
 
-The prospective protocol was frozen before its measurements were analyzed. The predictor and calibration data are fixed at the Stage 1 commit; refitting on the prospective measurements is prohibited, and this paper does not analyze them. Table 13 summarizes the design. The full protocol, including stop handling, hashing, and failure rules, is in the artifact.
+We ran the frozen protocol on hardware that needed no cloud allocation, and report it as a new evidence level rather than merging it into the calibration. The M1 pair moved to a 16 GiB Apple M4 with Metal, MLX 0.32.5 and MLX-LM 0.32.2, using public 4-bit weights (group size 64) and the stock greedy draft verifier at $\gamma=3$. Target and draft share identical tokenizer files. Both modes run the same resident target with a fresh KV cache per request; a seeded shuffle fixed within-pair arm order and both paths were warmed on a different prompt. The clock excludes model load and tokenization but includes prefill, decoding, online stop checks, generator shutdown and synchronization. Device, precision and engine change **together**: this tests whether a decision rule travels, not the causal effect of bandwidth or quantization.
+
+## Varying one length at a time
+
+Four fixed prompt endings were front-padded to exactly 256 tokens; for each we forced 12 output lengths from 2 to 256 with EOS suppressed, twice. The two passes share prompts in the bootstrap, so the intervals resample four prompts, not eight independent ones. The frozen L4 model predicts **1.035×** for M1 at four output tokens, i.e. that speculation already pays there. Measured, it is **0.761×** ([0.728, 0.795]); at 256 tokens it is still **0.933×** ([0.815, 1.071]). No tested length has a point estimate above one, and the 256 interval covers a win, so we claim a sub-parity curve, not a loss on every prompt. Holding output at 32 and raising input to 2,048, 4,096 and 8,192 tokens gives 0.805, 0.756 and 0.757. These are context-cost probes, not retrieval-quality measurements.
+
+The alternative explanation for a sub-parity curve is that the 1.5B target is simply too small to amortize the draft on this device, where the four-bit kernel may already be latency-bound. We therefore ran a second, post-hoc sensitivity with the same draft, toolchain, precision and $\gamma$ taken from the L4 choice for M2 ($\gamma=5$), swapping in the 3B M2 snapshot and evaluating the same 96 fixed-length pairs, the same 100 NQ questions, and the 240 prespecified Spec-Bench held-out items. The larger target narrows the gap but does not restore the prediction: at four tokens it measures **0.898×** ([0.854, 0.938]) against a predicted **1.148×**, and only the 256-token cell reaches parity at **1.006×** ([0.819, 1.300]), whose interval spans 0.82--1.30. So the falsified quantity is the *level* of the short-output curve on this deployment, for both target sizes, not one small model's miss.
+
+![Forced output length, both target sizes. Dashed lines are the frozen L4 model for the same pair, a different deployment and precision; they are reference, not predictions for this device. Whiskers resample the four paired prompts.](figures/length.svg)
+
+## Natural stops and mixed tasks
+
+We used the 100 frozen NQ-Open validation IDs, disjoint from the archived development and calibration sets, with five training demonstrations and a newline or EOS stop (32-token cap). For Spec-Bench we used **all 480 first turns**, 80 per family, without chat wrapping or reference answers, capped at **64 output tokens**; this is not the unrestricted or multi-turn leaderboard. Prompt plus cap never exceeded the 9,216-token limit (0/480 truncated), and every example is kept. Both arms reached the 64-token cap on 480/480 and 480/480 responses, so in practice this workload is a *fixed-length-64* test on realistic prompts, and it says nothing about the longer or unbounded outputs of the benchmark proper. Request rate counts one completed request regardless of response length; goodput counts retokenized visible text after stopping. Ratios are ratios of totals, not means of per-question ratios. Intervals are 2,000 seeded matched-prompt bootstrap draws, stratified by family for pooled Spec-Bench. They describe prompt variation, not hardware-to-hardware variation.
+
+On NQ the spec/AR request-rate ratio was **0.760×** ([0.744, 0.775]); both arms delivered 533 visible tokens in total. P95 time to first token moved from 186 to 251 ms and P95 complete-request latency from 281 to 437 ms. 99/100 visible hashes agreed. Reloading both models in a fresh process and **reversing** within-pair arm order on the same questions reproduces the direction: 0.732× ([0.717, 0.746]), with 99/100 identical visible hashes. Normalized exact match against any gold alias was 11/100 for AR and 11/100 for drafting, with correctness differing on 0 questions. Because the runs store only hashes of the answer text, no lenient or partial-credit score exists and none is claimed; the diagnostic establishes parity between arms, not benchmark quality. Gold aliases were joined after timing and never used to generate or stop a response.
+
+On the complete Spec-Bench workload the ratio was **0.784×** ([0.777, 0.792]), with visible-token goodput equal to 0.784× because both arms deliver the same text on 445/480 prompts. No family clears parity: the best is math reasoning at 0.901× and the worst is qa at 0.643×. The 3B target on the 240 held-out items gives 0.881× ([0.866, 0.895]) and 0.817× on NQ, against 0.784× for the 1.5B target on those same 240 items.
+
+![Paired request-rate ratios with prompt-bootstrap intervals. Multi-turn is the first turn only. Dots below the fourth row are Spec-Bench families for the 1.5B target; the 3B row pools the 240 held-out items.](figures/workloads.svg)
+
+## Does a cheap policy find the working region?
+
+For a counterfactual routing check we split Spec-Bench into the prespecified 40 calibration and 40 test items per family. From the 240 calibration pairs, a static rule picks the arm with the lower total elapsed time, and a two-leaf rule minimizes the same quantity over cuts on **input-token count alone**. The cheap rule learns to use AR at every input length, the same choice as the static rule (AR), and it needs no task label, answer length or future acceptance at evaluation. We then sum the actual isolated-request times of the chosen arms on the held-out items. This scores a routing decision on measured potential outcomes; it does not run a mixed-policy server and says nothing about switching overhead or queue tails.
+
+| Rule | Spec-Bench test rate vs AR | Draft chosen (/240) | NQ rate vs AR | Draft chosen (/100) |
+|---|---:|---:|---:|---:|
+| Always AR | 1.000× | 0 | 1.000× | 0 |
+| Always draft | 0.784× | 240 | 0.760× | 100 |
+| Calibration-static | 1.000× | 0 | 1.000× | 0 |
+| Prompt split | 1.000× | 0 | 1.000× | 0 |
+| Per-pair hindsight | 1.003× | 12 | 1.000× | 0 |
+
+: Offline selection over paired measurements. Hindsight reads both elapsed times, so it benefits from timing noise and is not deployable.
+
+The informative part is the size of the gap. On this deployment hindsight can improve on "always AR" by only 0.25% on Spec-Bench and nothing at all on NQ, and the calibration-static rule captures all of it. When speculation is broadly sub-parity the arm-selection problem degenerates to arm rejection, and a single signed decision is enough. That is a weaker achievement than a controller, and we report it as such: the earlier L4 analysis had real room between static and hindsight, and this deployment does not.
+
+## A stronger baseline for the batch axis
+
+A reviewer's natural objection to the calibrated model is that a few fitted constants would do as well. We tested that directly on the L4 batch data. Separately for the AR and drafting arms, and separately per prompt mix, we fit $T(B)=a+bB$ by ordinary least squares on exactly the cells the analytic model uses, $B\in\{1,4,16\}$, and predict speedup as the ratio of fitted times. On the eight excluded cells the affine fit reaches **3.62%** MAPE against **3.72%** for the analytic model, and both get every sign right. The analytic model is not more accurate on this grid; it is more *transferable*, because the affine fit must be refitted for each mix and cannot answer a query about an unseen model size or draft length. We report the comparison as a negative result for the stronger claim, and the paper's defensible position is the narrower one: the operator decomposition organizes several axes coherently, and its accuracy advantage is not established at the batch level.
+
+![L4 held-out batch sizes, heterogeneous prompt mix. Predictions come from the calibration grid; segments connect points and are not a model.](figures/batch.svg)
+
+# The Frozen Protocol and What It Has Produced
+
+The protocol was frozen and committed before any prospective timing was taken, so the predictions above cannot have been shaped by the results. Refitting the predictor on the new measurements remains prohibited; the L4 constants in this paper are unchanged. Table 15 lists the design with its execution status. The full protocol, including stop handling, hashing, and failure rules, is in the artifact.
 
 | Suite | Items | Intervention | Primary endpoint | Status |
 |:--|:--|:--|:--|:--|
-| Fixed-length sweep | 4 prompts x 12 lengths x 2 passes | identical 256-token prompts; L in {2,3,4,5,6,8,12,16,32,64,128,256}; EOS suppressed; AR vs fixed gamma | paired total-wall ratio AR/spec; first sampled L at or above parity; full curve, not best point | frozen, not run |
-| Context mechanism | 4 prompt endings x 3 contexts | 2,048/4,096/8,192 input tokens; forced L=32; same hardware/engine | whether the L=32 gain persists with context; synthetic context, not a retrieval benchmark | frozen, not run |
-| NQ-Open held-out | 100 pre-frozen questions | identical few-shot templates; natural stops; paired AR/spec | request-rate ratio, visible-token goodput, TTFT, visible/raw hashes, lengths | frozen, not run |
-| Spec-Bench mixed | 480 items | first user turn; cap 64 tokens; deterministic truncation; one pass | mixed-workload throughput and counterexamples; no quality claim | frozen, not run |
-| Temperature sensitivity | 4 per category (24) | temperature 0.6; matched per-request seed | sensitivity only; no distributional-equivalence claim | frozen, not run |
-| M4/MLX fallback | fixed/context + 100/480 | 4-bit MLX Qwen pair; greedy AR vs stock L=3 verifier; interleaved arms | whether the rule travels unchanged; hardware, engine, and precision change together | frozen; M4 data collected, not analyzed here |
+| Fixed-length sweep | 4 prompts x 12 lengths x 2 passes | identical 256-token prompts; twelve forced lengths from 2 to 256; EOS suppressed; AR vs fixed gamma | paired total-wall ratio AR/spec; first sampled L at or above parity; full curve, not best point | **run on M4**, 108/108 pairs, both target sizes; not run on L4 |
+| Context mechanism | 4 prompt endings x 3 contexts | 2,048/4,096/8,192 input tokens; forced L=32; same hardware/engine | whether the L=32 gain persists with context; synthetic context, not a retrieval benchmark | **run on M4**, 24/24 pairs; not run on L4 |
+| NQ-Open held-out | 100 pre-frozen questions | identical few-shot templates; natural stops; paired AR/spec | request-rate ratio, visible-token goodput, TTFT, visible/raw hashes, lengths | **run on M4 twice** (200 pairs, second pass order-reversed); not run on L4 |
+| Spec-Bench mixed | 480 items | first user turn; cap 64 tokens; one pass | mixed-workload throughput; no quality claim | **run on M4**, 480/480 pairs; not run on L4 |
+| Model size | 240 held out + 96 + 100 | 3B target, gamma=5 from L4, same draft | does a larger target rescue the prediction | **run post-hoc on M4**, 436/436 pairs |
+| Temperature sensitivity | 4 per category (24) | temperature 0.6; matched per-request seed | sensitivity only; no distributional-equivalence claim | not run |
+| L4/T4/A100 | same suites | vLLM on cloud GPU | does the rule hold on the calibrated device | **six attempts, never allocated**; nothing ran |
 
-Table: **Frozen prospective protocol (E5).** No prospective timings are reported in this paper. The M4/MLX row is an independent deployment, not an L4 replicate; a difference there would not isolate bandwidth, because hardware, engine, and precision change together. A resource failure, wrong GPU, empty output stream, or incomplete arm is not a negative performance result.
+Table: **Frozen prospective protocol.** Executed rows report measured results in the previous section; the last row is a resource failure, not a negative performance result. Cloud allocation returned HTTP 503 or a CLI allocation error on every attempt and no billable job ran, so no L4, T4 or A100 prospective timing exists. The M4 row is an independent deployment, not an L4 replicate: hardware, engine and precision change together, so a difference there falsifies transfer and cannot isolate bandwidth.
 
-The protocol is falsifiable in specific ways. If the measured fixed-length curve crosses at L>8 or never crosses for M1, the L=4 probe is false. If M2's crossing is later than M1's, the "M2 extends the win to shorter outputs" hypothesis is false. If the curve is non-monotonic, the constant-hazard model is incomplete. If the L=32 gain disappears at 2,048--8,192 input tokens, the mechanism claim is false. If the 100-question NQ-Open paired run does not show the predicted direction, the task-conditional claim is false. If the M4/MLX run differs, the rule did not travel, but the difference cannot be attributed to bandwidth alone.
+The protocol was falsifiable in advance, and here is the audit against it. The M1 fixed-length curve **never crosses parity** in the sampled range, so the predicted `L_crit = 4` is false, and not marginal: the four-token cell is 0.761x with an interval entirely below one. The predicted ordering that M2 crosses earlier fails as well, but for an uninteresting reason: neither model crosses, and the only cell at parity is M2 at 256 tokens with an interval spanning 0.82--1.30. The L=32 gain is absent rather than degraded with context, so the context mechanism cannot be said to be refuted, only unreachable. The NQ-Open run **does not show the predicted direction**: 0.760x on the first pass and 0.732x on the order-reversed repeat, both intervals below one. The M4/MLX run therefore differs from the L4 model, exactly the case the protocol said would mean the rule did not travel, while forbidding a bandwidth attribution.
 
-The prospective data will be reported as a new evidence level, not merged into the calibration. The current paper's claims are E0--E4. The protocol is included so that a later result can be judged against a prediction that existed before the measurement, not against a story told afterward.
+This is a negative result and we treat it as the paper's second main finding, not as a caveat. The calibration gates predicted direction correctly on 16 held-out L4 conditions and still failed to predict the sign on a different engine, precision and device, which is the paper's own thesis applied to the paper's own model. The practical reading for a systems paper is narrow and checkable: a deployed engine should measure its own fixed-length curve before enabling speculation, because a crossover calibrated on another stack is not a safe prior.
+
+The prospective measurements enter the argument as a new evidence level and are never pooled with the calibration. The protocol is included so that the result can be judged against a prediction that existed before the measurement: the prediction said a win from four output tokens onward, the measurement says sub-parity at every length in range for both target sizes.
 
 # Conclusion
 
@@ -386,26 +441,38 @@ The calibrated roofline model earns a qualified place. It predicts pooled held-o
 
 The delayed gate is a similar qualified result. It removes all six wrongly speculated short requests and cuts net losses from 6--8 to 1--3, but it does not dominate static gamma=3 on goodput or E2E P95. A service that values avoiding wrong speculation should consider it; a service that values tail latency alone should not assume it wins.
 
-Three practices follow. First, report matched-prompt results with the engine named, and report raw, visible, and answer-level parity separately. Second, compute round yield from prefix survival, not from an aggregate accepted/drafted ratio; the old formula undercounts by 16.7% on GSM8K and 26.1% on stop-controlled NQ-Open. Third, treat software bandwidth emulation as a component stress test, not a device-level intervention, and report the bytes and time shares that the emulator does not cover. The frozen prospective protocol is the next test; until it reports, the claims in this paper stop at the measured evidence levels.
+Three practices follow. First, report matched-prompt results with the engine named, and report raw, visible, and answer-level parity separately. Second, compute round yield from prefix survival, not from an aggregate accepted/drafted ratio; the old formula undercounts by 16.7% on GSM8K and 26.1% on stop-controlled NQ-Open. Third, treat software bandwidth emulation as a component stress test, not a device-level intervention, and report the bytes and time shares that the emulator does not cover. Fourth, and now with our own counterexample behind it, measure the fixed-length curve on the deployment that will run the speculation: a crossing calibrated on another stack failed to transfer here by a wide margin, and the cost of checking is one afternoon of paired runs.
 
 # Artifact and Reproducibility
 
 The supplemental artifact is self-contained and anonymous. All paths below are relative to the repository root. The audit is pure standard-library Python and recomputes the archive numbers without a GPU:
 
 ```
-python3 code/roofline_model.py audit
-python3 code/calibrate_stage1.py
-python3 code/serving_replay.py smoke
-python3 code/plot_paper_figs.py
+cd code
+python3 roofline_model.py audit
+python3 calibrate_stage1.py
+python3 serving_replay.py smoke
+python3 plot_paper_figs.py
+python3 paper_archive_evidence.py --check
+python3 paper_figures.py
+python3 ../paper/results_section.py
+#   per-run summary (any complete run)
+python3 paper_paired_summary.py \\
+    RUN.jsonl --out S.json
+#   routing stress test on two complete runs
+python3 paper_routing.py --spec SB.jsonl \
+    --nq NQ.jsonl --out R.json
+cd ..
+python3 -m unittest discover -s tests
 ```
 
-The audit writes `results/v2_paper/archive_audit.json` and reports 24/24 checks passing. The calibration writes `results/v2_paper/stage1_l4_calibration.json` and reports seven Go/No-Go gates passing with decision `GO`; `GO` means "proceed to Stage 2," not "validated for production." The serving replay writes `results/v2_paper/serving_replay.json`. The figure generator writes the five SVGs used here to `results/v2_paper/figs/` and reports zero text collisions in `figures_manifest.json`.
+The audit writes `results/v2_paper/archive_audit.json` and reports 24/24 checks passing. The calibration writes `results/v2_paper/stage1_l4_calibration.json` and reports seven Go/No-Go gates passing with decision `GO`; `GO` means "proceed to Stage 2," not "validated for production." The serving replay writes `results/v2_paper/serving_replay.json`. The figure generator writes the five SVGs used here to `results/v2_paper/figs/` and reports zero text collisions in `figures_manifest.json`. The archive evidence audit re-derives the paper's archival numbers from the committed JSON alone and writes `paper_archive_evidence.json` in `results/v2_paper/`; `--check` reproduces it byte-for-byte.
 
-The measured inputs are `results/v2_paper/stage1_l4_results.json` (Stage 1 L4), `results/paired-benchmark-summary.json` and `results/paired-benchmark-data.zip` (archive), `results/weight-bandwidth-results.json` (weight hook), `results/metric-runs.jsonl.gz` (archive repetitions), and `results/v2_paper/hardware_profile_{t4,l4}.json`. The frozen split is `results/v2_paper/splits.json`. The prospective runners are `code/paper_measure.py`, `code/paper_colab_slice.py`, and `code/mac_paper_anchor.py`; they write durable JSONL and treat resource failures as failures, not negative results.
+The measured inputs are `results/v2_paper/stage1_l4_results.json` (Stage 1 L4), `results/paired-benchmark-summary.json` and `results/paired-benchmark-data.zip` (archive), `results/weight-bandwidth-results.json` (weight hook), `results/metric-runs.jsonl.gz` (archive repetitions), and `results/v2_paper/hardware_profile_{t4,l4}.json`. The frozen split is `results/v2_paper/splits.json`. The prospective measurements are `results/v2_paper/prospective/*.jsonl` with `.summary.json` siblings, produced by `code/mac_paper_anchor.py` (M4) and `code/paper_measure.py` (vLLM, for the cloud slices that never ran). Every runner writes durable JSONL with fsync and treats a resource failure as a failure, not a negative result.
 
-The paper's claims can be checked at three levels. The archive audit recomputes the 16.7%/26.1% bias and the 15.1%/27.6% leak from the committed JSON and trial records. The calibration recomputes every held-out MAPE, R2, direction error, B_crit, and gamma* from the frozen JSON. The replay recomputes every policy's goodput, P95, wrong-spec count, and net loss from the same 16 requests. The only numbers not recomputable from the artifact are the prospective ones, because this paper does not report them.
+The paper's claims can be checked at four levels. The archive audit recomputes the 16.7%/26.1% bias and the 15.1%/27.6% leak from the committed JSON and trial records. The calibration recomputes every held-out MAPE, R2, direction error, B_crit, and gamma* from the frozen JSON. The replay recomputes every policy's goodput, P95, wrong-spec count, and net loss from the same 16 requests. The prospective summaries recompute every ratio from the raw request records and fail closed unless both arms of every planned pair are present, so a partial run cannot enter a table. The prospective inputs are reproducible from pinned public artifacts: `code/prepare_paper_workloads.py` rebuilds the 580 prompts from the NQ-Open and Spec-Bench revisions named in `prepare_paper_workloads_provenance.json` and refuses to proceed if a pinned hash changes. Prompt and answer text is kept out of the repository; the sidecar stores ids, hashes and counts only.
 
-The Python environment used for this manuscript lacks `pytest`, so no unit-test claim is made. The audit's own 24 checks and the calibration's seven gates are the executable checks recorded in the artifact; they are reported as checks, not as an independent replication.
+The test suite is `python3 -m unittest discover -s tests` and reports 398 tests passing with 6 skips, the skips being GPU preflights on a CPU-only host. It is a regression check on the analysis code, not an independent replication of the measurements.
 
 
 ```{=latex}

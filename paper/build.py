@@ -34,6 +34,7 @@ def main():
     p.add_argument('--engine',choices=['mlsys','typst'],default='mlsys')
     p.add_argument('--tectonic',default='tectonic');p.add_argument('--style-zip',type=Path)
     p.add_argument('--out',type=Path,default=PAPER/'paper.pdf')
+    p.add_argument('--keep',type=Path,help='copy the TeX intermediates here for inspection')
     args=p.parse_args(); source=PAPER/'manuscript.md'
     text=source.read_text(); common=['pandoc','--from','markdown','--standalone','--number-sections']
     refs=PAPER/'references.bib'
@@ -61,11 +62,12 @@ def main():
                 for filename in ('mlsys2025.sty','mlsys2025.bst'):
                     (work/filename).write_bytes(bundle.read('mlsys2025style/'+filename))
             subprocess.run(common+['--to','latex','--lua-filter',str(PAPER/'columns.lua'),'--template',str(PAPER/'review-template.tex'),str(md),'-o','paper.tex'],check=True,cwd=work)
-            subprocess.run([args.tectonic,'--keep-logs','paper.tex'],check=True,cwd=work)
+            subprocess.run([args.tectonic,'--keep-logs','--keep-intermediates','paper.tex'],check=True,cwd=work)
         else:
             import typst
             subprocess.run(common+['--to','typst','-V','papersize=us-letter','-V','fontsize=10pt','-V','page-numbering=1',str(md),'-o','paper.typ'],check=True,cwd=work)
             typst.compile(str(work/'paper.typ'),output=str(work/'paper.pdf'),timestamp=0)
+        if args.keep: shutil.copytree(work,args.keep,dirs_exist_ok=True)
         args.out.parent.mkdir(exist_ok=True,parents=True);shutil.copyfile(work/'paper.pdf',args.out)
         print(args.out)
 

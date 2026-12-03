@@ -32,6 +32,7 @@ def score(first,repeat,rows):
         if hits[0]!=hits[1]: disagreed.append(q)
     if index: raise ValueError('unmatched first-run items')
     return dict(n_questions=len(p2),raw_sha256=[h1,h2],normalization='lowercase, ASCII punctuation and English articles removed, whitespace collapsed',
+                exact_match_note='strict normalized equality against any gold alias; runs store only hashes of the answer text, so no lenient or partial-credit score is available or claimed',
                 scores=dict(counts),answer_correctness_disagreements=disagreed)
 
 
