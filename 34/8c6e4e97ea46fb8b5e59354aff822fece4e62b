@@ -1,0 +1,20 @@
+code/colab_allocate_retry.py
+  s_09d0123bee7055::t_13b18db3519144 1-93,95-110
+  s_09d0123bee7055::t_2498945a2b7936 94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "348c6e4e97ea46fb8b5e59354aff822fece4e62b",
+  "prompts": {},
+  "sessions": {
+    "s_09d0123bee7055": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2361f-62d7-7450-8188-d99cbdbdc85e",
+        "model": "DeepSeek-V4.1-Flash-think"
+      },
+      "human_author": "Lan Zhu <zhulan@changtianyun.com>"
+    }
+  }
+}
