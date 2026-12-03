@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs,tabularx,amsmath,amssymb,xcolor,url}
+\usepackage[hyphens]{xurl}
+\usepackage{hyperref}
+\usepackage{mlsys2025}
+% Public research draft, not submitted, in review, or accepted at the venue.
+\makeatletter\renewcommand{\Notice@String}{Research manuscript. Not submitted for review.}\makeatother
+% Suppress the review line-number ruler: this is a public draft, not a submission.
+\makeatletter\gdef\isaccepted{1}\makeatother
+% The style asks for Times via ptm metrics, which are undefined under TU encoding;
+% name a bundled Times-like family instead of falling back to Latin Modern.
+\usepackage[htt]{hyphenat}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=0.9]
+\mlsystitlerunning{When Does Speculative Decoding Pay?}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\twocolumn[
+\mlsystitle{$title$}
+\begin{mlsysauthorlist}\mlsysauthor{Anonymous Authors}{anon}\end{mlsysauthorlist}
+\mlsysaffiliation{anon}{Anonymous Institution}
+\vskip 0.15in
+$if(abstract)$\begin{abstract}$abstract$\end{abstract}$endif$
+]
+\printAffiliationsAndNotice{}
+$body$
+\end{document}

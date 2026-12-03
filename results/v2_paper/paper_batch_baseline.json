@@ -1,0 +1,100 @@
+{
+  "train_batches": [
+    1,
+    4,
+    16
+  ],
+  "test_batches": [
+    2,
+    8,
+    32,
+    64
+  ],
+  "raw_sha256": "dc73828bb9a15bf4b085f7b2f149258db06c8d9c7597991778532678e7a54c77",
+  "models": {
+    "identical-g0": {
+      "intercept_s": 1.811011135416654,
+      "slope_s_per_seq": 0.08463489782143017
+    },
+    "diverse-g0": {
+      "intercept_s": 1.8445495915833496,
+      "slope_s_per_seq": 0.08085736453571442
+    },
+    "identical-g3": {
+      "intercept_s": 0.9401793428333558,
+      "slope_s_per_seq": 0.10909859254761857
+    },
+    "diverse-g3": {
+      "intercept_s": 1.0472256559166624,
+      "slope_s_per_seq": 0.12172576163095392
+    }
+  },
+  "rows": [
+    {
+      "batch": 2,
+      "mix": "identical",
+      "observed": 1.7147788684559175,
+      "analytic": 1.6826285669442036,
+      "empirical": 1.7095312994649932
+    },
+    {
+      "batch": 8,
+      "mix": "identical",
+      "observed": 1.3768611849252175,
+      "analytic": 1.3698277894266242,
+      "empirical": 1.3723850634903798
+    },
+    {
+      "batch": 32,
+      "mix": "identical",
+      "observed": 1.0169264620020397,
+      "analytic": 1.039375837793083,
+      "empirical": 1.019857125484473
+    },
+    {
+      "batch": 64,
+      "mix": "identical",
+      "observed": 0.8870261861974784,
+      "analytic": 0.9338336325168645,
+      "empirical": 0.9122946530347245
+    },
+    {
+      "batch": 2,
+      "mix": "diverse",
+      "observed": 1.4054149998433412,
+      "analytic": 1.484455417126344,
+      "empirical": 1.554427670234033
+    },
+    {
+      "batch": 8,
+      "mix": "diverse",
+      "observed": 1.18378230775038,
+      "analytic": 1.2505481077409561,
+      "empirical": 1.2327409053053333
+    },
+    {
+      "batch": 32,
+      "mix": "diverse",
+      "observed": 0.9509544961510876,
+      "analytic": 0.9765712567962302,
+      "empirical": 0.8967182736339229
+    },
+    {
+      "batch": 64,
+      "mix": "diverse",
+      "observed": 0.8339616259188598,
+      "analytic": 0.883630792564844,
+      "empirical": 0.7942610922204387
+    }
+  ],
+  "metrics": {
+    "empirical": {
+      "mape": 0.036212908141504754,
+      "direction_errors": 0
+    },
+    "analytic": {
+      "mape": 0.03722978229357182,
+      "direction_errors": 0
+    }
+  }
+}

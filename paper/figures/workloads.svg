@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="375" height="262" viewBox="0 0 375 262">
+  <title>Paired request rates on M4 across workloads and target sizes</title>
+  <g>
+    <rect x="0.00" y="0.00" width="375.00" height="262.00" fill="#ffffff"/>
+    <line x1="104.00" y1="214.00" x2="104.00" y2="218.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="104.00" y="222.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">0.6</text>
+    <line x1="160.44" y1="214.00" x2="160.44" y2="218.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="160.44" y="222.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">0.7</text>
+    <line x1="216.89" y1="214.00" x2="216.89" y2="218.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="216.89" y="222.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">0.8</text>
+    <line x1="273.33" y1="214.00" x2="273.33" y2="218.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="273.33" y="222.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">0.9</text>
+    <line x1="329.78" y1="214.00" x2="329.78" y2="218.00" stroke="#2b3441" stroke-width="1.00"/>
+    <text x="329.78" y="222.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#39424f" text-anchor="middle" dominant-baseline="hanging">1</text>
+    <rect x="104.00" y="8.00" width="254.00" height="206.00" fill="none" stroke="#2b3441" stroke-width="1.10"/>
+    <text x="231.00" y="249.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#0b1220" text-anchor="middle" dominant-baseline="middle">Request speedup (spec / AR)</text>
+    <line x1="329.78" y1="8.00" x2="329.78" y2="214.00" stroke="#0b1220" stroke-width="1.20" stroke-dasharray="5 4"/>
+    <text x="98.00" y="8.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.00" font-weight="normal" fill="#0b1220" text-anchor="end" dominant-baseline="middle">NQ-Open, 1.5B</text>
+    <line x1="185.29" y1="8.00" x2="202.78" y2="8.00" stroke="#1d4ed8" stroke-width="1.50"/>
+    <line x1="185.29" y1="5.00" x2="185.29" y2="11.00" stroke="#1d4ed8" stroke-width="1.10"/>
+    <line x1="202.78" y1="5.00" x2="202.78" y2="11.00" stroke="#1d4ed8" stroke-width="1.10"/>
+    <circle cx="194.06" cy="8.00" r="3.00" fill="#1d4ed8"/>
+    <text x="98.00" y="28.60" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.00" font-weight="normal" fill="#0b1220" text-anchor="end" dominant-baseline="middle">NQ-Open, 3B</text>
+    <line x1="214.64" y1="28.60" x2="239.05" y2="28.60" stroke="#0f766e" stroke-width="1.50"/>
+    <line x1="214.64" y1="25.60" x2="214.64" y2="31.60" stroke="#0f766e" stroke-width="1.10"/>
+    <line x1="239.05" y1="25.60" x2="239.05" y2="31.60" stroke="#0f766e" stroke-width="1.10"/>
+    <circle cx="226.60" cy="28.60" r="3.00" fill="#0f766e"/>
+    <text x="98.00" y="49.20" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.00" font-weight="normal" fill="#0b1220" text-anchor="end" dominant-baseline="middle">Spec-Bench, 1.5B (480)</text>
+    <line x1="203.90" y1="49.20" x2="212.41" y2="49.20" stroke="#1d4ed8" stroke-width="1.50"/>
+    <line x1="203.90" y1="46.20" x2="203.90" y2="52.20" stroke="#1d4ed8" stroke-width="1.10"/>
+    <line x1="212.41" y1="46.20" x2="212.41" y2="52.20" stroke="#1d4ed8" stroke-width="1.10"/>
+    <circle cx="208.01" cy="49.20" r="3.00" fill="#1d4ed8"/>
+    <text x="98.00" y="69.80" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.00" font-weight="normal" fill="#0b1220" text-anchor="end" dominant-baseline="middle">Spec-Bench, 3B (240)</text>
+    <line x1="254.27" y1="69.80" x2="270.75" y2="69.80" stroke="#0f766e" stroke-width="1.50"/>
+    <line x1="254.27" y1="66.80" x2="254.27" y2="72.80" stroke="#0f766e" stroke-width="1.10"/>
+    <line x1="270.75" y1="66.80" x2="270.75" y2="72.80" stroke="#0f766e" stroke-width="1.10"/>
+    <circle cx="262.53" cy="69.80" r="3.00" fill="#0f766e"/>
+    <text x="98.00" y="90.40" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.00" font-weight="normal" fill="#0b1220" text-anchor="end" dominant-baseline="middle">· multi-turn</text>
+    <line x1="222.53" y1="90.40" x2="259.47" y2="90.40" stroke="#1d4ed8" stroke-width="1.50"/>
+    <line x1="222.53" y1="87.40" x2="222.53" y2="93.40" stroke="#1d4ed8" stroke-width="1.10"/>
+    <line x1="259.47" y1="87.40" x2="259.47" y2="93.40" stroke="#1d4ed8" stroke-width="1.10"/>
+    <circle cx="240.90" cy="90.40" r="3.00" fill="#1d4ed8"/>
+    <text x="98.00" y="111.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.00" font-weight="normal" fill="#0b1220" text-anchor="end" dominant-baseline="middle">· translation</text>
+    <line x1="158.09" y1="111.00" x2="187.70" y2="111.00" stroke="#1d4ed8" stroke-width="1.50"/>
+    <line x1="158.09" y1="108.00" x2="158.09" y2="114.00" stroke="#1d4ed8" stroke-width="1.10"/>
+    <line x1="187.70" y1="108.00" x2="187.70" y2="114.00" stroke="#1d4ed8" stroke-width="1.10"/>
+    <circle cx="172.28" cy="111.00" r="3.00" fill="#1d4ed8"/>
+    <text x="98.00" y="131.60" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.00" font-weight="normal" fill="#0b1220" text-anchor="end" dominant-baseline="middle">· summary</text>
+    <line x1="210.79" y1="131.60" x2="225.71" y2="131.60" stroke="#1d4ed8" stroke-width="1.50"/>
+    <line x1="210.79" y1="128.60" x2="210.79" y2="134.60" stroke="#1d4ed8" stroke-width="1.10"/>
+    <line x1="225.71" y1="128.60" x2="225.71" y2="134.60" stroke="#1d4ed8" stroke-width="1.10"/>
+    <circle cx="217.98" cy="131.60" r="3.00" fill="#1d4ed8"/>
+    <text x="98.00" y="152.20" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.00" font-weight="normal" fill="#0b1220" text-anchor="end" dominant-baseline="middle">· QA</text>
+    <line x1="118.89" y1="152.20" x2="137.92" y2="152.20" stroke="#1d4ed8" stroke-width="1.50"/>
+    <line x1="118.89" y1="149.20" x2="118.89" y2="155.20" stroke="#1d4ed8" stroke-width="1.10"/>
+    <line x1="137.92" y1="149.20" x2="137.92" y2="155.20" stroke="#1d4ed8" stroke-width="1.10"/>
+    <circle cx="128.17" cy="152.20" r="3.00" fill="#1d4ed8"/>
+    <text x="98.00" y="172.80" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.00" font-weight="normal" fill="#0b1220" text-anchor="end" dominant-baseline="middle">· math</text>
+    <line x1="264.51" y1="172.80" x2="283.39" y2="172.80" stroke="#1d4ed8" stroke-width="1.50"/>
+    <line x1="264.51" y1="169.80" x2="264.51" y2="175.80" stroke="#1d4ed8" stroke-width="1.10"/>
+    <line x1="283.39" y1="169.80" x2="283.39" y2="175.80" stroke="#1d4ed8" stroke-width="1.10"/>
+    <circle cx="274.17" cy="172.80" r="3.00" fill="#1d4ed8"/>
+    <text x="98.00" y="193.40" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.00" font-weight="normal" fill="#0b1220" text-anchor="end" dominant-baseline="middle">· retrieval</text>
+    <line x1="207.70" y1="193.40" x2="220.94" y2="193.40" stroke="#1d4ed8" stroke-width="1.50"/>
+    <line x1="207.70" y1="190.40" x2="207.70" y2="196.40" stroke="#1d4ed8" stroke-width="1.10"/>
+    <line x1="220.94" y1="190.40" x2="220.94" y2="196.40" stroke="#1d4ed8" stroke-width="1.10"/>
+    <circle cx="214.03" cy="193.40" r="3.00" fill="#1d4ed8"/>
+  </g>
+</svg>
