@@ -96,6 +96,25 @@
           ]
         },
         {
+          "path": "results/v2_paper/prospective/l4-natural-1-M1.jsonl",
+          "sha256": "d8bb379e3dab08461ed1e4b7f76861643298e4fa21c02a708ffe8bf17a33dce8",
+          "session": "nat15m1v2-l4-20261207T084108",
+          "device": "NVIDIA L4",
+          "model": "M1",
+          "engine_gpus": [
+            "NVIDIA L4"
+          ],
+          "gammas": [
+            0,
+            3
+          ],
+          "n_request_rows": 1160,
+          "n_pairs": 580,
+          "dtype": [
+            "torch.bfloat16"
+          ]
+        },
+        {
           "path": "results/v2_paper/prospective/l4-shapes-1-M1.jsonl",
           "sha256": "0107e1ab83bbde2ec20b6bca2ea524b166829c46c763c2e27ca376aba3cf690b",
           "session": "l4-shapes-1-M1",
@@ -2820,6 +2839,52 @@
           "length_identical": 478,
           "ar_cap_hits": 466,
           "spec_cap_hits": 466,
+          "cap": 64,
+          "workload_class": "natural_stop"
+        },
+        {
+          "device": "NVIDIA L4",
+          "model": "M1",
+          "workload": "nq_open",
+          "length": "natural",
+          "gamma_spec": 3,
+          "n_pairs": 100,
+          "raw_match": 92,
+          "raw_match_rate": 0.92,
+          "visible_match": 93,
+          "visible_match_rate": 0.93,
+          "raw_match_fraction": "92/100",
+          "visible_match_fraction": "93/100",
+          "ar_raw_tokens_mean": 6.09,
+          "spec_raw_tokens_mean": 6.07,
+          "ar_visible_tokens_mean": 5.14,
+          "spec_visible_tokens_mean": 5.13,
+          "length_identical": 97,
+          "ar_cap_hits": 2,
+          "spec_cap_hits": 2,
+          "cap": 32,
+          "workload_class": "natural_stop"
+        },
+        {
+          "device": "NVIDIA L4",
+          "model": "M1",
+          "workload": "spec_bench",
+          "length": "natural",
+          "gamma_spec": 3,
+          "n_pairs": 480,
+          "raw_match": 317,
+          "raw_match_rate": 0.6604166666666667,
+          "visible_match": 317,
+          "visible_match_rate": 0.6604166666666667,
+          "raw_match_fraction": "317/480",
+          "visible_match_fraction": "317/480",
+          "ar_raw_tokens_mean": 62.80625,
+          "spec_raw_tokens_mean": 62.81458333333333,
+          "ar_visible_tokens_mean": 62.770833333333336,
+          "spec_visible_tokens_mean": 62.78125,
+          "length_identical": 475,
+          "ar_cap_hits": 463,
+          "spec_cap_hits": 464,
           "cap": 64,
           "workload_class": "natural_stop"
         }
@@ -11102,7 +11167,7 @@
     "note": "GSM8K answers are committed as text in the raw zip, so this cell is fully recomputable offline"
   },
   "inventory": {
-    "n_files": 62,
+    "n_files": 64,
     "by_scoring_support": {
       "aggregate_only": 4,
       "answer_text_present": 2,
@@ -11113,7 +11178,7 @@
       "not_applicable": 9,
       "recomputed_scores": 1,
       "timing_only": 3,
-      "unclassified": 36
+      "unclassified": 38
     },
     "hash_only_records_cannot_be_scored": [
       "results/v2_paper/prospective/a100-natural-1-M1.jsonl",
@@ -11371,8 +11436,8 @@
       },
       {
         "path": "results/v2_paper/prospective/colab_attempts.jsonl",
-        "bytes": 5933,
-        "sha256": "6d22e80710231e41094a4c82774ac296384b0bbe4498845ff684ea769016f140",
+        "bytes": 7405,
+        "sha256": "ed8a4610ed9ca0f26ad78b6383dd2e111aa3ee29486cf639779092cb82c18fcc",
         "scoring_support": "unclassified",
         "detail": "not inspected by this audit"
       },
@@ -11387,6 +11452,20 @@
         "path": "results/v2_paper/prospective/l4-grab-2.engine.log",
         "bytes": 67512,
         "sha256": "1169398da63600ae3f86c82b9013c386e357fdf09327dd40c060ad83d628768e",
+        "scoring_support": "unclassified",
+        "detail": "not inspected by this audit"
+      },
+      {
+        "path": "results/v2_paper/prospective/l4-natural-1-M1.jsonl",
+        "bytes": 856364,
+        "sha256": "d8bb379e3dab08461ed1e4b7f76861643298e4fa21c02a708ffe8bf17a33dce8",
+        "scoring_support": "unclassified",
+        "detail": "not inspected by this audit"
+      },
+      {
+        "path": "results/v2_paper/prospective/l4-natural-1-M1.summary.json",
+        "bytes": 9913,
+        "sha256": "1c33bda6f78f180446ceebe3996511cbdcebb883ed560db1674cc440a08b0b90",
         "scoring_support": "unclassified",
         "detail": "not inspected by this audit"
       },

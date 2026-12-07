@@ -72,7 +72,7 @@ L4 上的自然停止切片未能完成（两次 L4 分配在套件中途被回�
 | deployment | engine | M1 shapes (fixed+context) | M2 shapes (fixed+context) | M1 natural (NQ + Spec-Bench = 580) | M2 natural |
 |:--|:--|:--|:--|:--|:--|
 | NVIDIA A100 | vLLM 0.34.0 | **measured** (108 pairs) | **measured** (108 pairs) | **measured** (580 pairs) | **measured** (580 pairs) |
-| NVIDIA L4 | vLLM 0.34.0 | **measured** (108 pairs) | **measured** (108 pairs) | not measured | not measured |
+| NVIDIA L4 | vLLM 0.34.0 | **measured** (108 pairs) | **measured** (108 pairs) | **measured** (580 pairs) | not measured |
 | NVIDIA T4 | vLLM 0.34.0 | **measured** (108 pairs) | **measured** (108 pairs) | not measured | not measured |
 | Apple M4 | MLX-LM 0.32.2, 4-bit | **measured** (108 pairs, 1.5B) | **measured** (436 pairs, 3B) | **measured** (100 NQ + 480 Spec-Bench, 1.5B) | **partial** (100 NQ + 240 held-out Spec-Bench, 3B) |
 
