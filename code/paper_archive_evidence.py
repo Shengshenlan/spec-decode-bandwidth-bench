@@ -672,13 +672,13 @@ def build_source_audit() -> Dict[str, Any]:
     }
     for name, path in required.items():
         source_entries[name] = {
-            "path": str(path.relative_to(REPO_ROOT)),
+            "path": path.relative_to(REPO_ROOT).as_posix(),
             "bytes": path.stat().st_size,
             "sha256": sha256_file(path),
         }
     if SERVING_PATH.exists():
         source_entries["serving_replay"] = {
-            "path": str(SERVING_PATH.relative_to(REPO_ROOT)),
+            "path": SERVING_PATH.relative_to(REPO_ROOT).as_posix(),
             "bytes": SERVING_PATH.stat().st_size,
             "sha256": sha256_file(SERVING_PATH),
         }
@@ -1765,7 +1765,7 @@ def _first_difference(left: Any, right: Any, path: str = "$") -> Optional[str]:
 def write_report(report: Mapping[str, Any], path: Path = DEFAULT_OUTPUT) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(report, indent=2, sort_keys=False, ensure_ascii=False, allow_nan=False)
-    path.write_text(text + "\n", encoding="utf-8")
+    path.write_text(text + "\n", encoding="utf-8", newline="\n")
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:

@@ -1,0 +1,1323 @@
+{
+  "schema": "heldout-metric-audit/v1",
+  "sources": {
+    "stage1_results": {
+      "path": "results/v2_paper/stage1_l4_results.json",
+      "sha256": "dc73828bb9a15bf4b085f7b2f149258db06c8d9c7597991778532678e7a54c77"
+    },
+    "hardware_profile": {
+      "path": "results/v2_paper/hardware_profile_l4.json",
+      "sha256": "affdaef10cc768914087f334bb42f7c8650f18af3ebcabe425d6a0380855525a"
+    },
+    "calibration_parameters": {
+      "frozen_from": "results/v2_paper/stage1_l4_calibration.json",
+      "recomputed_in_memory": true
+    }
+  },
+  "metric_definitions": {
+    "fixed_length_time_ratio": {
+      "prediction_inputs": "post-hoc: realised raw_tokens of each arm",
+      "measurement_target": "sum(AR per-prompt wall seconds) / sum(Spec wall seconds)",
+      "independent_unit": "configuration (one sweep block)",
+      "available_at_arrival": false,
+      "used_by": "calibrate_stage1._predict_gamma_e2e",
+      "note": "conditional on the test arm's own output length"
+    },
+    "natural_stop_goodput_ratio": {
+      "prediction_inputs": "none: the ratio is measured directly",
+      "measurement_target": "visible-token goodput vs the AR arm of the same block",
+      "independent_unit": "configuration (one sweep block)",
+      "available_at_arrival": true,
+      "used_by": "calibrate_stage1._gamma_holdout_rows (measured_speedup_e2e)",
+      "note": "output length and visible text can differ between arms"
+    },
+    "fixed_length_prediction": {
+      "prediction_inputs": "post-hoc: prompt length (arrival) + the test arm's realised output length (NOT arrival)",
+      "measurement_target": "predicted fixed-length time ratio",
+      "independent_unit": "configuration",
+      "available_at_arrival": false,
+      "used_by": "calibrate_stage1._predict_gamma_e2e"
+    },
+    "deployment_rule_prediction": {
+      "prediction_inputs": "arrival-time only: prompt_tokens and batch",
+      "measurement_target": "choose AR or Spec; latency of the chosen engine",
+      "independent_unit": "configuration (a session-level rule is out of scope)",
+      "available_at_arrival": true,
+      "used_by": "heldout_metric_audit.deployment_rules"
+    },
+    "replay_metrics": {
+      "prediction_inputs": "arrival-time only, plus the declared length estimate",
+      "measurement_target": "replayed session goodput / P95",
+      "independent_unit": "session (out of scope for the Stage 1 tables)",
+      "available_at_arrival": true,
+      "used_by": "code/serving_replay.py (Issue #17, not re-derived here)"
+    }
+  },
+  "metric_gap": {
+    "rows": [
+      {
+        "axis": "gamma_m1",
+        "label": "m1-g1",
+        "model": "qwen2.5-1.5b-instruct",
+        "batch": 1,
+        "gamma": 1,
+        "prompt_tokens": 547.9375,
+        "output_tokens": 63.5625,
+        "fixed_length_time_ratio": 1.4259761756470974,
+        "natural_stop_goodput_ratio": 1.3103209650877015,
+        "gap": 0.11565521055939598,
+        "gap_relative": 0.0882647943831496,
+        "ar_latency_ms": 1023.2087465624886,
+        "spec_latency_ms": 717.5496786250051,
+        "ar_visible_tokens": 1085.0,
+        "spec_visible_tokens": 997.0
+      },
+      {
+        "axis": "gamma_m1",
+        "label": "m1-g2",
+        "model": "qwen2.5-1.5b-instruct",
+        "batch": 1,
+        "gamma": 2,
+        "prompt_tokens": 547.9375,
+        "output_tokens": 63.5625,
+        "fixed_length_time_ratio": 1.5308171970978879,
+        "natural_stop_goodput_ratio": 1.4066587516189808,
+        "gap": 0.12415844547890709,
+        "gap_relative": 0.08826479438314938,
+        "ar_latency_ms": 1023.2087465624886,
+        "spec_latency_ms": 668.4068799999636,
+        "ar_visible_tokens": 1085.0,
+        "spec_visible_tokens": 997.0
+      },
+      {
+        "axis": "gamma_m1",
+        "label": "m1-g5",
+        "model": "qwen2.5-1.5b-instruct",
+        "batch": 1,
+        "gamma": 5,
+        "prompt_tokens": 547.9375,
+        "output_tokens": 63.5625,
+        "fixed_length_time_ratio": 1.4668261613538989,
+        "natural_stop_goodput_ratio": 1.3478577722302645,
+        "gap": 0.11896838912363439,
+        "gap_relative": 0.0882647943831496,
+        "ar_latency_ms": 1023.2087465624886,
+        "spec_latency_ms": 697.5664693749764,
+        "ar_visible_tokens": 1085.0,
+        "spec_visible_tokens": 997.0
+      },
+      {
+        "axis": "gamma_m1",
+        "label": "m1-g8",
+        "model": "qwen2.5-1.5b-instruct",
+        "batch": 1,
+        "gamma": 8,
+        "prompt_tokens": 547.9375,
+        "output_tokens": 63.5625,
+        "fixed_length_time_ratio": 1.294002822990433,
+        "natural_stop_goodput_ratio": 1.1890514419552642,
+        "gap": 0.10495138103516877,
+        "gap_relative": 0.08826479438314938,
+        "ar_latency_ms": 1023.2087465624886,
+        "spec_latency_ms": 790.7314639375045,
+        "ar_visible_tokens": 1085.0,
+        "spec_visible_tokens": 997.0
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-identical-B2-g3",
+        "model": "qwen2.5-1.5b-instruct",
+        "batch": 2,
+        "gamma": 3,
+        "prompt_tokens": 1034.0,
+        "output_tokens": 128.0,
+        "fixed_length_time_ratio": 1.7147788684559175,
+        "natural_stop_goodput_ratio": 1.7147788684559175,
+        "gap": 0.0,
+        "gap_relative": 0.0,
+        "ar_latency_ms": 2010.420085499959,
+        "spec_latency_ms": 1172.4077795000198,
+        "ar_visible_tokens": 256.0,
+        "spec_visible_tokens": 256.0
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-identical-B8-g3",
+        "model": "qwen2.5-1.5b-instruct",
+        "batch": 8,
+        "gamma": 3,
+        "prompt_tokens": 1034.0,
+        "output_tokens": 128.0,
+        "fixed_length_time_ratio": 1.3768611849252177,
+        "natural_stop_goodput_ratio": 1.3768611849252175,
+        "gap": 2.220446049250313e-16,
+        "gap_relative": 2.220446049250313e-16,
+        "ar_latency_ms": 2499.666943500074,
+        "spec_latency_ms": 1815.4821784999626,
+        "ar_visible_tokens": 1024.0,
+        "spec_visible_tokens": 1024.0
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-identical-B32-g3",
+        "model": "qwen2.5-1.5b-instruct",
+        "batch": 32,
+        "gamma": 3,
+        "prompt_tokens": 1034.0,
+        "output_tokens": 128.0,
+        "fixed_length_time_ratio": 1.0169264620020395,
+        "natural_stop_goodput_ratio": 1.0169264620020397,
+        "gap": -2.220446049250313e-16,
+        "gap_relative": -2.220446049250313e-16,
+        "ar_latency_ms": 4571.614091999947,
+        "spec_latency_ms": 4495.5208295000375,
+        "ar_visible_tokens": 4096.0,
+        "spec_visible_tokens": 4096.0
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-identical-B64-g3",
+        "model": "qwen2.5-1.5b-instruct",
+        "batch": 64,
+        "gamma": 3,
+        "prompt_tokens": 1034.0,
+        "output_tokens": 128.0,
+        "fixed_length_time_ratio": 0.8870261861974783,
+        "natural_stop_goodput_ratio": 0.8870261861974784,
+        "gap": -1.1102230246251565e-16,
+        "gap_relative": -1.1102230246251565e-16,
+        "ar_latency_ms": 7301.931811500026,
+        "spec_latency_ms": 8231.923617500059,
+        "ar_visible_tokens": 8192.0,
+        "spec_visible_tokens": 8192.0
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-diverse-B2-g3",
+        "model": "qwen2.5-1.5b-instruct",
+        "batch": 2,
+        "gamma": 3,
+        "prompt_tokens": 1058.5,
+        "output_tokens": 128.0,
+        "fixed_length_time_ratio": 1.4054149998433412,
+        "natural_stop_goodput_ratio": 1.4054149998433412,
+        "gap": 0.0,
+        "gap_relative": 0.0,
+        "ar_latency_ms": 2030.2026134999664,
+        "spec_latency_ms": 1444.5573825000224,
+        "ar_visible_tokens": 256.0,
+        "spec_visible_tokens": 256.0
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-diverse-B8-g3",
+        "model": "qwen2.5-1.5b-instruct",
+        "batch": 8,
+        "gamma": 3,
+        "prompt_tokens": 975.125,
+        "output_tokens": 128.0,
+        "fixed_length_time_ratio": 1.18378230775038,
+        "natural_stop_goodput_ratio": 1.18378230775038,
+        "gap": 0.0,
+        "gap_relative": 0.0,
+        "ar_latency_ms": 2510.0746150000077,
+        "spec_latency_ms": 2120.3853095000795,
+        "ar_visible_tokens": 1024.0,
+        "spec_visible_tokens": 1024.0
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-diverse-B32-g3",
+        "model": "qwen2.5-1.5b-instruct",
+        "batch": 32,
+        "gamma": 3,
+        "prompt_tokens": 975.125,
+        "output_tokens": 128.0,
+        "fixed_length_time_ratio": 0.9509544961510876,
+        "natural_stop_goodput_ratio": 0.9509544961510876,
+        "gap": 0.0,
+        "gap_relative": 0.0,
+        "ar_latency_ms": 4469.855271999961,
+        "spec_latency_ms": 4700.388178499963,
+        "ar_visible_tokens": 4096.0,
+        "spec_visible_tokens": 4096.0
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-diverse-B64-g3",
+        "model": "qwen2.5-1.5b-instruct",
+        "batch": 64,
+        "gamma": 3,
+        "prompt_tokens": 975.125,
+        "output_tokens": 128.0,
+        "fixed_length_time_ratio": 0.8339616259188597,
+        "natural_stop_goodput_ratio": 0.8339616259188598,
+        "gap": -1.1102230246251565e-16,
+        "gap_relative": -1.1102230246251565e-16,
+        "ar_latency_ms": 7036.3561780000055,
+        "spec_latency_ms": 8437.266127499981,
+        "ar_visible_tokens": 8192.0,
+        "spec_visible_tokens": 8192.0
+      },
+      {
+        "axis": "m2_zero_shot",
+        "label": "m2-g1",
+        "model": "qwen2.5-3b-instruct",
+        "batch": 1,
+        "gamma": 1,
+        "prompt_tokens": 547.9375,
+        "output_tokens": 115.5,
+        "fixed_length_time_ratio": 1.556966251427943,
+        "natural_stop_goodput_ratio": 1.5426667234569678,
+        "gap": 0.014299527970975223,
+        "gap_relative": 0.009269356597600975,
+        "ar_latency_ms": 3252.7792905625292,
+        "spec_latency_ms": 2089.1777760624564,
+        "ar_visible_tokens": 1851.0,
+        "spec_visible_tokens": 1834.0
+      },
+      {
+        "axis": "m2_zero_shot",
+        "label": "m2-g3",
+        "model": "qwen2.5-3b-instruct",
+        "batch": 1,
+        "gamma": 3,
+        "prompt_tokens": 547.9375,
+        "output_tokens": 115.5,
+        "fixed_length_time_ratio": 2.0155918452482138,
+        "natural_stop_goodput_ratio": 1.997080196750526,
+        "gap": 0.018511648497687716,
+        "gap_relative": 0.009269356597600975,
+        "ar_latency_ms": 3252.7792905625292,
+        "spec_latency_ms": 1613.8085189375033,
+        "ar_visible_tokens": 1851.0,
+        "spec_visible_tokens": 1834.0
+      },
+      {
+        "axis": "m2_zero_shot",
+        "label": "m2-g5",
+        "model": "qwen2.5-3b-instruct",
+        "batch": 1,
+        "gamma": 5,
+        "prompt_tokens": 547.9375,
+        "output_tokens": 115.5,
+        "fixed_length_time_ratio": 2.0997571752225883,
+        "natural_stop_goodput_ratio": 2.080472533418815,
+        "gap": 0.019284641803773095,
+        "gap_relative": 0.009269356597600975,
+        "ar_latency_ms": 3252.7792905625292,
+        "spec_latency_ms": 1549.1216455625222,
+        "ar_visible_tokens": 1851.0,
+        "spec_visible_tokens": 1834.0
+      },
+      {
+        "axis": "m2_zero_shot",
+        "label": "m2-g8",
+        "model": "qwen2.5-3b-instruct",
+        "batch": 1,
+        "gamma": 8,
+        "prompt_tokens": 547.9375,
+        "output_tokens": 115.5,
+        "fixed_length_time_ratio": 1.9856021441943175,
+        "natural_stop_goodput_ratio": 1.9673659278510962,
+        "gap": 0.018236216343221257,
+        "gap_relative": 0.009269356597600531,
+        "ar_latency_ms": 3252.7792905625292,
+        "spec_latency_ms": 1638.1828051874834,
+        "ar_visible_tokens": 1851.0,
+        "spec_visible_tokens": 1834.0
+      }
+    ],
+    "n": 16,
+    "max_abs_gap_relative": 0.0882647943831496,
+    "mean_gap_relative": 0.024383537745187575,
+    "by_axis_max_abs_gap_relative": {
+      "gamma_m1": 0.0882647943831496,
+      "batch_m1": 2.220446049250313e-16,
+      "m2_zero_shot": 0.009269356597600975
+    },
+    "controlled_for_tokens": {
+      "m1-g1": {
+        "visible_token_factor": 1.0882647943831494,
+        "goodput_ratio": 1.3103209650877015,
+        "time_ratio_from_goodput": 1.4259761756470972,
+        "fixed_length_time_ratio": 1.4259761756470974,
+        "residual_gap_relative": -1.1102230246251565e-16
+      },
+      "m1-g2": {
+        "visible_token_factor": 1.0882647943831494,
+        "goodput_ratio": 1.4066587516189808,
+        "time_ratio_from_goodput": 1.5308171970978877,
+        "fixed_length_time_ratio": 1.5308171970978879,
+        "residual_gap_relative": -1.1102230246251565e-16
+      },
+      "m1-g5": {
+        "visible_token_factor": 1.0882647943831494,
+        "goodput_ratio": 1.3478577722302645,
+        "time_ratio_from_goodput": 1.4668261613538986,
+        "fixed_length_time_ratio": 1.4668261613538989,
+        "residual_gap_relative": -1.1102230246251565e-16
+      },
+      "m1-g8": {
+        "visible_token_factor": 1.0882647943831494,
+        "goodput_ratio": 1.1890514419552642,
+        "time_ratio_from_goodput": 1.294002822990433,
+        "fixed_length_time_ratio": 1.294002822990433,
+        "residual_gap_relative": 0.0
+      },
+      "batch-identical-B2-g3": {
+        "visible_token_factor": 1.0,
+        "goodput_ratio": 1.7147788684559175,
+        "time_ratio_from_goodput": 1.7147788684559175,
+        "fixed_length_time_ratio": 1.7147788684559175,
+        "residual_gap_relative": 0.0
+      },
+      "batch-identical-B8-g3": {
+        "visible_token_factor": 1.0,
+        "goodput_ratio": 1.3768611849252175,
+        "time_ratio_from_goodput": 1.3768611849252175,
+        "fixed_length_time_ratio": 1.3768611849252177,
+        "residual_gap_relative": -1.1102230246251565e-16
+      },
+      "batch-identical-B32-g3": {
+        "visible_token_factor": 1.0,
+        "goodput_ratio": 1.0169264620020397,
+        "time_ratio_from_goodput": 1.0169264620020397,
+        "fixed_length_time_ratio": 1.0169264620020395,
+        "residual_gap_relative": 2.220446049250313e-16
+      },
+      "batch-identical-B64-g3": {
+        "visible_token_factor": 1.0,
+        "goodput_ratio": 0.8870261861974784,
+        "time_ratio_from_goodput": 0.8870261861974784,
+        "fixed_length_time_ratio": 0.8870261861974783,
+        "residual_gap_relative": 2.220446049250313e-16
+      },
+      "batch-diverse-B2-g3": {
+        "visible_token_factor": 1.0,
+        "goodput_ratio": 1.4054149998433412,
+        "time_ratio_from_goodput": 1.4054149998433412,
+        "fixed_length_time_ratio": 1.4054149998433412,
+        "residual_gap_relative": 0.0
+      },
+      "batch-diverse-B8-g3": {
+        "visible_token_factor": 1.0,
+        "goodput_ratio": 1.18378230775038,
+        "time_ratio_from_goodput": 1.18378230775038,
+        "fixed_length_time_ratio": 1.18378230775038,
+        "residual_gap_relative": 0.0
+      },
+      "batch-diverse-B32-g3": {
+        "visible_token_factor": 1.0,
+        "goodput_ratio": 0.9509544961510876,
+        "time_ratio_from_goodput": 0.9509544961510876,
+        "fixed_length_time_ratio": 0.9509544961510876,
+        "residual_gap_relative": 0.0
+      },
+      "batch-diverse-B64-g3": {
+        "visible_token_factor": 1.0,
+        "goodput_ratio": 0.8339616259188598,
+        "time_ratio_from_goodput": 0.8339616259188598,
+        "fixed_length_time_ratio": 0.8339616259188597,
+        "residual_gap_relative": 2.220446049250313e-16
+      },
+      "m2-g1": {
+        "visible_token_factor": 1.009269356597601,
+        "goodput_ratio": 1.5426667234569678,
+        "time_ratio_from_goodput": 1.556966251427943,
+        "fixed_length_time_ratio": 1.556966251427943,
+        "residual_gap_relative": 0.0
+      },
+      "m2-g3": {
+        "visible_token_factor": 1.009269356597601,
+        "goodput_ratio": 1.997080196750526,
+        "time_ratio_from_goodput": 2.0155918452482138,
+        "fixed_length_time_ratio": 2.0155918452482138,
+        "residual_gap_relative": 0.0
+      },
+      "m2-g5": {
+        "visible_token_factor": 1.009269356597601,
+        "goodput_ratio": 2.080472533418815,
+        "time_ratio_from_goodput": 2.0997571752225883,
+        "fixed_length_time_ratio": 2.0997571752225883,
+        "residual_gap_relative": 0.0
+      },
+      "m2-g8": {
+        "visible_token_factor": 1.009269356597601,
+        "goodput_ratio": 1.9673659278510962,
+        "time_ratio_from_goodput": 1.9856021441943181,
+        "fixed_length_time_ratio": 1.9856021441943175,
+        "residual_gap_relative": 4.440892098500626e-16
+      },
+      "_summary": {
+        "max_abs_residual_relative": 4.440892098500626e-16,
+        "note": "after dividing out the visible-token factor the goodput ratio recovers the time ratio; the residual is the part of the gap not explained by token counts"
+      }
+    },
+    "token_accounting": {
+      "blocks": {
+        "m1-g1": {
+          "spec_visible_tokens": 997.0,
+          "spec_raw_tokens": 997.0,
+          "ar_visible_tokens": 1085.0,
+          "ar_raw_tokens": 1085.0,
+          "visible_token_factor": 1.0882647943831494,
+          "requests_hitting_max_tokens": {
+            "requests": 16,
+            "max_raw_tokens": 160,
+            "at_cap": 1,
+            "note": "counts requests at the arm's own maximum visible length; a non-zero count means the arm's output length is truncated, not naturally stopped"
+          }
+        },
+        "m1-g2": {
+          "spec_visible_tokens": 997.0,
+          "spec_raw_tokens": 997.0,
+          "ar_visible_tokens": 1085.0,
+          "ar_raw_tokens": 1085.0,
+          "visible_token_factor": 1.0882647943831494,
+          "requests_hitting_max_tokens": {
+            "requests": 16,
+            "max_raw_tokens": 160,
+            "at_cap": 1,
+            "note": "counts requests at the arm's own maximum visible length; a non-zero count means the arm's output length is truncated, not naturally stopped"
+          }
+        },
+        "m1-g5": {
+          "spec_visible_tokens": 997.0,
+          "spec_raw_tokens": 997.0,
+          "ar_visible_tokens": 1085.0,
+          "ar_raw_tokens": 1085.0,
+          "visible_token_factor": 1.0882647943831494,
+          "requests_hitting_max_tokens": {
+            "requests": 16,
+            "max_raw_tokens": 160,
+            "at_cap": 1,
+            "note": "counts requests at the arm's own maximum visible length; a non-zero count means the arm's output length is truncated, not naturally stopped"
+          }
+        },
+        "m1-g8": {
+          "spec_visible_tokens": 997.0,
+          "spec_raw_tokens": 997.0,
+          "ar_visible_tokens": 1085.0,
+          "ar_raw_tokens": 1085.0,
+          "visible_token_factor": 1.0882647943831494,
+          "requests_hitting_max_tokens": {
+            "requests": 16,
+            "max_raw_tokens": 160,
+            "at_cap": 1,
+            "note": "counts requests at the arm's own maximum visible length; a non-zero count means the arm's output length is truncated, not naturally stopped"
+          }
+        },
+        "m2-g0": {
+          "spec_visible_tokens": 1851.0,
+          "spec_raw_tokens": 1851.0,
+          "ar_visible_tokens": 1851.0,
+          "ar_raw_tokens": 1851.0,
+          "visible_token_factor": 1.0,
+          "requests_hitting_max_tokens": {
+            "requests": 16,
+            "max_raw_tokens": 256,
+            "at_cap": 2,
+            "note": "counts requests at the arm's own maximum visible length; a non-zero count means the arm's output length is truncated, not naturally stopped"
+          }
+        },
+        "m2-g1": {
+          "spec_visible_tokens": 1834.0,
+          "spec_raw_tokens": 1834.0,
+          "ar_visible_tokens": 1851.0,
+          "ar_raw_tokens": 1851.0,
+          "visible_token_factor": 1.009269356597601,
+          "requests_hitting_max_tokens": {
+            "requests": 16,
+            "max_raw_tokens": 256,
+            "at_cap": 2,
+            "note": "counts requests at the arm's own maximum visible length; a non-zero count means the arm's output length is truncated, not naturally stopped"
+          }
+        },
+        "m2-g3": {
+          "spec_visible_tokens": 1834.0,
+          "spec_raw_tokens": 1834.0,
+          "ar_visible_tokens": 1851.0,
+          "ar_raw_tokens": 1851.0,
+          "visible_token_factor": 1.009269356597601,
+          "requests_hitting_max_tokens": {
+            "requests": 16,
+            "max_raw_tokens": 256,
+            "at_cap": 2,
+            "note": "counts requests at the arm's own maximum visible length; a non-zero count means the arm's output length is truncated, not naturally stopped"
+          }
+        },
+        "m2-g5": {
+          "spec_visible_tokens": 1834.0,
+          "spec_raw_tokens": 1834.0,
+          "ar_visible_tokens": 1851.0,
+          "ar_raw_tokens": 1851.0,
+          "visible_token_factor": 1.009269356597601,
+          "requests_hitting_max_tokens": {
+            "requests": 16,
+            "max_raw_tokens": 256,
+            "at_cap": 2,
+            "note": "counts requests at the arm's own maximum visible length; a non-zero count means the arm's output length is truncated, not naturally stopped"
+          }
+        },
+        "m2-g8": {
+          "spec_visible_tokens": 1834.0,
+          "spec_raw_tokens": 1834.0,
+          "ar_visible_tokens": 1851.0,
+          "ar_raw_tokens": 1851.0,
+          "visible_token_factor": 1.009269356597601,
+          "requests_hitting_max_tokens": {
+            "requests": 16,
+            "max_raw_tokens": 256,
+            "at_cap": 2,
+            "note": "counts requests at the arm's own maximum visible length; a non-zero count means the arm's output length is truncated, not naturally stopped"
+          }
+        }
+      },
+      "note": "the goodput ratio is the time ratio times this factor; a factor of 1.0 means the arms emitted identical token counts and the two estimands coincide.  Any value away from 1.0 is a length confound in the goodput estimand, not a speedup"
+    },
+    "interpretation": "The two estimands differ by up to 8.83% (mean 2.44%).  The batch rows are exactly equal (gap 0.00%) because they run to a fixed 128-token cap; the gamma rows are not, because the AR arm and the Spec arms emit different numbers of visible tokens -- the goodput ratio multiplies the time ratio by that token-count factor.  The token-count-controlled column removes the factor and leaves the pure time ratio, which is what the cost model actually predicts.  Reporting the raw goodput ratio as 'the speedup the model predicts' therefore mixes a real latency gain with a length artefact."
+  },
+  "deployment_rules": {
+    "rows": [
+      {
+        "axis": "gamma_m1",
+        "label": "m1-g1",
+        "gamma": 1,
+        "batch": 1,
+        "arrival_inputs": {
+          "batch": 1,
+          "prompt_tokens": 547.9375
+        },
+        "measured_speedup": 1.4259761756470974,
+        "measured_best_engine": "spec",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 1.349305820240701
+        }
+      },
+      {
+        "axis": "gamma_m1",
+        "label": "m1-g2",
+        "gamma": 2,
+        "batch": 1,
+        "arrival_inputs": {
+          "batch": 1,
+          "prompt_tokens": 547.9375
+        },
+        "measured_speedup": 1.5308171970978879,
+        "measured_best_engine": "spec",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 1.5257555996326484
+        }
+      },
+      {
+        "axis": "gamma_m1",
+        "label": "m1-g5",
+        "gamma": 5,
+        "batch": 1,
+        "arrival_inputs": {
+          "batch": 1,
+          "prompt_tokens": 547.9375
+        },
+        "measured_speedup": 1.4668261613538989,
+        "measured_best_engine": "spec",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 1.6054033994983534
+        }
+      },
+      {
+        "axis": "gamma_m1",
+        "label": "m1-g8",
+        "gamma": 8,
+        "batch": 1,
+        "arrival_inputs": {
+          "batch": 1,
+          "prompt_tokens": 547.9375
+        },
+        "measured_speedup": 1.294002822990433,
+        "measured_best_engine": "spec",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 1.4860350111302125
+        }
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-identical-B2-g3",
+        "gamma": 3,
+        "batch": 2,
+        "arrival_inputs": {
+          "batch": 2,
+          "prompt_tokens": 1034.0
+        },
+        "measured_speedup": 1.7147788684559175,
+        "measured_best_engine": "spec",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 1.560396658305683
+        }
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-identical-B8-g3",
+        "gamma": 3,
+        "batch": 8,
+        "arrival_inputs": {
+          "batch": 8,
+          "prompt_tokens": 1034.0
+        },
+        "measured_speedup": 1.3768611849252177,
+        "measured_best_engine": "spec",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 1.4095536061497436
+        }
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-identical-B32-g3",
+        "gamma": 3,
+        "batch": 32,
+        "arrival_inputs": {
+          "batch": 32,
+          "prompt_tokens": 1034.0
+        },
+        "measured_speedup": 1.0169264620020395,
+        "measured_best_engine": "spec",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 1.1162009372326023
+        }
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-identical-B64-g3",
+        "gamma": 3,
+        "batch": 64,
+        "arrival_inputs": {
+          "batch": 64,
+          "prompt_tokens": 1034.0
+        },
+        "measured_speedup": 0.8870261861974783,
+        "measured_best_engine": "ar",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 0.9556082840898467
+        }
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-diverse-B2-g3",
+        "gamma": 3,
+        "batch": 2,
+        "arrival_inputs": {
+          "batch": 2,
+          "prompt_tokens": 1058.5
+        },
+        "measured_speedup": 1.4054149998433412,
+        "measured_best_engine": "spec",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 1.5602685844406061
+        }
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-diverse-B8-g3",
+        "gamma": 3,
+        "batch": 8,
+        "arrival_inputs": {
+          "batch": 8,
+          "prompt_tokens": 975.125
+        },
+        "measured_speedup": 1.18378230775038,
+        "measured_best_engine": "spec",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 1.4098219086119534
+        }
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-diverse-B32-g3",
+        "gamma": 3,
+        "batch": 32,
+        "arrival_inputs": {
+          "batch": 32,
+          "prompt_tokens": 975.125
+        },
+        "measured_speedup": 0.9509544961510876,
+        "measured_best_engine": "ar",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 1.113260406322623
+        }
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-diverse-B64-g3",
+        "gamma": 3,
+        "batch": 64,
+        "arrival_inputs": {
+          "batch": 64,
+          "prompt_tokens": 975.125
+        },
+        "measured_speedup": 0.8339616259188597,
+        "measured_best_engine": "ar",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 0.9492170250344132
+        }
+      },
+      {
+        "axis": "m2_zero_shot",
+        "label": "m2-g1",
+        "gamma": 1,
+        "batch": 1,
+        "arrival_inputs": {
+          "batch": 1,
+          "prompt_tokens": 547.9375
+        },
+        "measured_speedup": 1.556966251427943,
+        "measured_best_engine": "spec",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 1.349305820240701
+        }
+      },
+      {
+        "axis": "m2_zero_shot",
+        "label": "m2-g3",
+        "gamma": 3,
+        "batch": 1,
+        "arrival_inputs": {
+          "batch": 1,
+          "prompt_tokens": 547.9375
+        },
+        "measured_speedup": 2.0155918452482138,
+        "measured_best_engine": "spec",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 1.598276140276977
+        }
+      },
+      {
+        "axis": "m2_zero_shot",
+        "label": "m2-g5",
+        "gamma": 5,
+        "batch": 1,
+        "arrival_inputs": {
+          "batch": 1,
+          "prompt_tokens": 547.9375
+        },
+        "measured_speedup": 2.0997571752225883,
+        "measured_best_engine": "spec",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 1.6054033994983534
+        }
+      },
+      {
+        "axis": "m2_zero_shot",
+        "label": "m2-g8",
+        "gamma": 8,
+        "batch": 1,
+        "arrival_inputs": {
+          "batch": 1,
+          "prompt_tokens": 547.9375
+        },
+        "measured_speedup": 1.9856021441943175,
+        "measured_best_engine": "spec",
+        "rule_predictions": {
+          "always_ar": 1.0,
+          "always_spec": 2.0,
+          "length_free_decode": 1.4860350111302125
+        }
+      }
+    ],
+    "summary": {
+      "always_ar": {
+        "n": 16,
+        "decision_accuracy": 0.1875,
+        "wrong_engine": 13,
+        "mean_relative_latency_penalty": 0.5441002766276366,
+        "information": "none (constant)"
+      },
+      "always_spec": {
+        "n": 16,
+        "decision_accuracy": 0.8125,
+        "wrong_engine": 3,
+        "mean_relative_latency_penalty": 0.1260111336662931,
+        "information": "none (constant)"
+      },
+      "length_free_decode": {
+        "n": 16,
+        "decision_accuracy": 0.9375,
+        "wrong_engine": 1,
+        "mean_relative_latency_penalty": 0.05157502703590988,
+        "information": "arrival only: prompt_tokens, batch, declared L=128"
+      }
+    },
+    "measured_axis_composition": {
+      "gamma_m1": {
+        "n": 4,
+        "spec_faster": 4
+      },
+      "batch_m1": {
+        "n": 8,
+        "spec_faster": 5
+      },
+      "m2_zero_shot": {
+        "n": 4,
+        "spec_faster": 4
+      }
+    },
+    "always_spec_direction_accuracy": 0.8125,
+    "note": "13 of the 16 held-out configurations favour Spec, so a constant 'always Spec' rule already gets 13/16 directions right.  Any deployment claim must beat that, not merely beat Always-AR."
+  },
+  "budget_baselines": {
+    "budget": {
+      "lookup_records": 8,
+      "analytic_conditions": 14,
+      "lookup_rule": "2x2x2 factorial: B in {1,16} x {identical,diverse} x gamma in {0,3}",
+      "not_equal_budget": true,
+      "note": "the analytic fit uses 14 engine/batch conditions plus the hardware microbenchmarks; the lookup uses 8 of them"
+    },
+    "batch_axis": {
+      "by_prompt_mix": {
+        "identical": {
+          "n": 4,
+          "analytic_mape": 0.022084446159174414,
+          "lookup_mape": 0.1444562743193161
+        },
+        "diverse": {
+          "n": 4,
+          "analytic_mape": 0.048911297345166665,
+          "lookup_mape": 0.20735613669289904
+        }
+      },
+      "affine_same_information": {
+        "source": "results/v2_paper/paper_batch_baseline.json",
+        "train_batches": [
+          1,
+          4,
+          16
+        ],
+        "test_batches": [
+          2,
+          8,
+          32,
+          64
+        ],
+        "metrics": {
+          "empirical": {
+            "mape": 0.036212908141504754,
+            "direction_errors": 0
+          },
+          "analytic": {
+            "mape": 0.03722978229357182,
+            "direction_errors": 0
+          }
+        },
+        "note": "fitted on the same three calibration batches per mix, so it uses the analytic model's B in {1,4,16} information and no more"
+      },
+      "analytic_held_out_mape": 0.03549787175217054,
+      "affine_held_out_mape": 0.036212908141504754,
+      "gap_analytic_minus_affine": -0.0007150363893342129,
+      "gap_analytic_minus_lookup": {
+        "identical": -0.12237182816014168,
+        "diverse": -0.15844483934773237
+      }
+    },
+    "lookup_table": {
+      "(1, 1, 0)": 1.0,
+      "(1, 1, 3)": 1.7732900532713276,
+      "(4, 1, 0)": 1.0,
+      "(4, 1, 3)": 1.1150477318393284
+    }
+  },
+  "decision_loss": {
+    "near_tie_band": 0.02,
+    "rows": [
+      {
+        "axis": "gamma_m1",
+        "label": "m1-g1",
+        "predicted_speedup": 1.3021140625285046,
+        "measured_speedup": 1.4259761756470974,
+        "predicted_engine": "spec",
+        "measured_engine": "spec",
+        "sign_error": false,
+        "near_tie": false,
+        "ar_latency_ms": 1023.2087465624886,
+        "spec_latency_ms": 717.5496786250051,
+        "decision_loss_ms": 0.0,
+        "decision_loss_relative": 0.0
+      },
+      {
+        "axis": "gamma_m1",
+        "label": "m1-g2",
+        "predicted_speedup": 1.4525903430854632,
+        "measured_speedup": 1.5308171970978879,
+        "predicted_engine": "spec",
+        "measured_engine": "spec",
+        "sign_error": false,
+        "near_tie": false,
+        "ar_latency_ms": 1023.2087465624886,
+        "spec_latency_ms": 668.4068799999636,
+        "decision_loss_ms": 0.0,
+        "decision_loss_relative": 0.0
+      },
+      {
+        "axis": "gamma_m1",
+        "label": "m1-g5",
+        "predicted_speedup": 1.4978083229284935,
+        "measured_speedup": 1.4668261613538989,
+        "predicted_engine": "spec",
+        "measured_engine": "spec",
+        "sign_error": false,
+        "near_tie": false,
+        "ar_latency_ms": 1023.2087465624886,
+        "spec_latency_ms": 697.5664693749764,
+        "decision_loss_ms": 0.0,
+        "decision_loss_relative": 0.0
+      },
+      {
+        "axis": "gamma_m1",
+        "label": "m1-g8",
+        "predicted_speedup": 1.373410364274404,
+        "measured_speedup": 1.294002822990433,
+        "predicted_engine": "spec",
+        "measured_engine": "spec",
+        "sign_error": false,
+        "near_tie": false,
+        "ar_latency_ms": 1023.2087465624886,
+        "spec_latency_ms": 790.7314639375045,
+        "decision_loss_ms": 0.0,
+        "decision_loss_relative": 0.0
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-identical-B2-g3",
+        "predicted_speedup": 1.4641073450432265,
+        "measured_speedup": 1.7147788684559175,
+        "predicted_engine": "spec",
+        "measured_engine": "spec",
+        "sign_error": false,
+        "near_tie": false,
+        "ar_latency_ms": 2010.420085499959,
+        "spec_latency_ms": 1172.4077795000198,
+        "decision_loss_ms": 0.0,
+        "decision_loss_relative": 0.0
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-identical-B8-g3",
+        "predicted_speedup": 1.22516198453813,
+        "measured_speedup": 1.3768611849252177,
+        "predicted_engine": "spec",
+        "measured_engine": "spec",
+        "sign_error": false,
+        "near_tie": false,
+        "ar_latency_ms": 2499.666943500074,
+        "spec_latency_ms": 1815.4821784999626,
+        "decision_loss_ms": 0.0,
+        "decision_loss_relative": 0.0
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-identical-B32-g3",
+        "predicted_speedup": 0.9590847356723966,
+        "measured_speedup": 1.0169264620020395,
+        "predicted_engine": "ar",
+        "measured_engine": "spec",
+        "sign_error": true,
+        "near_tie": true,
+        "ar_latency_ms": 4571.614091999947,
+        "spec_latency_ms": 4495.5208295000375,
+        "decision_loss_ms": 76.09326249990954,
+        "decision_loss_relative": 0.016644725685194695
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-identical-B64-g3",
+        "predicted_speedup": 0.8703819562903174,
+        "measured_speedup": 0.8870261861974783,
+        "predicted_engine": "ar",
+        "measured_engine": "ar",
+        "sign_error": false,
+        "near_tie": false,
+        "ar_latency_ms": 7301.931811500026,
+        "spec_latency_ms": 8231.923617500059,
+        "decision_loss_ms": 0.0,
+        "decision_loss_relative": 0.0
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-diverse-B2-g3",
+        "predicted_speedup": 1.4623457047206592,
+        "measured_speedup": 1.4054149998433412,
+        "predicted_engine": "spec",
+        "measured_engine": "spec",
+        "sign_error": false,
+        "near_tie": false,
+        "ar_latency_ms": 2030.2026134999664,
+        "spec_latency_ms": 1444.5573825000224,
+        "decision_loss_ms": 0.0,
+        "decision_loss_relative": 0.0
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-diverse-B8-g3",
+        "predicted_speedup": 1.231741147983209,
+        "measured_speedup": 1.18378230775038,
+        "predicted_engine": "spec",
+        "measured_engine": "spec",
+        "sign_error": false,
+        "near_tie": false,
+        "ar_latency_ms": 2510.0746150000077,
+        "spec_latency_ms": 2120.3853095000795,
+        "decision_loss_ms": 0.0,
+        "decision_loss_relative": 0.0
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-diverse-B32-g3",
+        "predicted_speedup": 0.960994956142619,
+        "measured_speedup": 0.9509544961510876,
+        "predicted_engine": "ar",
+        "measured_engine": "ar",
+        "sign_error": false,
+        "near_tie": false,
+        "ar_latency_ms": 4469.855271999961,
+        "spec_latency_ms": 4700.388178499963,
+        "decision_loss_ms": 0.0,
+        "decision_loss_relative": 0.0
+      },
+      {
+        "axis": "batch_m1",
+        "label": "batch-diverse-B64-g3",
+        "predicted_speedup": 0.8689646537241558,
+        "measured_speedup": 0.8339616259188597,
+        "predicted_engine": "ar",
+        "measured_engine": "ar",
+        "sign_error": false,
+        "near_tie": false,
+        "ar_latency_ms": 7036.3561780000055,
+        "spec_latency_ms": 8437.266127499981,
+        "decision_loss_ms": 0.0,
+        "decision_loss_relative": 0.0
+      },
+      {
+        "axis": "m2_zero_shot",
+        "label": "m2-g1",
+        "predicted_speedup": 1.5111865712599617,
+        "measured_speedup": 1.556966251427943,
+        "predicted_engine": "spec",
+        "measured_engine": "spec",
+        "sign_error": false,
+        "near_tie": false,
+        "ar_latency_ms": 3252.7792905625292,
+        "spec_latency_ms": 2089.1777760624564,
+        "decision_loss_ms": 0.0,
+        "decision_loss_relative": 0.0
+      },
+      {
+        "axis": "m2_zero_shot",
+        "label": "m2-g3",
+        "predicted_speedup": 2.0260169786412736,
+        "measured_speedup": 2.0155918452482138,
+        "predicted_engine": "spec",
+        "measured_engine": "spec",
+        "sign_error": false,
+        "near_tie": false,
+        "ar_latency_ms": 3252.7792905625292,
+        "spec_latency_ms": 1613.8085189375033,
+        "decision_loss_ms": 0.0,
+        "decision_loss_relative": 0.0
+      },
+      {
+        "axis": "m2_zero_shot",
+        "label": "m2-g5",
+        "predicted_speedup": 2.1832641466369265,
+        "measured_speedup": 2.0997571752225883,
+        "predicted_engine": "spec",
+        "measured_engine": "spec",
+        "sign_error": false,
+        "near_tie": false,
+        "ar_latency_ms": 3252.7792905625292,
+        "spec_latency_ms": 1549.1216455625222,
+        "decision_loss_ms": 0.0,
+        "decision_loss_relative": 0.0
+      },
+      {
+        "axis": "m2_zero_shot",
+        "label": "m2-g8",
+        "predicted_speedup": 2.155736717997429,
+        "measured_speedup": 1.9856021441943175,
+        "predicted_engine": "spec",
+        "measured_engine": "spec",
+        "sign_error": false,
+        "near_tie": false,
+        "ar_latency_ms": 3252.7792905625292,
+        "spec_latency_ms": 1638.1828051874834,
+        "decision_loss_ms": 0.0,
+        "decision_loss_relative": 0.0
+      }
+    ],
+    "n": 16,
+    "sign_errors": [
+      {
+        "axis": "batch_m1",
+        "label": "batch-identical-B32-g3",
+        "predicted_speedup": 0.9590847356723966,
+        "measured_speedup": 1.0169264620020395,
+        "predicted_engine": "ar",
+        "measured_engine": "spec",
+        "sign_error": true,
+        "near_tie": true,
+        "ar_latency_ms": 4571.614091999947,
+        "spec_latency_ms": 4495.5208295000375,
+        "decision_loss_ms": 76.09326249990954,
+        "decision_loss_relative": 0.016644725685194695
+      }
+    ],
+    "sign_error_count": 1,
+    "near_ties": [
+      {
+        "axis": "batch_m1",
+        "label": "batch-identical-B32-g3",
+        "predicted_speedup": 0.9590847356723966,
+        "measured_speedup": 1.0169264620020395,
+        "predicted_engine": "ar",
+        "measured_engine": "spec",
+        "sign_error": true,
+        "near_tie": true,
+        "ar_latency_ms": 4571.614091999947,
+        "spec_latency_ms": 4495.5208295000375,
+        "decision_loss_ms": 76.09326249990954,
+        "decision_loss_relative": 0.016644725685194695
+      }
+    ],
+    "near_tie_count": 1,
+    "mean_decision_loss_ms": 4.755828906244346,
+    "worst_decision_loss_ms": 76.09326249990954,
+    "mean_decision_loss_relative": 0.0010402953553246685,
+    "worst_decision_loss_relative": 0.016644725685194695,
+    "total_decision_loss_ms": 76.09326249990954,
+    "by_axis": {
+      "gamma_m1": {
+        "n": 4,
+        "sign_errors": 0,
+        "near_ties": 0,
+        "total_loss_ms": 0.0,
+        "rows": [
+          "m1-g1",
+          "m1-g2",
+          "m1-g5",
+          "m1-g8"
+        ]
+      },
+      "batch_m1": {
+        "n": 8,
+        "sign_errors": 1,
+        "near_ties": 1,
+        "total_loss_ms": 76.09326249990954,
+        "rows": [
+          "batch-identical-B2-g3",
+          "batch-identical-B8-g3",
+          "batch-identical-B32-g3",
+          "batch-identical-B64-g3",
+          "batch-diverse-B2-g3",
+          "batch-diverse-B8-g3",
+          "batch-diverse-B32-g3",
+          "batch-diverse-B64-g3"
+        ]
+      },
+      "m2_zero_shot": {
+        "n": 4,
+        "sign_errors": 0,
+        "near_ties": 0,
+        "total_loss_ms": 0.0,
+        "rows": [
+          "m2-g1",
+          "m2-g3",
+          "m2-g5",
+          "m2-g8"
+        ]
+      }
+    },
+    "note": "decision loss is measured latency, not a predicted speedup: it is the wall time the chosen engine spends beyond the better one at the same configuration.  Latency is per request for B=1 and per batch request for the batch rows, matching Condition.latency_ms."
+  },
+  "transfer": {
+    "conditional_only": {
+      "targets": [
+        "gamma_m1",
+        "batch_m1",
+        "m2_zero_shot"
+      ],
+      "reason": "every Stage 1 prediction is made at a known output length and a known prompt length; none is an arrival-time prediction",
+      "framing": "use as a conditional held-out check, never as a policy"
+    },
+    "frozen_rule_cross_condition": {
+      "targets": [
+        "m2_zero_shot"
+      ],
+      "cross_condition_error": "reported per Gamma in round_heldout_metric_audit::transfer::m2",
+      "reason": "M2 zero-shot reuses M1's hardware constants and survival curve, so its error is a cross-model transfer error, not a fit error"
+    },
+    "frozen_predictions_untouched": true,
+    "m2": {
+      "rows": [
+        {
+          "gamma": 1,
+          "measured": 1.556966251427943,
+          "predicted_frozen_rule": 1.5111865712599617,
+          "relative_error": -0.02940312940373324
+        },
+        {
+          "gamma": 3,
+          "measured": 2.0155918452482138,
+          "predicted_frozen_rule": 2.0260169786412736,
+          "relative_error": 0.005172244280327476
+        },
+        {
+          "gamma": 5,
+          "measured": 2.0997571752225883,
+          "predicted_frozen_rule": 2.1832641466369265,
+          "relative_error": 0.03976982310132393
+        },
+        {
+          "gamma": 8,
+          "measured": 1.9856021441943175,
+          "predicted_frozen_rule": 2.155736717997429,
+          "relative_error": 0.08568412070895803
+        }
+      ],
+      "mape": 0.04000732937358569,
+      "note": "hardware constants and the survival curve are frozen from M1; this axis is the only true cross-condition transfer in Stage 1"
+    }
+  },
+  "notes": [
+    "The 8-row lookup and the 14-condition analytic fit are not measurement-matched; the gap is reported, never equalised.",
+    "The batch affine baseline is fitted on the same three calibration batches as the analytic model, so it is the same-information empirical rule for that axis.",
+    "Nothing here rewrites a frozen prediction: the calibration report is read, and the only numbers added are audits of it."
+  ]
+}

@@ -412,18 +412,38 @@ class OperatorRooflineTest(unittest.TestCase):
     def test_attention_uses_the_sum_of_heterogeneous_contexts(self) -> None:
         kv = self.target.kv_bytes_per_token
         bw = self.hardware.attn_bandwidth_bytes_s
-        # two sequences of 16 and 64 tokens
-        self.assertAlmostEqual(self.roofline.t_attn(2, 80, 1), kv * (80 + 2) / bw)
-        # the model never substitutes B * mean(t): a 444-token short context changes the cost
-        self.assertNotAlmostEqual(self.roofline.t_attn(2, 80, 1), self.roofline.t_attn(2, 40, 1))
+        # two sequences of 16 and 64 tokens: sum_i t_i = 80 (NOT B * mean(t) = 80
+        # for a uniform batch, which is why the heterogeneous form is stated).
+        self.assertAlmostEqual(
+            self.roofline.t_attn(2, rm.SeqContext.from_lengths([16.0, 64.0]), 1),
+            kv * (80 + 2) / bw)
+        # a bare number is a per-*sequence* context, so B sequences of t tokens
+        # touch B * t resident entries: the old code used t alone, a B-fold
+        # under-count of KV traffic (16x at B=16).
+        self.assertAlmostEqual(self.roofline.t_attn(2, 40, 1), kv * (2 * 40 + 2) / bw)
+        self.assertNotAlmostEqual(self.roofline.t_attn(2, 40, 1),
+                                  self.roofline.t_attn(2, 80, 1))
         # the new KV write is charged even with an empty history
         self.assertAlmostEqual(self.roofline.t_attn(4, 0, 1), kv * 4 / bw)
         self.assertAlmostEqual(self.roofline.t_attn(1, 100, 4), kv * 104 / bw)
+        # a logged per-request *mean* reconstructs the sum as B * mean, and says so
+        mean_view = rm.SeqContext.from_mean(2, 40.0)
+        self.assertEqual(mean_view.source, "mean_x_batch")
+        self.assertAlmostEqual(self.roofline.t_attn(2, mean_view, 1), kv * (2 * 40 + 2) / bw)
+        # batch/context mismatches are rejected instead of silently reinterpreted
+        with self.assertRaises(ValueError):
+            self.roofline.t_attn(2, rm.SeqContext.shared(4, 8.0), 1)
+        with self.assertRaises(ValueError):
+            self.roofline.t_attn(3, [1.0, 2.0], 1)
 
     def test_attention_scales_with_new_tokens_and_context(self) -> None:
         self.assertLess(self.roofline.t_attn(1, 128, 1), self.roofline.t_attn(1, 4096, 1))
         self.assertLess(self.roofline.t_attn(1, 128, 1), self.roofline.t_attn(1, 128, 5))
         self.assertLess(self.roofline.t_attn(1, 128, 1), self.roofline.t_attn(8, 128, 1))
+        # B=1 rows are unaffected by the convention change (sum_i t_i = t)
+        self.assertAlmostEqual(
+            self.roofline.t_attn(1, 128, 1),
+            self.target.kv_bytes_per_token * 129 / self.hardware.attn_bandwidth_bytes_s)
 
     def test_arithmetic_intensity_vs_kernel_ceiling(self) -> None:
         small = self.roofline.arithmetic_intensity(1, 128, 1)
@@ -610,13 +630,31 @@ class BoundaryTest(unittest.TestCase):
 
     def test_batch_critical_is_a_crossing(self) -> None:
         boundary = self.bounds.batch_critical(3, 512.0)
+        # The crossing search is not truncated at the reported grid.  With
+        # ``sum_i t_i = B*t`` for a constant per-sequence ``t`` the KV term grows
+        # linearly in B while the GEMM token term does not, so the speedup keeps
+        # falling and the crossing sits above the measured B <= 64 sweep.
         self.assertEqual(boundary.regime, "spec_wins_below_batch")
         critical = boundary.value
         self.assertIsNotNone(critical)
+        self.assertGreater(critical, 64)
+        self.assertFalse(boundary.details["crossing_inside_reported_grid"])
         self.assertGreaterEqual(self.decoder.speedup(int(critical) - 1, 512.0, 3), 1.0)
         self.assertLess(self.decoder.speedup(int(critical), 512.0, 3), 1.0)
         continuous = boundary.details["continuous_B"]
         self.assertAlmostEqual(self.decoder.speedup(continuous, 512.0, 3), 1.0, places=6)
+
+    def test_batch_critical_search_bound_is_reported(self) -> None:
+        boundary = self.bounds.batch_critical(3, 512.0, batch_max=16, search_max=2048)
+        self.assertEqual(boundary.details["search_max_batch"], 2048)
+        # the same crossing as the wide search, found from a 16-wide report grid
+        wide = self.bounds.batch_critical(3, 512.0, search_max=2048)
+        self.assertEqual(boundary.value, wide.value)
+        # a search that really stops at the report grid reports no crossing and
+        # says so instead of claiming the max batch is the answer
+        narrow = self.bounds.batch_critical(3, 512.0, batch_max=16, search_max=16)
+        self.assertEqual(narrow.regime, "spec_wins_to_batch_max")
+        self.assertIsNone(narrow.value)
 
     def test_batch_critical_when_spec_always_loses(self) -> None:
         survivor = rm.PrefixSurvival.constant(0.02, 3)

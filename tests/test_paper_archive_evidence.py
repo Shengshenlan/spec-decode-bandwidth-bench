@@ -13,6 +13,17 @@ sys.path.insert(0, str(ROOT / "code"))
 
 import paper_archive_evidence as pae  # noqa: E402
 
+#: Byte-exact pins on the frozen Stage 1 artefacts.  ``stage1_l4_results.json``
+#: is the raw measurement archive and never changes; ``stage1_l4_calibration.json``
+#: is a *derived* artefact that is regenerated when the calibration code changes
+#: (``python code/calibrate_stage1.py``).  Bumping the calibration pin is the
+#: explicit act of accepting a new derived calibration -- it must never happen
+#: silently, because every frozen prediction in the paper is read from it.
+FROZEN_STAGE1_RESULTS_SHA256 = (
+    "dc73828bb9a15bf4b085f7b2f149258db06c8d9c7597991778532678e7a54c77")
+FROZEN_STAGE1_CALIBRATION_SHA256 = (
+    "3d70b82930d4fe719d833e0ea2edc6ede1bfb3280274a1da7f5f2723041ead13")
+
 
 class ArchiveEvidenceTest(unittest.TestCase):
     @classmethod
@@ -29,9 +40,9 @@ class ArchiveEvidenceTest(unittest.TestCase):
     def test_source_hashes_match_committed_archive_and_calibration(self) -> None:
         sources = self.report["sources"]["inputs"]
         self.assertEqual(sources["stage1_l4_results"]["sha256"],
-                         "dc73828bb9a15bf4b085f7b2f149258db06c8d9c7597991778532678e7a54c77")
+                         FROZEN_STAGE1_RESULTS_SHA256)
         self.assertEqual(sources["stage1_l4_calibration"]["sha256"],
-                         "cb574b3c438ab661eef58184bf6f31bf3b06295c46fe17396520db7859112e39")
+                         FROZEN_STAGE1_CALIBRATION_SHA256)
         self.assertEqual(sources["splits"]["sha256"],
                          "31ce0eade42b5e46abc518aa59b318d2cf0f3958332fc919cd9ec561945f0f9d")
         self.assertEqual(sources["stage1_prompts"]["sha256"],

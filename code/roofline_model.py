@@ -76,7 +76,21 @@ V2_BASE_SEED = 20260301
 
 
 def mean(values: Sequence[float]) -> float:
-    return sum(values) / len(values) if values else float("nan")
+    """Correctly rounded mean, independent of build and input order.
+
+    ``sum`` on floats is *not* a portable accumulator: CPython 3.12+ switched it
+    to compensated (Neumaier) summation while earlier builds and non-generator
+    inputs use the plain left-to-right loop, and the two differ in the last
+    ``ulp``.  That ulp is visible: it is exactly what separated the committed
+    ``archive_audit.json`` (plain loop, ``0.7244218739544216``) from a fresh build
+    on 3.12+ (``0.7244218739544214``).  ``math.fsum`` is exactly rounded on every
+    build, so every float that reaches a committed JSON goes through it.
+
+    Rounding a report to a fixed number of digits is not enough here: gate
+    thresholds and mismatch checks compare the values themselves.
+    """
+    values = list(values)
+    return math.fsum(values) / len(values) if values else float("nan")
 
 
 def percentile(values: Sequence[float], q: float) -> float:
@@ -889,7 +903,7 @@ def build_audit_report(root: Path = REPO_ROOT) -> dict:
         "schema": SCHEMA_AUDIT,
         "generated_by": "code/roofline_model.py audit",
         "inputs": {
-            name: {"path": str(path.relative_to(root)), "sha256": sha256_file(path),
+            name: {"path": _display_path(path, root), "sha256": sha256_file(path),
                    "bytes": path.stat().st_size}
             for name, path in {
                 "paired_benchmark_data": zip_path,
@@ -918,7 +932,10 @@ def write_audit(root: Path = REPO_ROOT, out: Optional[Path] = None) -> Path:
     report = build_audit_report(root)
     target = out or (root / "results" / "v2_paper" / "archive_audit.json")
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(report, indent=2, sort_keys=False) + "\n")
+    # ``newline`` is explicit so a Windows checkout writes the same bytes the
+    # sha256-pinned evidence files recorded (``Path.write_text`` would emit CRLF).
+    target.write_text(json.dumps(report, indent=2, sort_keys=False) + "\n",
+                       encoding="utf-8", newline="\n")
     return target
 
 
@@ -1034,7 +1051,8 @@ def write_splits(root: Path = REPO_ROOT, out: Optional[Path] = None) -> Path:
     splits = build_splits(root)
     target = out or (root / "results" / "v2_paper" / "splits.json")
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(splits, indent=2) + "\n")
+    target.write_text(json.dumps(splits, indent=2) + "\n",
+                       encoding="utf-8", newline="\n")
     return target
 
 
@@ -1213,6 +1231,117 @@ class HardwareLevel:
 
 
 @dataclass(frozen=True)
+class SeqContext:
+    """KV-cache context of a batch, with the per-sequence / full-batch ambiguity removed.
+
+    ``T_attn`` reads one K/V entry per *resident* token, so the traffic is
+    ``sum_i t_i + B*k``: the sum over the ``B`` sequences of their current
+    context lengths plus the ``k`` new tokens each sequence appends.  Passing a
+    per-request average ``t`` for a batch of ``B`` silently drops the factor of
+    ``B`` (``B*t + B*k`` vs ``t + B*k``), which is a 16x error at ``B=16``.
+
+    This type makes the convention explicit and single-sourced:
+
+    * :meth:`shared` -- every sequence shares the same context length ``t``
+      (``B=1``, identical-prompt batches, and every per-prompt prediction);
+    * :meth:`from_lengths` -- a heterogeneous batch given per-sequence
+      ``t_i``; the stored quantity is ``sum_i t_i``;
+    * :meth:`from_mean` -- a *measured* batch row that only logged the mean
+      per-request context; the stored quantity is ``B * mean`` and
+      ``source`` records that this is a reconstruction, not a logged sum.
+
+    ``total_context`` is always ``sum_i t_i``, and that is what ``t_attn``
+    consumes.
+    """
+
+    batch: int
+    total_context: float
+    per_sequence: Optional[float] = None      # ``t`` when the batch is uniform
+    source: str = "shared"                    # shared | per_sequence | mean_x_batch
+
+    def __post_init__(self) -> None:
+        if self.batch < 1:
+            raise ValueError("batch must be >= 1")
+        if self.total_context < 0.0:
+            raise ValueError("sum_i t_i must be non-negative")
+        if self.per_sequence is not None and self.per_sequence < 0.0:
+            raise ValueError("per-sequence context must be non-negative")
+
+    @classmethod
+    def shared(cls, batch: int, context_tokens: float) -> "SeqContext":
+        """Uniform ``t`` for all ``B`` sequences: ``sum_i t_i = B * t``."""
+        return cls(batch=int(batch), total_context=float(batch) * float(context_tokens),
+                   per_sequence=float(context_tokens), source="shared")
+
+    @classmethod
+    def from_lengths(cls, lengths: Sequence[float]) -> "SeqContext":
+        """Heterogeneous ``t_i`` -- the only form that logs the true ``sum_i t_i``."""
+        values = [float(value) for value in lengths]
+        if not values:
+            raise ValueError("need at least one sequence")
+        mean = sum(values) / len(values)
+        uniform = all(value == values[0] for value in values)
+        return cls(batch=len(values), total_context=sum(values),
+                   per_sequence=mean, source="shared" if uniform else "per_sequence")
+
+    @classmethod
+    def from_mean(cls, batch: int, mean_context_tokens: float) -> "SeqContext":
+        """Reconstruct ``sum_i t_i = B * mean`` from a logged per-request average."""
+        mean = float(mean_context_tokens)
+        return cls(batch=int(batch), total_context=float(batch) * mean,
+                   per_sequence=mean, source="mean_x_batch")
+
+    @property
+    def mean_context(self) -> float:
+        return self.total_context / float(self.batch)
+
+    def with_growth(self, extra_tokens: float) -> "SeqContext":
+        """Same batch, every sequence ``extra_tokens`` longer (decode growth)."""
+        return SeqContext(batch=self.batch,
+                          total_context=self.total_context + self.batch * float(extra_tokens),
+                          per_sequence=(self.per_sequence + float(extra_tokens)
+                                        if self.per_sequence is not None else None),
+                          source=self.source)
+
+    def kv_tokens(self, k: float) -> float:
+        """KV entries touched by one step: ``sum_i t_i + B*k``."""
+        return self.total_context + self.batch * float(k)
+
+    def as_dict(self) -> dict:
+        return {
+            "batch": self.batch,
+            "total_context_tokens": self.total_context,
+            "per_sequence_context_tokens": self.per_sequence,
+            "mean_context_tokens": self.mean_context,
+            "convention": "sum_i t_i + B*k",
+            "source": self.source,
+        }
+
+
+def coerce_context(batch: int, context: object) -> SeqContext:
+    """Accept a :class:`SeqContext`, a per-sequence length, or a sequence of them.
+
+    A bare number keeps the historical per-*sequence* meaning (every sequence has
+    the same ``t``), which is what ``B=1`` and identical-prompt batches are.  A
+    batch of *means* must go through :meth:`SeqContext.from_mean` so the caller
+    states that it is reconstructing a sum instead of reporting one.
+    """
+    if isinstance(context, SeqContext):
+        if context.batch != int(batch):
+            raise ValueError(
+                f"SeqContext batch {context.batch} != step batch {batch}")
+        return context
+    if isinstance(context, (list, tuple)):
+        if len(context) != int(batch):
+            raise ValueError(
+                f"{len(context)} per-sequence contexts for batch {batch}")
+        return SeqContext.from_lengths(context)
+    if isinstance(context, (int, float)):
+        return SeqContext.shared(int(batch), float(context))
+    raise TypeError(f"unsupported context spec: {type(context).__name__}")
+
+
+@dataclass(frozen=True)
 class StepTerms:
     """``T_step = T_linear + T_attn + T_head + tau_step`` for one engine step."""
 
@@ -1259,16 +1388,24 @@ class OperatorRoofline:
         compute = self.shape.head_flops(tokens) / self.hardware.efficiency(tokens)
         return max(memory, compute)
 
-    def t_attn(self, batch: int, context_tokens: float, k: float) -> float:
-        """KV read of ``sum_i t_i`` heterogeneous contexts plus ``B*k`` new writes."""
+    def t_attn(self, batch: int, context: object, k: float) -> float:
+        """KV read of ``sum_i t_i`` resident tokens plus ``B*k`` new writes.
+
+        ``context`` is a :class:`SeqContext`, or a per-sequence ``t`` / list of
+        ``t_i`` that :func:`coerce_context` lifts into one.  There is no code
+        path that takes a *per-request average* for a batch > 1: the average
+        has to be turned into ``B * mean`` explicitly at the call site.
+        """
         if batch < 1:
             raise ValueError("batch must be >= 1")
-        moved = self.shape.kv_bytes_per_token * (context_tokens + batch * k)
+        resolved = coerce_context(batch, context)
+        moved = self.shape.kv_bytes_per_token * resolved.kv_tokens(k)
         return moved / self.hardware.attn_bandwidth_bytes_s
 
-    def step(self, batch: int, context_tokens: float, k: float,
+    def step(self, batch: int, context_tokens: object, k: float,
              tau_step: float = 0.0) -> StepTerms:
-        key = (batch, context_tokens, k, tau_step)
+        resolved = coerce_context(batch, context_tokens)
+        key = (batch, resolved.total_context, k, tau_step)
         cached = self._step_cache.get(key)
         if cached is not None:
             return cached
@@ -1287,12 +1424,13 @@ class OperatorRoofline:
                      tau_step: float = 0.0) -> float:
         return self.step(batch, context_tokens, k, tau_step).total
 
-    def arithmetic_intensity(self, batch: int, context_tokens: float, k: float) -> float:
+    def arithmetic_intensity(self, batch: int, context_tokens: object, k: float) -> float:
         """Verify-step FLOP/Byte, for the ``B_crit`` narrative."""
+        resolved = coerce_context(batch, context_tokens)
         tokens = float(batch) * float(k)
         flops = self.shape.linear_flops_per_token * tokens + self.shape.head_flops(tokens)
         moved = (self.shape.linear_weight_bytes + self.shape.head_weight_bytes
-                 + self.shape.kv_bytes_per_token * (context_tokens + batch * k))
+                 + self.shape.kv_bytes_per_token * resolved.kv_tokens(k))
         return flops / moved
 
     def achievable_intensity(self, tokens: float) -> float:
@@ -1623,23 +1761,48 @@ class Boundaries:
     # -- (2) batch knee -----------------------------------------------------
     def batch_critical(self, gamma: int, context_tokens: float,
                        survival: Optional[PrefixSurvival] = None,
-                       batch_max: int = 64) -> Boundary:
+                       batch_max: int = 64,
+                       search_max: Optional[int] = None) -> Boundary:
+        """Smallest integer batch at which speculation stops paying.
+
+        ``batch_max`` is the *reported* grid (the measured ``B in 1..64`` sweep).
+        The crossing search itself continues geometrically to ``search_max``
+        (default ``64 * batch_max``) so that a regime label is never an artefact
+        of truncating the search at the reported grid: with the operator KV term
+        ``sum_i t_i + B*k`` the speedup is not monotone in ``B`` (``t_i`` is a
+        constant *per sequence*, so at large ``B`` the batch-token terms shrink
+        relative to KV traffic), and a crossing can sit beyond ``batch_max``.
+        """
         curve = survival or self.decoder.survival
         grid = list(range(1, batch_max + 1))
-        speeds = {b: self.decoder.speedup(b, context_tokens, gamma, curve) for b in grid}
-        ints = [b for b in grid if speeds[b] < 1.0]
+        speed_at = lambda b: self.decoder.speedup(b, context_tokens, gamma, curve)  # noqa: E731
+        speeds = {b: speed_at(b) for b in grid}
+        limit = int(search_max or max(batch_max, 64) * 64)
+        search = list(grid)
+        while search[-1] < limit:
+            search.append(min(limit, search[-1] * 2))
+        crossing = next((b for b in search if b > 1 and speed_at(b) < 1.0), None)
         if speeds[1] < 1.0:
             b_int, regime = 1, "spec_never_wins"
-        elif not ints:
+            crossing = 1
+        elif crossing is None:
             b_int, regime = None, "spec_wins_to_batch_max"
         else:
-            b_int, regime = ints[0], "spec_wins_below_batch"
+            # refine the coarse doubling grid to the first integer that loses
+            lo, hi = 1, crossing
+            while hi - lo > 1:
+                mid = (lo + hi) // 2
+                if speed_at(mid) >= 1.0:
+                    lo = mid
+                else:
+                    hi = mid
+            b_int, regime = hi, "spec_wins_below_batch"
         continuous = None
-        if b_int is not None and speeds[1] >= 1.0:
+        if b_int is not None and b_int > 1 and speeds[1] >= 1.0:
             lo, hi = float(b_int - 1), float(b_int)
             for _ in range(80):
                 mid = 0.5 * (lo + hi)
-                if self.decoder.speedup(mid, context_tokens, gamma, curve) >= 1.0:
+                if speed_at(mid) >= 1.0:
                     lo = mid
                 else:
                     hi = mid
@@ -1657,9 +1820,13 @@ class Boundaries:
                 "continuous_B": continuous,
                 "speedup_by_batch": {str(b): speeds[b] for b in grid},
                 "speedup_at_batch_1": speeds[1],
+                "search_max_batch": limit,
+                "crossing_inside_reported_grid": (
+                    b_int is not None and b_int <= batch_max),
                 "verify_arithmetic_intensity": verify_ai,
                 "kernel_intensity_ceiling": kernel_ai,
-                "note": "an integer batch is reported, with the continuous crossing for reference",
+                "note": ("an integer batch is reported, with the continuous crossing "
+                         "for reference; the search is not truncated at batch_max"),
             },
         )
 

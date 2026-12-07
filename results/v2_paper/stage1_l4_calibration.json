@@ -922,7 +922,7 @@
         "2": 1.2467965063711512,
         "3": 1.3287609756673473,
         "5": 2.266318728559008,
-        "8": 2.849374060650028
+        "8": 2.8493740606500353
       },
       "measured_mean_yield_by_gamma": {
         "1": 1.8225806451612903,
@@ -962,7 +962,7 @@
       "1": 1.798780487804878,
       "2": 2.4969512195121952,
       "3": 3.100609756097561,
-      "5": 4.081584910644422,
+      "5": 4.0815849106444215,
       "8": 5.122642450064736
     }
   },
@@ -985,8 +985,8 @@
       "model": "M1",
       "gamma": 5,
       "measured_mean_yield_raw": 3.9115384615384614,
-      "predicted_mean_yield": 4.081584910644422,
-      "relative_error": 0.0434730351696655
+      "predicted_mean_yield": 4.0815849106444215,
+      "relative_error": 0.043473035169665275
     },
     {
       "model": "M1",
@@ -1013,8 +1013,8 @@
       "model": "M2",
       "gamma": 5,
       "measured_mean_yield_raw": 4.125,
-      "predicted_mean_yield": 4.081584910644422,
-      "relative_error": -0.010524870146806697
+      "predicted_mean_yield": 4.0815849106444215,
+      "relative_error": -0.01052487014680692
     },
     {
       "model": "M2",
@@ -1106,9 +1106,9 @@
       "no_leakage_rule": "Fitted parameters (tau0, tau_seq, tau_round_seq, prefill rates, survival curve, per-mix yield) use only vLLM CUDA Graph rows with gamma in {0,3} and B in {1,4,16}. Held-out gammas, batch sizes and all M2 rows never enter the fit; the lookup baseline is fitted on exactly 8 calibration records."
     },
     "parameters": {
-      "tau_step_base_ms": 0.7135693319979308,
-      "tau_step_per_seq_ms": 0.2013709018305407,
-      "tau_round_per_seq_ms": 0.722089712251402,
+      "tau_step_base_ms": 0.8834889708917525,
+      "tau_step_per_seq_ms": 0.028279077212287933,
+      "tau_round_per_seq_ms": 0.5165249484831202,
       "prefill_rate_ar_tok_s": 17273.44365946149,
       "prefill_rate_spec_tok_s": 14016.21701867889,
       "mu_by_batch_kind": {
@@ -1134,87 +1134,87 @@
           "1": 1.798780487804878,
           "2": 2.4969512195121952,
           "3": 3.100609756097561,
-          "5": 4.081584910644422,
+          "5": 4.0815849106444215,
           "8": 5.122642450064736
         }
       },
       "fit": {
         "n_conditions": 14,
-        "ar_step_mape": 0.00828403436763443,
-        "spec_round_mape": 0.015868252703512806,
+        "ar_step_mape": 0.009052829632600203,
+        "spec_round_mape": 0.015911892962074077,
         "prefill_mape": 0.054771117916551516,
         "ar_step_rows": [
           {
             "label": "vllm_cuda_graph-g0",
             "measured_ms": 14.202390778280263,
-            "predicted_ms": 14.329714387146607
+            "predicted_ms": 14.326542201422175
           },
           {
             "label": "batch-identical-B1-g0",
             "measured_ms": 14.234577874999932,
-            "predicted_ms": 14.413286835877077
+            "predicted_ms": 14.410114650152645
           },
           {
             "label": "batch-identical-B4-g0",
             "measured_ms": 15.041793484374733,
-            "predicted_ms": 14.975901947171106
+            "predicted_ms": 14.987442568841917
           },
           {
             "label": "batch-identical-B16-g0",
             "measured_ms": 17.290548769531178,
-            "predicted_ms": 17.36528460685529
+            "predicted_ms": 17.435676458107064
           },
           {
             "label": "batch-diverse-B1-g0",
             "measured_ms": 14.370839089843823,
-            "predicted_ms": 14.413286835877077
+            "predicted_ms": 14.410114650152645
           },
           {
             "label": "batch-diverse-B4-g0",
             "measured_ms": 15.341882289063413,
-            "predicted_ms": 14.972173431546109
+            "predicted_ms": 14.972528506341918
           },
           {
             "label": "batch-diverse-B16-g0",
             "measured_ms": 17.343356175782088,
-            "predicted_ms": 17.355740417402163
+            "predicted_ms": 17.28296942685706
           }
         ],
         "spec_round_rows": [
           {
             "label": "vllm_cuda_graph-g3",
             "measured_ms": 27.682507268292927,
-            "predicted_ms": 27.999146238705453
+            "predicted_ms": 27.790409289212743
           },
           {
             "label": "batch-identical-B1-g3",
             "measured_ms": 28.599711542858586,
-            "predicted_ms": 28.191187951875097
+            "predicted_ms": 27.982451002382383
           },
           {
             "label": "batch-identical-B4-g3",
             "measured_ms": 31.061942614287222,
-            "predicted_ms": 30.935126910856475
+            "predicted_ms": 30.811590118079156
           },
           {
             "label": "batch-identical-B16-g3",
             "measured_ms": 43.29991418571483,
-            "predicted_ms": 42.104419346259114
+            "predicted_ms": 42.321683180343385
           },
           {
             "label": "batch-diverse-B1-g3",
             "measured_ms": 28.750341585716146,
-            "predicted_ms": 28.191187951875097
+            "predicted_ms": 27.982451002382383
           },
           {
             "label": "batch-diverse-B4-g3",
             "measured_ms": 30.806148322221816,
-            "predicted_ms": 30.926604589427907
+            "predicted_ms": 30.777500832364876
           },
           {
             "label": "batch-diverse-B16-g3",
             "measured_ms": 40.84482946666791,
-            "predicted_ms": 42.08260405608055
+            "predicted_ms": 41.97263853748625
           }
         ],
         "prefill_rows": [
@@ -1294,17 +1294,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 63.5625,
           "measured_speedup_decode": 1.385194395151664,
-          "predicted_speedup_decode": 1.3350479242162965,
+          "predicted_speedup_decode": 1.3493410448240386,
           "measured_speedup_e2e": 1.3103209650877015,
-          "predicted_speedup_e2e": 1.2983099257134665,
+          "predicted_speedup_e2e": 1.311372440224577,
           "mean_yield_measured": 1.8225806451612903,
           "mean_yield_predicted": 1.798780487804878,
           "round_ms_measured": 18.657103967741666,
-          "round_ms_predicted": 19.306579389500214,
+          "round_ms_predicted": 19.097842440007504,
           "ar_latency_ms": 1023.2087465624886,
           "spec_latency_ms": 717.5496786250051,
-          "error_e2e": -0.00916648645199003,
-          "error_decode": -0.03620175703199924
+          "error_e2e": 0.0008024561652382189,
+          "error_decode": -0.025883262633112136
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -1315,17 +1315,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 63.5625,
           "measured_speedup_decode": 1.5162324593379792,
-          "predicted_speedup_decode": 1.5126999085682789,
+          "predicted_speedup_decode": 1.5258305877985694,
           "measured_speedup_e2e": 1.4066587516189808,
-          "predicted_speedup_e2e": 1.448092588267268,
+          "predicted_speedup_e2e": 1.4598212545590672,
           "mean_yield_measured": 2.486552567237164,
           "mean_yield_predicted": 2.4969512195121952,
           "round_ms_measured": 23.254127990219693,
-          "round_ms_predicted": 23.652731429928416,
+          "round_ms_predicted": 23.443994480435705,
           "ar_latency_ms": 1023.2087465624886,
           "spec_latency_ms": 668.4068799999636,
-          "error_e2e": 0.029455499850691735,
-          "error_decode": -0.0023298213594785677
+          "error_e2e": 0.037793461192275224,
+          "error_decode": 0.00633024863798326
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -1336,17 +1336,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 63.5625,
           "measured_speedup_decode": 1.489012174695195,
-          "predicted_speedup_decode": 1.5967454928570006,
+          "predicted_speedup_decode": 1.6055416429565181,
           "measured_speedup_e2e": 1.3478577722302645,
-          "predicted_speedup_e2e": 1.4959442466194264,
+          "predicted_speedup_e2e": 1.5036117148700465,
           "mean_yield_measured": 3.9115384615384614,
-          "mean_yield_predicted": 4.081584910644422,
+          "mean_yield_predicted": 4.0815849106444215,
           "round_ms_measured": 37.24925229230656,
-          "round_ms_predicted": 36.62833350982742,
+          "round_ms_predicted": 36.41959656033472,
           "ar_latency_ms": 1023.2087465624886,
           "spec_latency_ms": 697.5664693749764,
-          "error_e2e": 0.109868027205962,
-          "error_decode": 0.0723522077204366
+          "error_e2e": 0.11555666024172573,
+          "error_decode": 0.07825958057406557
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -1357,17 +1357,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 63.5625,
           "measured_speedup_decode": 1.3392297927638555,
-          "predicted_speedup_decode": 1.4802610065477357,
+          "predicted_speedup_decode": 1.4861892652138897,
           "measured_speedup_e2e": 1.1890514419552642,
-          "predicted_speedup_e2e": 1.3706002950351472,
+          "predicted_speedup_e2e": 1.3757352827970768,
           "mean_yield_measured": 4.797169811320755,
           "mean_yield_predicted": 5.122642450064736,
           "round_ms_measured": 50.792336716977964,
-          "round_ms_predicted": 49.588362602407805,
+          "round_ms_predicted": 49.379625652915095,
           "ar_latency_ms": 1023.2087465624886,
           "spec_latency_ms": 790.7314639375045,
-          "error_e2e": 0.15268376680267592,
-          "error_decode": 0.10530770338735151
+          "error_e2e": 0.15700232492450583,
+          "error_decode": 0.10973432135701255
         }
       ],
       "rows_including_calibration_gamma3": [
@@ -1380,17 +1380,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 63.5625,
           "measured_speedup_decode": 1.385194395151664,
-          "predicted_speedup_decode": 1.3350479242162965,
+          "predicted_speedup_decode": 1.3493410448240386,
           "measured_speedup_e2e": 1.3103209650877015,
-          "predicted_speedup_e2e": 1.2983099257134665,
+          "predicted_speedup_e2e": 1.311372440224577,
           "mean_yield_measured": 1.8225806451612903,
           "mean_yield_predicted": 1.798780487804878,
           "round_ms_measured": 18.657103967741666,
-          "round_ms_predicted": 19.306579389500214,
+          "round_ms_predicted": 19.097842440007504,
           "ar_latency_ms": 1023.2087465624886,
           "spec_latency_ms": 717.5496786250051,
-          "error_e2e": -0.00916648645199003,
-          "error_decode": -0.03620175703199924
+          "error_e2e": 0.0008024561652382189,
+          "error_decode": -0.025883262633112136
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -1401,17 +1401,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 63.5625,
           "measured_speedup_decode": 1.5162324593379792,
-          "predicted_speedup_decode": 1.5126999085682789,
+          "predicted_speedup_decode": 1.5258305877985694,
           "measured_speedup_e2e": 1.4066587516189808,
-          "predicted_speedup_e2e": 1.448092588267268,
+          "predicted_speedup_e2e": 1.4598212545590672,
           "mean_yield_measured": 2.486552567237164,
           "mean_yield_predicted": 2.4969512195121952,
           "round_ms_measured": 23.254127990219693,
-          "round_ms_predicted": 23.652731429928416,
+          "round_ms_predicted": 23.443994480435705,
           "ar_latency_ms": 1023.2087465624886,
           "spec_latency_ms": 668.4068799999636,
-          "error_e2e": 0.029455499850691735,
-          "error_decode": -0.0023298213594785677
+          "error_e2e": 0.037793461192275224,
+          "error_decode": 0.00633024863798326
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -1422,17 +1422,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 63.5625,
           "measured_speedup_decode": 1.5882171812880186,
-          "predicted_speedup_decode": 1.5868151692142787,
+          "predicted_speedup_decode": 1.5983799952116409,
           "measured_speedup_e2e": 1.465180239045146,
-          "predicted_speedup_e2e": 1.5067385775275224,
+          "predicted_speedup_e2e": 1.5169545582419453,
           "mean_yield_measured": 3.100609756097561,
           "mean_yield_predicted": 3.100609756097561,
           "round_ms_measured": 27.682507268292927,
-          "round_ms_predicted": 27.999146238705453,
+          "round_ms_predicted": 27.790409289212743,
           "ar_latency_ms": 1023.2087465624886,
           "spec_latency_ms": 641.7097107500069,
-          "error_e2e": 0.028363976918948763,
-          "error_decode": -0.0008827584100323804
+          "error_e2e": 0.035336484766229415,
+          "error_decode": 0.006398881741967122
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -1443,17 +1443,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 63.5625,
           "measured_speedup_decode": 1.489012174695195,
-          "predicted_speedup_decode": 1.5967454928570006,
+          "predicted_speedup_decode": 1.6055416429565181,
           "measured_speedup_e2e": 1.3478577722302645,
-          "predicted_speedup_e2e": 1.4959442466194264,
+          "predicted_speedup_e2e": 1.5036117148700465,
           "mean_yield_measured": 3.9115384615384614,
-          "mean_yield_predicted": 4.081584910644422,
+          "mean_yield_predicted": 4.0815849106444215,
           "round_ms_measured": 37.24925229230656,
-          "round_ms_predicted": 36.62833350982742,
+          "round_ms_predicted": 36.41959656033472,
           "ar_latency_ms": 1023.2087465624886,
           "spec_latency_ms": 697.5664693749764,
-          "error_e2e": 0.109868027205962,
-          "error_decode": 0.0723522077204366
+          "error_e2e": 0.11555666024172573,
+          "error_decode": 0.07825958057406557
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -1464,25 +1464,25 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 63.5625,
           "measured_speedup_decode": 1.3392297927638555,
-          "predicted_speedup_decode": 1.4802610065477357,
+          "predicted_speedup_decode": 1.4861892652138897,
           "measured_speedup_e2e": 1.1890514419552642,
-          "predicted_speedup_e2e": 1.3706002950351472,
+          "predicted_speedup_e2e": 1.3757352827970768,
           "mean_yield_measured": 4.797169811320755,
           "mean_yield_predicted": 5.122642450064736,
           "round_ms_measured": 50.792336716977964,
-          "round_ms_predicted": 49.588362602407805,
+          "round_ms_predicted": 49.379625652915095,
           "ar_latency_ms": 1023.2087465624886,
           "spec_latency_ms": 790.7314639375045,
-          "error_e2e": 0.15268376680267592,
-          "error_decode": 0.10530770338735151
+          "error_e2e": 0.15700232492450583,
+          "error_decode": 0.10973432135701255
         }
       ],
       "metrics_e2e": {
         "n": 4,
-        "mape": 0.0752934450778299,
-        "r2": -1.2381043064198196,
+        "mape": 0.07778872563093628,
+        "r2": -1.4426623110659982,
         "direction_error_rate": 0.0,
-        "mae_speedup": 0.09577005087289175,
+        "mae_speedup": 0.09916294038963913,
         "misfire": {
           "misfires": 0,
           "mean_extra_ms_per_request": 0.0,
@@ -1505,10 +1505,10 @@
       },
       "metrics_decode": {
         "n": 4,
-        "mape": 0.054047872374816446,
-        "r2": -0.6092904970561199,
+        "mape": 0.055051853300543366,
+        "r2": -0.7289758015598444,
         "direction_error_rate": 0.0,
-        "mae_speedup": 0.07561088841268848,
+        "mae_speedup": 0.07723510487489327,
         "misfire": {
           "misfires": 0,
           "mean_extra_ms_per_request": 0.0,
@@ -1531,11 +1531,11 @@
           "8": 1.1890514419552642
         },
         "predicted": {
-          "1": 1.2983099257134665,
-          "2": 1.448092588267268,
-          "3": 1.5067385775275224,
-          "5": 1.4959442466194264,
-          "8": 1.3706002950351472
+          "1": 1.311372440224577,
+          "2": 1.4598212545590672,
+          "3": 1.5169545582419453,
+          "5": 1.5036117148700465,
+          "8": 1.3757352827970768
         },
         "gamma_star_measured": 3,
         "gamma_star_predicted": 3,
@@ -1546,35 +1546,35 @@
         "sweep": [
           {
             "tail_ratio": 0.7,
-            "gamma_m1_mape": 0.02567693434765692
+            "gamma_m1_mape": 0.026087534644449354
           },
           {
             "tail_ratio": 0.75,
-            "gamma_m1_mape": 0.03159177260320613
+            "gamma_m1_mape": 0.0339182097909895
           },
           {
             "tail_ratio": 0.8,
-            "gamma_m1_mape": 0.04854615493796474
+            "gamma_m1_mape": 0.05093863556184341
           },
           {
             "tail_ratio": 0.85,
-            "gamma_m1_mape": 0.06743367220017729
+            "gamma_m1_mape": 0.06989891235500748
           },
           {
             "tail_ratio": 0.8693,
-            "gamma_m1_mape": 0.0752832489404156
+            "gamma_m1_mape": 0.07777849061076321
           },
           {
             "tail_ratio": 0.9,
-            "gamma_m1_mape": 0.0884522836816112
+            "gamma_m1_mape": 0.09099756067716792
           },
           {
             "tail_ratio": 0.95,
-            "gamma_m1_mape": 0.11180634104463717
+            "gamma_m1_mape": 0.11443947643407094
           }
         ],
         "best_tail_ratio_posthoc": 0.7,
-        "best_mape_posthoc": 0.02567693434765692,
+        "best_mape_posthoc": 0.026087534644449354,
         "calibrated_tail_ratio": 0.8693245601268231,
         "note": "post-hoc diagnostic on held-out gammas; the calibrated value is fitted from calibration rounds only"
       }
@@ -1591,19 +1591,19 @@
               "held_out": false,
               "context_tokens": 1098.0,
               "measured_speedup_e2e": 1.769427798152891,
-              "predicted_speedup_e2e": 1.7771003345958172,
+              "predicted_speedup_e2e": 1.7890496334038333,
               "measured_speedup_decode": 1.8202241208617618,
-              "predicted_speedup_decode": 1.8697845968663056,
+              "predicted_speedup_decode": 1.8833177929599019,
               "wall_seconds_measured_ar": 1.8798471050000103,
-              "wall_seconds_predicted_ar": 1.8903481033283385,
+              "wall_seconds_predicted_ar": 1.8899452357413355,
               "wall_seconds_measured_spec": 1.0624039630000084,
-              "wall_seconds_predicted_spec": 1.0637261535141618,
+              "wall_seconds_predicted_spec": 1.0563962007837306,
               "round_ms_measured": 28.599711542858586,
-              "round_ms_predicted": 28.191187951875097,
+              "round_ms_predicted": 27.982451002382383,
               "ar_latency_ms": 1879.8471050000103,
               "spec_latency_ms": 1062.4039630000084,
-              "error_e2e": 0.0043361681391778095,
-              "error_decode": 0.027227677864789523
+              "error_e2e": 0.011089367574887987,
+              "error_decode": 0.034662584335092284
             },
             {
               "model": "qwen2.5-1.5b-instruct",
@@ -1613,19 +1613,19 @@
               "held_out": true,
               "context_tokens": 1098.0,
               "measured_speedup_e2e": 1.7147788684559175,
-              "predicted_speedup_e2e": 1.6826285669442036,
+              "predicted_speedup_e2e": 1.6919890713809034,
               "measured_speedup_decode": 1.856701612243679,
-              "predicted_speedup_decode": 1.8288372298527125,
+              "predicted_speedup_decode": 1.840474597620615,
               "wall_seconds_measured_ar": 2.010420085499959,
-              "wall_seconds_predicted_ar": 1.9656163706718761,
+              "wall_seconds_predicted_ar": 1.9658363452646053,
               "wall_seconds_measured_spec": 1.1724077795000198,
-              "wall_seconds_predicted_spec": 1.1681819798421718,
+              "wall_seconds_predicted_spec": 1.1618493160007255,
               "round_ms_measured": 29.031006814286037,
-              "round_ms_predicted": 29.064988029690536,
+              "round_ms_predicted": 28.88465113243629,
               "ar_latency_ms": 2010.420085499959,
               "spec_latency_ms": 1172.4077795000198,
-              "error_e2e": -0.018748948977114432,
-              "error_decode": -0.015007463884999073
+              "error_e2e": -0.013290225051312499,
+              "error_decode": -0.00873969975361577
             },
             {
               "model": "qwen2.5-1.5b-instruct",
@@ -1635,19 +1635,19 @@
               "held_out": false,
               "context_tokens": 1098.0,
               "measured_speedup_e2e": 1.594878200391826,
-              "predicted_speedup_e2e": 1.5501573830405284,
+              "predicted_speedup_e2e": 1.5561051148096698,
               "measured_speedup_decode": 1.7709770532734381,
-              "predicted_speedup_decode": 1.7704473297682772,
+              "predicted_speedup_decode": 1.778915606998086,
               "wall_seconds_measured_ar": 2.169299386999967,
-              "wall_seconds_predicted_ar": 2.14138224797853,
+              "wall_seconds_predicted_ar": 2.1428479069307227,
               "wall_seconds_measured_spec": 1.3601661785000374,
-              "wall_seconds_predicted_spec": 1.3813966706905294,
+              "wall_seconds_predicted_spec": 1.3770585846270536,
               "round_ms_measured": 31.061942614287222,
-              "round_ms_predicted": 30.935126910856475,
+              "round_ms_predicted": 30.811590118079156,
               "ar_latency_ms": 2169.299386999967,
               "spec_latency_ms": 1360.1661785000374,
-              "error_e2e": -0.028040271251002613,
-              "error_decode": -0.0002991137034676905
+              "error_e2e": -0.024311001036085744,
+              "error_decode": 0.004482584181412452
             },
             {
               "model": "qwen2.5-1.5b-instruct",
@@ -1657,19 +1657,19 @@
               "held_out": true,
               "context_tokens": 1098.0,
               "measured_speedup_e2e": 1.3768611849252175,
-              "predicted_speedup_e2e": 1.3698277894266242,
+              "predicted_speedup_e2e": 1.3722811128873624,
               "measured_speedup_decode": 1.5589761043379857,
-              "predicted_speedup_decode": 1.658794791356978,
+              "predicted_speedup_decode": 1.6625564995249567,
               "wall_seconds_measured_ar": 2.499666943500074,
-              "wall_seconds_predicted_ar": 2.476788008545308,
+              "wall_seconds_predicted_ar": 2.4807450362164287,
               "wall_seconds_measured_spec": 1.8154821784999626,
-              "wall_seconds_predicted_spec": 1.8081017392573338,
+              "wall_seconds_predicted_spec": 1.8077528087497985,
               "round_ms_measured": 36.935744499999146,
-              "round_ms_predicted": 34.683255479106734,
+              "round_ms_predicted": 34.67331889528329,
               "ar_latency_ms": 2499.666943500074,
               "spec_latency_ms": 1815.4821784999626,
-              "error_e2e": -0.005108282211452764,
-              "error_decode": 0.06402836242405407
+              "error_e2e": -0.0033264588238819393,
+              "error_decode": 0.06644129752774885
             },
             {
               "model": "qwen2.5-1.5b-instruct",
@@ -1679,19 +1679,19 @@
               "held_out": false,
               "context_tokens": 1098.0,
               "measured_speedup_e2e": 1.175594907906057,
-              "predicted_speedup_e2e": 1.189661808968289,
+              "predicted_speedup_e2e": 1.1896105742404701,
               "measured_speedup_decode": 1.4603725692701912,
-              "predicted_speedup_decode": 1.5083292335643173,
+              "predicted_speedup_decode": 1.5066688001633197,
               "wall_seconds_measured_ar": 3.1612197685000183,
-              "wall_seconds_predicted_ar": 3.1631619478218185,
+              "wall_seconds_predicted_ar": 3.1721017129307936,
               "wall_seconds_measured_spec": 2.6890383305000114,
-              "wall_seconds_predicted_spec": 2.658874920566719,
+              "wall_seconds_predicted_spec": 2.6665043011710643,
               "round_ms_measured": 43.29991418571483,
-              "round_ms_predicted": 42.104419346259114,
+              "round_ms_predicted": 42.321683180343385,
               "ar_latency_ms": 3161.2197685000183,
               "spec_latency_ms": 2689.0383305000114,
-              "error_e2e": 0.01196577236565921,
-              "error_decode": 0.03283865042609779
+              "error_e2e": 0.01192219040772935,
+              "error_decode": 0.0317016574176443
             },
             {
               "model": "qwen2.5-1.5b-instruct",
@@ -1701,19 +1701,19 @@
               "held_out": true,
               "context_tokens": 1098.0,
               "measured_speedup_e2e": 1.0169264620020397,
-              "predicted_speedup_e2e": 1.039375837793083,
+              "predicted_speedup_e2e": 1.038097648665156,
               "measured_speedup_decode": 1.3261457926035454,
-              "predicted_speedup_decode": 1.3225041249373464,
+              "predicted_speedup_decode": 1.3165495195609938,
               "wall_seconds_measured_ar": 4.5716140919999475,
-              "wall_seconds_predicted_ar": 4.536906878726473,
+              "wall_seconds_predicted_ar": 4.555812118711159,
               "wall_seconds_measured_spec": 4.4955208295000375,
-              "wall_seconds_predicted_spec": 4.365030159215296,
+              "wall_seconds_predicted_spec": 4.388616162043403,
               "round_ms_measured": 57.57024701428496,
-              "round_ms_predicted": 57.077995228871565,
+              "round_ms_predicted": 57.749659898771284,
               "ar_latency_ms": 4571.614091999947,
               "spec_latency_ms": 4495.5208295000375,
-              "error_e2e": 0.022075712089197674,
-              "error_decode": -0.002746053779690061
+              "error_e2e": 0.0208187980686787,
+              "error_decode": -0.007236212712111945
             },
             {
               "model": "qwen2.5-1.5b-instruct",
@@ -1723,27 +1723,27 @@
               "held_out": true,
               "context_tokens": 1098.0,
               "measured_speedup_e2e": 0.8870261861974784,
-              "predicted_speedup_e2e": 0.9338336325168645,
+              "predicted_speedup_e2e": 0.9321778616237641,
               "measured_speedup_decode": 1.2543034340307078,
-              "predicted_speedup_decode": 1.134718713626303,
+              "predicted_speedup_decode": 1.1271318499572445,
               "wall_seconds_measured_ar": 7.301931811500026,
-              "wall_seconds_predicted_ar": 7.274859895328568,
+              "wall_seconds_predicted_ar": 7.3136960850646755,
               "wall_seconds_measured_spec": 8.231923617500058,
-              "wall_seconds_predicted_spec": 7.7903168637452005,
+              "wall_seconds_predicted_spec": 7.845816111020831,
               "round_ms_measured": 79.22253178571574,
-              "round_ms_predicted": 87.39467435506336,
+              "round_ms_predicted": 88.97514069659397,
               "ar_latency_ms": 7301.931811500026,
               "spec_latency_ms": 8231.923617500059,
-              "error_e2e": 0.05276895659646885,
-              "error_decode": -0.09533954636488462
+              "error_e2e": 0.050902302692824586,
+              "error_decode": -0.10138821326893532
             }
           ],
           "metrics_e2e": {
             "n": 7,
-            "mape": 0.02043487309001047,
-            "r2": 0.9916685025522658,
+            "mape": 0.01938004909362869,
+            "r2": 0.9929423307860853,
             "direction_error_rate": 0.0,
-            "mae_speedup": 0.024985824853884644,
+            "mae_speedup": 0.023729045481397554,
             "misfire": {
               "misfires": 0,
               "mean_extra_ms_per_request": 0.0,
@@ -1752,8 +1752,8 @@
             },
             "lookup_same_budget": {
               "n": 7,
-              "mape": 0.1331954895871712,
-              "r2": 0.4926184093599919,
+              "mape": 0.13319548958717123,
+              "r2": 0.4926184093599921,
               "direction_error_rate": 0.14285714285714285,
               "mae_speedup": 0.17010105044544296,
               "misfire": {
@@ -1766,10 +1766,10 @@
           },
           "metrics_decode": {
             "n": 7,
-            "mape": 0.03392669549256896,
-            "r2": 0.9162619517555329,
+            "mape": 0.03637889274236584,
+            "r2": 0.9060546070825801,
             "direction_error_rate": 0.0,
-            "mae_speedup": 0.04985090304062762,
+            "mae_speedup": 0.05341481766313806,
             "misfire": {
               "misfires": 0,
               "mean_extra_ms_per_request": 0.0,
@@ -1787,8 +1787,8 @@
             1.1150477318393284
           ],
           "b_crit_measured": 35.02476609551113,
-          "b_crit_predicted": 41.443715355197654,
-          "b_crit_relative_error": 0.18326886872512738
+          "b_crit_predicted": 41.06063296176298,
+          "b_crit_relative_error": 0.17233139686906918
         },
         "diverse": {
           "rows": [
@@ -1800,19 +1800,19 @@
               "held_out": false,
               "context_tokens": 1098.0,
               "measured_speedup_e2e": 1.777152308389764,
-              "predicted_speedup_e2e": 1.5578615589955154,
+              "predicted_speedup_e2e": 1.568436737844474,
               "measured_speedup_decode": 1.8280204209706805,
-              "predicted_speedup_decode": 1.622550739569887,
+              "predicted_speedup_decode": 1.63429449730926,
               "wall_seconds_measured_ar": 1.8982887134999942,
-              "wall_seconds_predicted_ar": 1.8903481033283385,
+              "wall_seconds_predicted_ar": 1.8899452357413355,
               "wall_seconds_measured_spec": 1.0681632095000282,
-              "wall_seconds_predicted_spec": 1.2134249621944617,
+              "wall_seconds_predicted_spec": 1.2049865896017684,
               "round_ms_measured": 28.750341585716146,
-              "round_ms_predicted": 28.191187951875097,
+              "round_ms_predicted": 27.982451002382383,
               "ar_latency_ms": 1898.2887134999942,
               "spec_latency_ms": 1068.1632095000282,
-              "error_e2e": -0.12339445997903398,
-              "error_decode": -0.11240010179519155
+              "error_e2e": -0.11744382828639055,
+              "error_decode": -0.10597579843148142
             },
             {
               "model": "qwen2.5-1.5b-instruct",
@@ -1822,19 +1822,19 @@
               "held_out": true,
               "context_tokens": 1122.5,
               "measured_speedup_e2e": 1.4054149998433412,
-              "predicted_speedup_e2e": 1.484455417126344,
+              "predicted_speedup_e2e": 1.4927934355349772,
               "measured_speedup_decode": 1.479638550700326,
-              "predicted_speedup_decode": 1.5869556683767663,
+              "predicted_speedup_decode": 1.5969851921531835,
               "wall_seconds_measured_ar": 2.0302026134999664,
-              "wall_seconds_predicted_ar": 1.9689574984442442,
+              "wall_seconds_predicted_ar": 1.9696818763572856,
               "wall_seconds_measured_spec": 1.4445573825000224,
-              "wall_seconds_predicted_spec": 1.3263837200687474,
+              "wall_seconds_predicted_spec": 1.319460435362515,
               "round_ms_measured": 29.236510829544603,
-              "round_ms_predicted": 29.074066154690534,
+              "round_ms_predicted": 28.902807382436286,
               "ar_latency_ms": 2030.2026134999664,
               "spec_latency_ms": 1444.5573825000224,
-              "error_e2e": 0.05623991297361508,
-              "error_decode": 0.0725292792794876
+              "error_e2e": 0.06217269326240005,
+              "error_decode": 0.07930763996201384
             },
             {
               "model": "qwen2.5-1.5b-instruct",
@@ -1844,19 +1844,19 @@
               "held_out": false,
               "context_tokens": 1075.0,
               "measured_speedup_e2e": 1.3263407830654235,
-              "predicted_speedup_e2e": 1.3878614517345145,
+              "predicted_speedup_e2e": 1.3933488078378287,
               "measured_speedup_decode": 1.4165721526753876,
-              "predicted_speedup_decode": 1.5363891859441292,
+              "predicted_speedup_decode": 1.543868943879694,
               "wall_seconds_measured_ar": 2.2018768530000443,
-              "wall_seconds_predicted_ar": 2.135582631604581,
+              "wall_seconds_predicted_ar": 2.1356277261036487,
               "wall_seconds_measured_spec": 1.6601139624999632,
-              "wall_seconds_predicted_spec": 1.5387577981473464,
+              "wall_seconds_predicted_spec": 1.5327301491847356,
               "round_ms_measured": 30.806148322221816,
-              "round_ms_predicted": 30.926604589427907,
+              "round_ms_predicted": 30.777500832364876,
               "ar_latency_ms": 2201.8768530000443,
               "spec_latency_ms": 1660.1139624999632,
-              "error_e2e": 0.04638375706649467,
-              "error_decode": 0.08458237234330146
+              "error_e2e": 0.0505209714033954,
+              "error_decode": 0.08986255374559571
             },
             {
               "model": "qwen2.5-1.5b-instruct",
@@ -1866,19 +1866,19 @@
               "held_out": true,
               "context_tokens": 1039.125,
               "measured_speedup_e2e": 1.18378230775038,
-              "predicted_speedup_e2e": 1.2505481077409561,
+              "predicted_speedup_e2e": 1.2524416007334853,
               "measured_speedup_decode": 1.2586721678602117,
-              "predicted_speedup_decode": 1.4394913518495485,
+              "predicted_speedup_decode": 1.4429981697244982,
               "wall_seconds_measured_ar": 2.5100746150000077,
-              "wall_seconds_predicted_ar": 2.4483086063435726,
+              "wall_seconds_predicted_ar": 2.4437808495908655,
               "wall_seconds_measured_spec": 2.1203853095000795,
-              "wall_seconds_predicted_spec": 1.957788421883507,
+              "wall_seconds_predicted_spec": 1.9512134123935831,
               "round_ms_measured": 35.72560158889044,
-              "round_ms_predicted": 34.66144018892817,
+              "round_ms_predicted": 34.49879657385471,
               "ar_latency_ms": 2510.0746150000077,
               "spec_latency_ms": 2120.3853095000795,
-              "error_e2e": 0.05640040364976873,
-              "error_decode": 0.14365868143150884
+              "error_e2e": 0.05799993168810169,
+              "error_decode": 0.1464448063371795
             },
             {
               "model": "qwen2.5-1.5b-instruct",
@@ -1888,19 +1888,19 @@
               "held_out": false,
               "context_tokens": 1039.125,
               "measured_speedup_e2e": 1.0545005557726,
-              "predicted_speedup_e2e": 1.104126599109387,
+              "predicted_speedup_e2e": 1.1025843576662837,
               "measured_speedup_decode": 1.2077957912024815,
-              "predicted_speedup_decode": 1.3088478810068418,
+              "predicted_speedup_decode": 1.3067747211310798,
               "wall_seconds_measured_ar": 3.1314878635000127,
-              "wall_seconds_predicted_ar": 3.1074152554788954,
+              "wall_seconds_predicted_ar": 3.0981733396796676,
               "wall_seconds_measured_spec": 2.969640790000028,
-              "wall_seconds_predicted_spec": 2.814364999435215,
+              "wall_seconds_predicted_spec": 2.809919547777027,
               "round_ms_measured": 40.84482946666791,
-              "round_ms_predicted": 42.08260405608055,
+              "round_ms_predicted": 41.97263853748625,
               "ar_latency_ms": 3131.4878635000127,
               "spec_latency_ms": 2969.640790000028,
-              "error_e2e": 0.04706118272306403,
-              "error_decode": 0.08366653580052041
+              "error_e2e": 0.045598650119680784,
+              "error_decode": 0.0819500536842035
             },
             {
               "model": "qwen2.5-1.5b-instruct",
@@ -1910,19 +1910,19 @@
               "held_out": true,
               "context_tokens": 1039.125,
               "measured_speedup_e2e": 0.9509544961510876,
-              "predicted_speedup_e2e": 0.9765712567962302,
+              "predicted_speedup_e2e": 0.9724923374145825,
               "measured_speedup_decode": 1.1734847317017332,
-              "predicted_speedup_decode": 1.147542822409357,
+              "predicted_speedup_decode": 1.1394579123344144,
               "wall_seconds_measured_ar": 4.469855271999961,
-              "wall_seconds_predicted_ar": 4.426625606101174,
+              "wall_seconds_predicted_ar": 4.407955372208907,
               "wall_seconds_measured_spec": 4.7003881784999635,
-              "wall_seconds_predicted_spec": 4.532823974999324,
+              "wall_seconds_predicted_spec": 4.532637639004609,
               "round_ms_measured": 50.429402011111,
-              "round_ms_predicted": 57.056179938693,
+              "round_ms_predicted": 57.051570613056995,
               "ar_latency_ms": 4469.855271999961,
               "spec_latency_ms": 4700.388178499963,
-              "error_e2e": 0.02693794576798836,
-              "error_decode": -0.022106729292298954
+              "error_e2e": 0.022648656008954715,
+              "error_decode": -0.02899638866027221
             },
             {
               "model": "qwen2.5-1.5b-instruct",
@@ -1932,27 +1932,27 @@
               "held_out": true,
               "context_tokens": 1039.125,
               "measured_speedup_e2e": 0.8339616259188598,
-              "predicted_speedup_e2e": 0.883630792564844,
+              "predicted_speedup_e2e": 0.8780147384732012,
               "measured_speedup_decode": 1.0151723346392563,
-              "predicted_speedup_decode": 0.9845787566873896,
+              "predicted_speedup_decode": 0.9715542235717942,
               "wall_seconds_measured_ar": 7.0363561780000055,
-              "wall_seconds_predicted_ar": 7.0555094621385175,
+              "wall_seconds_predicted_ar": 7.0179825920601715,
               "wall_seconds_measured_spec": 8.437266127499981,
-              "wall_seconds_predicted_spec": 7.984680390844074,
+              "wall_seconds_predicted_spec": 7.993012286176304,
               "round_ms_measured": 74.0781688111118,
-              "round_ms_predicted": 87.37285906488479,
+              "round_ms_predicted": 87.5789621251654,
               "ar_latency_ms": 7036.3561780000055,
               "spec_latency_ms": 8437.266127499981,
-              "error_e2e": 0.05955809608296869,
-              "error_decode": -0.030136339326798267
+              "error_e2e": 0.0528239084212101,
+              "error_decode": -0.04296621330107642
             }
           ],
           "metrics_e2e": {
             "n": 7,
-            "mape": 0.0594251083204191,
-            "r2": 0.8875566240017561,
+            "mape": 0.05845837702716191,
+            "r2": 0.8925818021659526,
             "direction_error_rate": 0.0,
-            "mae_speedup": 0.07878994370926178,
+            "mae_speedup": 0.07791943995770811,
             "misfire": {
               "misfires": 0,
               "mean_extra_ms_per_request": 0.0,
@@ -1975,10 +1975,10 @@
           },
           "metrics_decode": {
             "n": 7,
-            "mape": 0.07844000560987242,
-            "r2": 0.7324352525005775,
+            "mape": 0.08221477916026039,
+            "r2": 0.7283227516339195,
             "direction_error_rate": 0.14285714285714285,
-            "mae_speedup": 0.11014437048341648,
+            "mae_speedup": 0.11418845979232144,
             "misfire": {
               "misfires": 0,
               "mean_extra_ms_per_request": 0.0,
@@ -1996,8 +1996,8 @@
             1.1150477318393284
           ],
           "b_crit_measured": 23.04435025061179,
-          "b_crit_predicted": 28.17463229457152,
-          "b_crit_relative_error": 0.22262645673090864
+          "b_crit_predicted": 27.63744355325154,
+          "b_crit_relative_error": 0.1993153746011047
         }
       },
       "rows": [
@@ -2009,19 +2009,19 @@
           "held_out": true,
           "context_tokens": 1098.0,
           "measured_speedup_e2e": 1.7147788684559175,
-          "predicted_speedup_e2e": 1.6826285669442036,
+          "predicted_speedup_e2e": 1.6919890713809034,
           "measured_speedup_decode": 1.856701612243679,
-          "predicted_speedup_decode": 1.8288372298527125,
+          "predicted_speedup_decode": 1.840474597620615,
           "wall_seconds_measured_ar": 2.010420085499959,
-          "wall_seconds_predicted_ar": 1.9656163706718761,
+          "wall_seconds_predicted_ar": 1.9658363452646053,
           "wall_seconds_measured_spec": 1.1724077795000198,
-          "wall_seconds_predicted_spec": 1.1681819798421718,
+          "wall_seconds_predicted_spec": 1.1618493160007255,
           "round_ms_measured": 29.031006814286037,
-          "round_ms_predicted": 29.064988029690536,
+          "round_ms_predicted": 28.88465113243629,
           "ar_latency_ms": 2010.420085499959,
           "spec_latency_ms": 1172.4077795000198,
-          "error_e2e": -0.018748948977114432,
-          "error_decode": -0.015007463884999073
+          "error_e2e": -0.013290225051312499,
+          "error_decode": -0.00873969975361577
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2031,19 +2031,19 @@
           "held_out": true,
           "context_tokens": 1098.0,
           "measured_speedup_e2e": 1.3768611849252175,
-          "predicted_speedup_e2e": 1.3698277894266242,
+          "predicted_speedup_e2e": 1.3722811128873624,
           "measured_speedup_decode": 1.5589761043379857,
-          "predicted_speedup_decode": 1.658794791356978,
+          "predicted_speedup_decode": 1.6625564995249567,
           "wall_seconds_measured_ar": 2.499666943500074,
-          "wall_seconds_predicted_ar": 2.476788008545308,
+          "wall_seconds_predicted_ar": 2.4807450362164287,
           "wall_seconds_measured_spec": 1.8154821784999626,
-          "wall_seconds_predicted_spec": 1.8081017392573338,
+          "wall_seconds_predicted_spec": 1.8077528087497985,
           "round_ms_measured": 36.935744499999146,
-          "round_ms_predicted": 34.683255479106734,
+          "round_ms_predicted": 34.67331889528329,
           "ar_latency_ms": 2499.666943500074,
           "spec_latency_ms": 1815.4821784999626,
-          "error_e2e": -0.005108282211452764,
-          "error_decode": 0.06402836242405407
+          "error_e2e": -0.0033264588238819393,
+          "error_decode": 0.06644129752774885
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2053,19 +2053,19 @@
           "held_out": true,
           "context_tokens": 1098.0,
           "measured_speedup_e2e": 1.0169264620020397,
-          "predicted_speedup_e2e": 1.039375837793083,
+          "predicted_speedup_e2e": 1.038097648665156,
           "measured_speedup_decode": 1.3261457926035454,
-          "predicted_speedup_decode": 1.3225041249373464,
+          "predicted_speedup_decode": 1.3165495195609938,
           "wall_seconds_measured_ar": 4.5716140919999475,
-          "wall_seconds_predicted_ar": 4.536906878726473,
+          "wall_seconds_predicted_ar": 4.555812118711159,
           "wall_seconds_measured_spec": 4.4955208295000375,
-          "wall_seconds_predicted_spec": 4.365030159215296,
+          "wall_seconds_predicted_spec": 4.388616162043403,
           "round_ms_measured": 57.57024701428496,
-          "round_ms_predicted": 57.077995228871565,
+          "round_ms_predicted": 57.749659898771284,
           "ar_latency_ms": 4571.614091999947,
           "spec_latency_ms": 4495.5208295000375,
-          "error_e2e": 0.022075712089197674,
-          "error_decode": -0.002746053779690061
+          "error_e2e": 0.0208187980686787,
+          "error_decode": -0.007236212712111945
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2075,19 +2075,19 @@
           "held_out": true,
           "context_tokens": 1098.0,
           "measured_speedup_e2e": 0.8870261861974784,
-          "predicted_speedup_e2e": 0.9338336325168645,
+          "predicted_speedup_e2e": 0.9321778616237641,
           "measured_speedup_decode": 1.2543034340307078,
-          "predicted_speedup_decode": 1.134718713626303,
+          "predicted_speedup_decode": 1.1271318499572445,
           "wall_seconds_measured_ar": 7.301931811500026,
-          "wall_seconds_predicted_ar": 7.274859895328568,
+          "wall_seconds_predicted_ar": 7.3136960850646755,
           "wall_seconds_measured_spec": 8.231923617500058,
-          "wall_seconds_predicted_spec": 7.7903168637452005,
+          "wall_seconds_predicted_spec": 7.845816111020831,
           "round_ms_measured": 79.22253178571574,
-          "round_ms_predicted": 87.39467435506336,
+          "round_ms_predicted": 88.97514069659397,
           "ar_latency_ms": 7301.931811500026,
           "spec_latency_ms": 8231.923617500059,
-          "error_e2e": 0.05276895659646885,
-          "error_decode": -0.09533954636488462
+          "error_e2e": 0.050902302692824586,
+          "error_decode": -0.10138821326893532
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2097,19 +2097,19 @@
           "held_out": true,
           "context_tokens": 1122.5,
           "measured_speedup_e2e": 1.4054149998433412,
-          "predicted_speedup_e2e": 1.484455417126344,
+          "predicted_speedup_e2e": 1.4927934355349772,
           "measured_speedup_decode": 1.479638550700326,
-          "predicted_speedup_decode": 1.5869556683767663,
+          "predicted_speedup_decode": 1.5969851921531835,
           "wall_seconds_measured_ar": 2.0302026134999664,
-          "wall_seconds_predicted_ar": 1.9689574984442442,
+          "wall_seconds_predicted_ar": 1.9696818763572856,
           "wall_seconds_measured_spec": 1.4445573825000224,
-          "wall_seconds_predicted_spec": 1.3263837200687474,
+          "wall_seconds_predicted_spec": 1.319460435362515,
           "round_ms_measured": 29.236510829544603,
-          "round_ms_predicted": 29.074066154690534,
+          "round_ms_predicted": 28.902807382436286,
           "ar_latency_ms": 2030.2026134999664,
           "spec_latency_ms": 1444.5573825000224,
-          "error_e2e": 0.05623991297361508,
-          "error_decode": 0.0725292792794876
+          "error_e2e": 0.06217269326240005,
+          "error_decode": 0.07930763996201384
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2119,19 +2119,19 @@
           "held_out": true,
           "context_tokens": 1039.125,
           "measured_speedup_e2e": 1.18378230775038,
-          "predicted_speedup_e2e": 1.2505481077409561,
+          "predicted_speedup_e2e": 1.2524416007334853,
           "measured_speedup_decode": 1.2586721678602117,
-          "predicted_speedup_decode": 1.4394913518495485,
+          "predicted_speedup_decode": 1.4429981697244982,
           "wall_seconds_measured_ar": 2.5100746150000077,
-          "wall_seconds_predicted_ar": 2.4483086063435726,
+          "wall_seconds_predicted_ar": 2.4437808495908655,
           "wall_seconds_measured_spec": 2.1203853095000795,
-          "wall_seconds_predicted_spec": 1.957788421883507,
+          "wall_seconds_predicted_spec": 1.9512134123935831,
           "round_ms_measured": 35.72560158889044,
-          "round_ms_predicted": 34.66144018892817,
+          "round_ms_predicted": 34.49879657385471,
           "ar_latency_ms": 2510.0746150000077,
           "spec_latency_ms": 2120.3853095000795,
-          "error_e2e": 0.05640040364976873,
-          "error_decode": 0.14365868143150884
+          "error_e2e": 0.05799993168810169,
+          "error_decode": 0.1464448063371795
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2141,19 +2141,19 @@
           "held_out": true,
           "context_tokens": 1039.125,
           "measured_speedup_e2e": 0.9509544961510876,
-          "predicted_speedup_e2e": 0.9765712567962302,
+          "predicted_speedup_e2e": 0.9724923374145825,
           "measured_speedup_decode": 1.1734847317017332,
-          "predicted_speedup_decode": 1.147542822409357,
+          "predicted_speedup_decode": 1.1394579123344144,
           "wall_seconds_measured_ar": 4.469855271999961,
-          "wall_seconds_predicted_ar": 4.426625606101174,
+          "wall_seconds_predicted_ar": 4.407955372208907,
           "wall_seconds_measured_spec": 4.7003881784999635,
-          "wall_seconds_predicted_spec": 4.532823974999324,
+          "wall_seconds_predicted_spec": 4.532637639004609,
           "round_ms_measured": 50.429402011111,
-          "round_ms_predicted": 57.056179938693,
+          "round_ms_predicted": 57.051570613056995,
           "ar_latency_ms": 4469.855271999961,
           "spec_latency_ms": 4700.388178499963,
-          "error_e2e": 0.02693794576798836,
-          "error_decode": -0.022106729292298954
+          "error_e2e": 0.022648656008954715,
+          "error_decode": -0.02899638866027221
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2163,27 +2163,27 @@
           "held_out": true,
           "context_tokens": 1039.125,
           "measured_speedup_e2e": 0.8339616259188598,
-          "predicted_speedup_e2e": 0.883630792564844,
+          "predicted_speedup_e2e": 0.8780147384732012,
           "measured_speedup_decode": 1.0151723346392563,
-          "predicted_speedup_decode": 0.9845787566873896,
+          "predicted_speedup_decode": 0.9715542235717942,
           "wall_seconds_measured_ar": 7.0363561780000055,
-          "wall_seconds_predicted_ar": 7.0555094621385175,
+          "wall_seconds_predicted_ar": 7.0179825920601715,
           "wall_seconds_measured_spec": 8.437266127499981,
-          "wall_seconds_predicted_spec": 7.984680390844074,
+          "wall_seconds_predicted_spec": 7.993012286176304,
           "round_ms_measured": 74.0781688111118,
-          "round_ms_predicted": 87.37285906488479,
+          "round_ms_predicted": 87.5789621251654,
           "ar_latency_ms": 7036.3561780000055,
           "spec_latency_ms": 8437.266127499981,
-          "error_e2e": 0.05955809608296869,
-          "error_decode": -0.030136339326798267
+          "error_e2e": 0.0528239084212101,
+          "error_decode": -0.04296621330107642
         }
       ],
       "metrics_e2e": {
         "n": 8,
-        "mape": 0.037229782293571795,
-        "r2": 0.9733068575866558,
+        "mape": 0.03549787175217054,
+        "r2": 0.9730421999373268,
         "direction_error_rate": 0.0,
-        "mae_speedup": 0.041191582960680304,
+        "mae_speedup": 0.039415176711856126,
         "misfire": {
           "misfires": 0,
           "mean_extra_ms_per_request": 0.0,
@@ -2193,7 +2193,7 @@
         "lookup_same_budget": {
           "n": 8,
           "mape": 0.17590620550610755,
-          "r2": 0.42450866856961544,
+          "r2": 0.42450866856961533,
           "direction_error_rate": 0.375,
           "mae_speedup": 0.19103205304102314,
           "misfire": {
@@ -2206,10 +2206,10 @@
       },
       "metrics_decode": {
         "n": 8,
-        "mape": 0.05569405697296518,
-        "r2": 0.8513095602809164,
+        "mape": 0.06019005894036923,
+        "r2": 0.8362294858825495,
         "direction_error_rate": 0.125,
-        "mae_speedup": 0.07444765579882281,
+        "mae_speedup": 0.07948660508474684,
         "misfire": {
           "misfires": 0,
           "mean_extra_ms_per_request": 0.0,
@@ -2223,12 +2223,12 @@
           "diverse": 23.04435025061179
         },
         "predicted": {
-          "identical": 41.443715355197654,
-          "diverse": 28.17463229457152
+          "identical": 41.06063296176298,
+          "diverse": 27.63744355325154
         },
         "relative_errors": {
-          "identical": 0.18326886872512738,
-          "diverse": 0.22262645673090864
+          "identical": 0.17233139686906918,
+          "diverse": 0.1993153746011047
         }
       }
     },
@@ -2243,17 +2243,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 115.5,
           "measured_speedup_decode": 1.5835692456373613,
-          "predicted_speedup_decode": 1.5272401255978174,
+          "predicted_speedup_decode": 1.536883843185982,
           "measured_speedup_e2e": 1.5426667234569678,
-          "predicted_speedup_e2e": 1.5080253272752515,
+          "predicted_speedup_e2e": 1.5173377143508051,
           "mean_yield_measured": 1.8517034068136273,
           "mean_yield_predicted": 1.798780487804878,
           "round_ms_measured": 31.7027702895784,
-          "round_ms_predicted": 32.6739534298669,
+          "round_ms_predicted": 32.46521648037419,
           "ar_latency_ms": 3252.7792905625292,
           "spec_latency_ms": 2089.1777760624564,
-          "error_e2e": -0.022455528245328482,
-          "error_decode": -0.03557098636180722
+          "error_e2e": -0.016418976776398475,
+          "error_decode": -0.02948112473135922
         },
         {
           "model": "qwen2.5-3b-instruct",
@@ -2264,17 +2264,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 115.5,
           "measured_speedup_decode": 2.099709313867992,
-          "predicted_speedup_decode": 2.0786563129613356,
+          "predicted_speedup_decode": 2.088956020753975,
           "measured_speedup_e2e": 1.997080196750526,
-          "predicted_speedup_e2e": 2.02272383433064,
+          "predicted_speedup_e2e": 2.032454738662301,
           "mean_yield_measured": 3.1862068965517243,
           "mean_yield_predicted": 3.100609756097561,
           "round_ms_measured": 41.14126543620779,
-          "round_ms_predicted": 41.38045524901958,
+          "round_ms_predicted": 41.17171829952688,
           "ar_latency_ms": 3252.7792905625292,
           "spec_latency_ms": 1613.8085189375033,
-          "error_e2e": 0.012840564751400274,
-          "error_decode": -0.010026626432338537
+          "error_e2e": 0.017713130383713915,
+          "error_decode": -0.005121324672417438
         },
         {
           "model": "qwen2.5-3b-instruct",
@@ -2285,17 +2285,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 115.5,
           "measured_speedup_decode": 2.215870690322406,
-          "predicted_speedup_decode": 2.2611061636034346,
+          "predicted_speedup_decode": 2.270310984095589,
           "measured_speedup_e2e": 2.080472533418815,
-          "predicted_speedup_e2e": 2.1788182029132828,
+          "predicted_speedup_e2e": 2.1874086975209837,
           "mean_yield_measured": 4.125,
-          "mean_yield_predicted": 4.081584910644422,
+          "mean_yield_predicted": 4.0815849106444215,
           "round_ms_measured": 50.471055466519694,
-          "round_ms_predicted": 50.07704867532998,
+          "round_ms_predicted": 49.86831172583728,
           "ar_latency_ms": 3252.7792905625292,
           "spec_latency_ms": 1549.1216455625222,
-          "error_e2e": 0.047270832906819216,
-          "error_decode": 0.020414310942687086
+          "error_e2e": 0.051399940342611306,
+          "error_decode": 0.02456835320352635
         },
         {
           "model": "qwen2.5-3b-instruct",
@@ -2306,25 +2306,25 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 115.5,
           "measured_speedup_decode": 2.118439739769585,
-          "predicted_speedup_decode": 2.252572777421014,
+          "predicted_speedup_decode": 2.2597921039903492,
           "measured_speedup_e2e": 1.9673659278510962,
-          "predicted_speedup_e2e": 2.152364278475344,
+          "predicted_speedup_e2e": 2.159044102718151,
           "mean_yield_measured": 5.03542234332425,
           "mean_yield_predicted": 5.122642450064736,
           "round_ms_measured": 64.44402166212294,
-          "round_ms_predicted": 63.08789783216302,
+          "round_ms_predicted": 62.8791608826703,
           "ar_latency_ms": 3252.7792905625292,
           "spec_latency_ms": 1638.1828051874834,
-          "error_e2e": 0.09403352371071949,
-          "error_decode": 0.06331690023244096
+          "error_e2e": 0.09742883728621865,
+          "error_decode": 0.06672475103593856
         }
       ],
       "metrics_e2e": {
         "n": 4,
-        "mape": 0.04415011240356684,
-        "r2": 0.7373208144802993,
+        "mape": 0.04574022119723554,
+        "r2": 0.7125483946995654,
         "direction_error_rate": 0.0,
-        "mae_speedup": 0.08590726347013644,
+        "mae_speedup": 0.08982947249679024,
         "misfire": {
           "misfires": 0,
           "mean_extra_ms_per_request": 0.0,
@@ -2334,7 +2334,7 @@
         "lookup_same_budget": {
           "n": 4,
           "mape": 0.17753210719184098,
-          "r2": -1.7362000372174347,
+          "r2": -1.736200037217435,
           "direction_error_rate": 0.0,
           "mae_speedup": 0.3169288054158556,
           "misfire": {
@@ -2347,10 +2347,10 @@
       },
       "metrics_decode": {
         "n": 4,
-        "mape": 0.03233220599231848,
-        "r2": 0.9030200488630322,
+        "mape": 0.031473888410810405,
+        "r2": 0.8965205381873296,
         "direction_error_rate": 0.0,
-        "mae_speedup": 0.06418765796966441,
+        "mae_speedup": 0.06330783838983578,
         "misfire": {
           "misfires": 0,
           "mean_extra_ms_per_request": 0.0,
@@ -2372,10 +2372,10 @@
           "8": 1.9673659278510962
         },
         "predicted": {
-          "1": 1.5080253272752515,
-          "3": 2.02272383433064,
-          "5": 2.1788182029132828,
-          "8": 2.152364278475344
+          "1": 1.5173377143508051,
+          "3": 2.032454738662301,
+          "5": 2.1874086975209837,
+          "8": 2.159044102718151
         },
         "gamma_star_measured": 5,
         "gamma_star_predicted": 5,
@@ -2390,22 +2390,22 @@
           "gamma": 3,
           "prompt_tokens": 256.0,
           "speedup_by_length": {
-            "2": 0.6305762853473528,
-            "3": 0.8380857056887838,
-            "4": 1.0352581553369051,
-            "5": 1.205257076998427,
-            "6": 1.1018379931339628,
-            "8": 1.2427966130549724,
-            "12": 1.3363038102612046,
-            "16": 1.3901701266070703,
-            "32": 1.48199373944237,
-            "64": 1.5330111912206479,
-            "128": 1.5597816442758363,
-            "256": 1.5733818703724294
+            "2": 0.6333726563049211,
+            "3": 0.8420426451006477,
+            "4": 1.0403215637058971,
+            "5": 1.2113381058469355,
+            "6": 1.1079941745255446,
+            "8": 1.2500639871298718,
+            "12": 1.344669966050482,
+            "16": 1.3991947169384393,
+            "32": 1.492184181580332,
+            "64": 1.5438768666939224,
+            "128": 1.5710075438875075,
+            "256": 1.5847866626247047
           },
           "l_crit": 4,
-          "speedup_at_L5": 1.205257076998427,
-          "speedup_at_L8": 1.2427966130549724,
+          "speedup_at_L5": 1.2113381058469355,
+          "speedup_at_L8": 1.2500639871298718,
           "crosses_1_0_at_short_output": true,
           "validated_against_measurement": false
         },
@@ -2413,22 +2413,22 @@
           "gamma": 5,
           "prompt_tokens": 256.0,
           "speedup_by_length": {
-            "2": 0.6234934778197267,
-            "3": 0.8973436197747164,
-            "4": 1.1479000631899405,
-            "5": 1.3587211660568546,
-            "6": 1.541019648915886,
-            "8": 1.5653894751406159,
-            "12": 1.815438535852305,
-            "16": 1.8875449210652824,
-            "32": 2.066262126259145,
-            "64": 2.161229450109941,
-            "128": 2.2112269470458017,
-            "256": 2.2365708177805494
+            "2": 0.6253623877496122,
+            "3": 0.9001491809481407,
+            "4": 1.1515743541611503,
+            "5": 1.363159847157113,
+            "6": 1.5461408298573494,
+            "8": 1.5708945516718609,
+            "12": 1.8220720143610634,
+            "16": 1.8946275728424953,
+            "32": 2.074332431494056,
+            "64": 2.169856549877463,
+            "128": 2.2201520010515616,
+            "256": 2.2456445451231133
           },
           "l_crit": 4,
-          "speedup_at_L5": 1.3587211660568546,
-          "speedup_at_L8": 1.5653894751406159,
+          "speedup_at_L5": 1.363159847157113,
+          "speedup_at_L8": 1.5708945516718609,
           "crosses_1_0_at_short_output": true,
           "validated_against_measurement": false
         },
@@ -2436,7 +2436,7 @@
           "m1_l_crit": 4,
           "m2_l_crit": 4,
           "m2_extends_win_to_shorter_outputs": true,
-          "short_output_gain_m2_vs_m1": 0.15346408905842757,
+          "short_output_gain_m2_vs_m1": 0.15182174131017745,
           "nq_crossing_from_below_confirmed": false
         },
         "archive_direction_check": {
@@ -2461,17 +2461,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 63.5625,
           "measured_speedup_decode": 1.385194395151664,
-          "predicted_speedup_decode": 1.3350479242162965,
+          "predicted_speedup_decode": 1.3493410448240386,
           "measured_speedup_e2e": 1.3103209650877015,
-          "predicted_speedup_e2e": 1.2983099257134665,
+          "predicted_speedup_e2e": 1.311372440224577,
           "mean_yield_measured": 1.8225806451612903,
           "mean_yield_predicted": 1.798780487804878,
           "round_ms_measured": 18.657103967741666,
-          "round_ms_predicted": 19.306579389500214,
+          "round_ms_predicted": 19.097842440007504,
           "ar_latency_ms": 1023.2087465624886,
           "spec_latency_ms": 717.5496786250051,
-          "error_e2e": -0.00916648645199003,
-          "error_decode": -0.03620175703199924
+          "error_e2e": 0.0008024561652382189,
+          "error_decode": -0.025883262633112136
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2482,17 +2482,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 63.5625,
           "measured_speedup_decode": 1.5162324593379792,
-          "predicted_speedup_decode": 1.5126999085682789,
+          "predicted_speedup_decode": 1.5258305877985694,
           "measured_speedup_e2e": 1.4066587516189808,
-          "predicted_speedup_e2e": 1.448092588267268,
+          "predicted_speedup_e2e": 1.4598212545590672,
           "mean_yield_measured": 2.486552567237164,
           "mean_yield_predicted": 2.4969512195121952,
           "round_ms_measured": 23.254127990219693,
-          "round_ms_predicted": 23.652731429928416,
+          "round_ms_predicted": 23.443994480435705,
           "ar_latency_ms": 1023.2087465624886,
           "spec_latency_ms": 668.4068799999636,
-          "error_e2e": 0.029455499850691735,
-          "error_decode": -0.0023298213594785677
+          "error_e2e": 0.037793461192275224,
+          "error_decode": 0.00633024863798326
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2503,17 +2503,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 63.5625,
           "measured_speedup_decode": 1.489012174695195,
-          "predicted_speedup_decode": 1.5967454928570006,
+          "predicted_speedup_decode": 1.6055416429565181,
           "measured_speedup_e2e": 1.3478577722302645,
-          "predicted_speedup_e2e": 1.4959442466194264,
+          "predicted_speedup_e2e": 1.5036117148700465,
           "mean_yield_measured": 3.9115384615384614,
-          "mean_yield_predicted": 4.081584910644422,
+          "mean_yield_predicted": 4.0815849106444215,
           "round_ms_measured": 37.24925229230656,
-          "round_ms_predicted": 36.62833350982742,
+          "round_ms_predicted": 36.41959656033472,
           "ar_latency_ms": 1023.2087465624886,
           "spec_latency_ms": 697.5664693749764,
-          "error_e2e": 0.109868027205962,
-          "error_decode": 0.0723522077204366
+          "error_e2e": 0.11555666024172573,
+          "error_decode": 0.07825958057406557
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2524,17 +2524,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 63.5625,
           "measured_speedup_decode": 1.3392297927638555,
-          "predicted_speedup_decode": 1.4802610065477357,
+          "predicted_speedup_decode": 1.4861892652138897,
           "measured_speedup_e2e": 1.1890514419552642,
-          "predicted_speedup_e2e": 1.3706002950351472,
+          "predicted_speedup_e2e": 1.3757352827970768,
           "mean_yield_measured": 4.797169811320755,
           "mean_yield_predicted": 5.122642450064736,
           "round_ms_measured": 50.792336716977964,
-          "round_ms_predicted": 49.588362602407805,
+          "round_ms_predicted": 49.379625652915095,
           "ar_latency_ms": 1023.2087465624886,
           "spec_latency_ms": 790.7314639375045,
-          "error_e2e": 0.15268376680267592,
-          "error_decode": 0.10530770338735151
+          "error_e2e": 0.15700232492450583,
+          "error_decode": 0.10973432135701255
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2544,19 +2544,19 @@
           "held_out": true,
           "context_tokens": 1098.0,
           "measured_speedup_e2e": 1.7147788684559175,
-          "predicted_speedup_e2e": 1.6826285669442036,
+          "predicted_speedup_e2e": 1.6919890713809034,
           "measured_speedup_decode": 1.856701612243679,
-          "predicted_speedup_decode": 1.8288372298527125,
+          "predicted_speedup_decode": 1.840474597620615,
           "wall_seconds_measured_ar": 2.010420085499959,
-          "wall_seconds_predicted_ar": 1.9656163706718761,
+          "wall_seconds_predicted_ar": 1.9658363452646053,
           "wall_seconds_measured_spec": 1.1724077795000198,
-          "wall_seconds_predicted_spec": 1.1681819798421718,
+          "wall_seconds_predicted_spec": 1.1618493160007255,
           "round_ms_measured": 29.031006814286037,
-          "round_ms_predicted": 29.064988029690536,
+          "round_ms_predicted": 28.88465113243629,
           "ar_latency_ms": 2010.420085499959,
           "spec_latency_ms": 1172.4077795000198,
-          "error_e2e": -0.018748948977114432,
-          "error_decode": -0.015007463884999073
+          "error_e2e": -0.013290225051312499,
+          "error_decode": -0.00873969975361577
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2566,19 +2566,19 @@
           "held_out": true,
           "context_tokens": 1098.0,
           "measured_speedup_e2e": 1.3768611849252175,
-          "predicted_speedup_e2e": 1.3698277894266242,
+          "predicted_speedup_e2e": 1.3722811128873624,
           "measured_speedup_decode": 1.5589761043379857,
-          "predicted_speedup_decode": 1.658794791356978,
+          "predicted_speedup_decode": 1.6625564995249567,
           "wall_seconds_measured_ar": 2.499666943500074,
-          "wall_seconds_predicted_ar": 2.476788008545308,
+          "wall_seconds_predicted_ar": 2.4807450362164287,
           "wall_seconds_measured_spec": 1.8154821784999626,
-          "wall_seconds_predicted_spec": 1.8081017392573338,
+          "wall_seconds_predicted_spec": 1.8077528087497985,
           "round_ms_measured": 36.935744499999146,
-          "round_ms_predicted": 34.683255479106734,
+          "round_ms_predicted": 34.67331889528329,
           "ar_latency_ms": 2499.666943500074,
           "spec_latency_ms": 1815.4821784999626,
-          "error_e2e": -0.005108282211452764,
-          "error_decode": 0.06402836242405407
+          "error_e2e": -0.0033264588238819393,
+          "error_decode": 0.06644129752774885
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2588,19 +2588,19 @@
           "held_out": true,
           "context_tokens": 1098.0,
           "measured_speedup_e2e": 1.0169264620020397,
-          "predicted_speedup_e2e": 1.039375837793083,
+          "predicted_speedup_e2e": 1.038097648665156,
           "measured_speedup_decode": 1.3261457926035454,
-          "predicted_speedup_decode": 1.3225041249373464,
+          "predicted_speedup_decode": 1.3165495195609938,
           "wall_seconds_measured_ar": 4.5716140919999475,
-          "wall_seconds_predicted_ar": 4.536906878726473,
+          "wall_seconds_predicted_ar": 4.555812118711159,
           "wall_seconds_measured_spec": 4.4955208295000375,
-          "wall_seconds_predicted_spec": 4.365030159215296,
+          "wall_seconds_predicted_spec": 4.388616162043403,
           "round_ms_measured": 57.57024701428496,
-          "round_ms_predicted": 57.077995228871565,
+          "round_ms_predicted": 57.749659898771284,
           "ar_latency_ms": 4571.614091999947,
           "spec_latency_ms": 4495.5208295000375,
-          "error_e2e": 0.022075712089197674,
-          "error_decode": -0.002746053779690061
+          "error_e2e": 0.0208187980686787,
+          "error_decode": -0.007236212712111945
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2610,19 +2610,19 @@
           "held_out": true,
           "context_tokens": 1098.0,
           "measured_speedup_e2e": 0.8870261861974784,
-          "predicted_speedup_e2e": 0.9338336325168645,
+          "predicted_speedup_e2e": 0.9321778616237641,
           "measured_speedup_decode": 1.2543034340307078,
-          "predicted_speedup_decode": 1.134718713626303,
+          "predicted_speedup_decode": 1.1271318499572445,
           "wall_seconds_measured_ar": 7.301931811500026,
-          "wall_seconds_predicted_ar": 7.274859895328568,
+          "wall_seconds_predicted_ar": 7.3136960850646755,
           "wall_seconds_measured_spec": 8.231923617500058,
-          "wall_seconds_predicted_spec": 7.7903168637452005,
+          "wall_seconds_predicted_spec": 7.845816111020831,
           "round_ms_measured": 79.22253178571574,
-          "round_ms_predicted": 87.39467435506336,
+          "round_ms_predicted": 88.97514069659397,
           "ar_latency_ms": 7301.931811500026,
           "spec_latency_ms": 8231.923617500059,
-          "error_e2e": 0.05276895659646885,
-          "error_decode": -0.09533954636488462
+          "error_e2e": 0.050902302692824586,
+          "error_decode": -0.10138821326893532
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2632,19 +2632,19 @@
           "held_out": true,
           "context_tokens": 1122.5,
           "measured_speedup_e2e": 1.4054149998433412,
-          "predicted_speedup_e2e": 1.484455417126344,
+          "predicted_speedup_e2e": 1.4927934355349772,
           "measured_speedup_decode": 1.479638550700326,
-          "predicted_speedup_decode": 1.5869556683767663,
+          "predicted_speedup_decode": 1.5969851921531835,
           "wall_seconds_measured_ar": 2.0302026134999664,
-          "wall_seconds_predicted_ar": 1.9689574984442442,
+          "wall_seconds_predicted_ar": 1.9696818763572856,
           "wall_seconds_measured_spec": 1.4445573825000224,
-          "wall_seconds_predicted_spec": 1.3263837200687474,
+          "wall_seconds_predicted_spec": 1.319460435362515,
           "round_ms_measured": 29.236510829544603,
-          "round_ms_predicted": 29.074066154690534,
+          "round_ms_predicted": 28.902807382436286,
           "ar_latency_ms": 2030.2026134999664,
           "spec_latency_ms": 1444.5573825000224,
-          "error_e2e": 0.05623991297361508,
-          "error_decode": 0.0725292792794876
+          "error_e2e": 0.06217269326240005,
+          "error_decode": 0.07930763996201384
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2654,19 +2654,19 @@
           "held_out": true,
           "context_tokens": 1039.125,
           "measured_speedup_e2e": 1.18378230775038,
-          "predicted_speedup_e2e": 1.2505481077409561,
+          "predicted_speedup_e2e": 1.2524416007334853,
           "measured_speedup_decode": 1.2586721678602117,
-          "predicted_speedup_decode": 1.4394913518495485,
+          "predicted_speedup_decode": 1.4429981697244982,
           "wall_seconds_measured_ar": 2.5100746150000077,
-          "wall_seconds_predicted_ar": 2.4483086063435726,
+          "wall_seconds_predicted_ar": 2.4437808495908655,
           "wall_seconds_measured_spec": 2.1203853095000795,
-          "wall_seconds_predicted_spec": 1.957788421883507,
+          "wall_seconds_predicted_spec": 1.9512134123935831,
           "round_ms_measured": 35.72560158889044,
-          "round_ms_predicted": 34.66144018892817,
+          "round_ms_predicted": 34.49879657385471,
           "ar_latency_ms": 2510.0746150000077,
           "spec_latency_ms": 2120.3853095000795,
-          "error_e2e": 0.05640040364976873,
-          "error_decode": 0.14365868143150884
+          "error_e2e": 0.05799993168810169,
+          "error_decode": 0.1464448063371795
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2676,19 +2676,19 @@
           "held_out": true,
           "context_tokens": 1039.125,
           "measured_speedup_e2e": 0.9509544961510876,
-          "predicted_speedup_e2e": 0.9765712567962302,
+          "predicted_speedup_e2e": 0.9724923374145825,
           "measured_speedup_decode": 1.1734847317017332,
-          "predicted_speedup_decode": 1.147542822409357,
+          "predicted_speedup_decode": 1.1394579123344144,
           "wall_seconds_measured_ar": 4.469855271999961,
-          "wall_seconds_predicted_ar": 4.426625606101174,
+          "wall_seconds_predicted_ar": 4.407955372208907,
           "wall_seconds_measured_spec": 4.7003881784999635,
-          "wall_seconds_predicted_spec": 4.532823974999324,
+          "wall_seconds_predicted_spec": 4.532637639004609,
           "round_ms_measured": 50.429402011111,
-          "round_ms_predicted": 57.056179938693,
+          "round_ms_predicted": 57.051570613056995,
           "ar_latency_ms": 4469.855271999961,
           "spec_latency_ms": 4700.388178499963,
-          "error_e2e": 0.02693794576798836,
-          "error_decode": -0.022106729292298954
+          "error_e2e": 0.022648656008954715,
+          "error_decode": -0.02899638866027221
         },
         {
           "model": "qwen2.5-1.5b-instruct",
@@ -2698,19 +2698,19 @@
           "held_out": true,
           "context_tokens": 1039.125,
           "measured_speedup_e2e": 0.8339616259188598,
-          "predicted_speedup_e2e": 0.883630792564844,
+          "predicted_speedup_e2e": 0.8780147384732012,
           "measured_speedup_decode": 1.0151723346392563,
-          "predicted_speedup_decode": 0.9845787566873896,
+          "predicted_speedup_decode": 0.9715542235717942,
           "wall_seconds_measured_ar": 7.0363561780000055,
-          "wall_seconds_predicted_ar": 7.0555094621385175,
+          "wall_seconds_predicted_ar": 7.0179825920601715,
           "wall_seconds_measured_spec": 8.437266127499981,
-          "wall_seconds_predicted_spec": 7.984680390844074,
+          "wall_seconds_predicted_spec": 7.993012286176304,
           "round_ms_measured": 74.0781688111118,
-          "round_ms_predicted": 87.37285906488479,
+          "round_ms_predicted": 87.5789621251654,
           "ar_latency_ms": 7036.3561780000055,
           "spec_latency_ms": 8437.266127499981,
-          "error_e2e": 0.05955809608296869,
-          "error_decode": -0.030136339326798267
+          "error_e2e": 0.0528239084212101,
+          "error_decode": -0.04296621330107642
         },
         {
           "model": "qwen2.5-3b-instruct",
@@ -2721,17 +2721,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 115.5,
           "measured_speedup_decode": 1.5835692456373613,
-          "predicted_speedup_decode": 1.5272401255978174,
+          "predicted_speedup_decode": 1.536883843185982,
           "measured_speedup_e2e": 1.5426667234569678,
-          "predicted_speedup_e2e": 1.5080253272752515,
+          "predicted_speedup_e2e": 1.5173377143508051,
           "mean_yield_measured": 1.8517034068136273,
           "mean_yield_predicted": 1.798780487804878,
           "round_ms_measured": 31.7027702895784,
-          "round_ms_predicted": 32.6739534298669,
+          "round_ms_predicted": 32.46521648037419,
           "ar_latency_ms": 3252.7792905625292,
           "spec_latency_ms": 2089.1777760624564,
-          "error_e2e": -0.022455528245328482,
-          "error_decode": -0.03557098636180722
+          "error_e2e": -0.016418976776398475,
+          "error_decode": -0.02948112473135922
         },
         {
           "model": "qwen2.5-3b-instruct",
@@ -2742,17 +2742,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 115.5,
           "measured_speedup_decode": 2.099709313867992,
-          "predicted_speedup_decode": 2.0786563129613356,
+          "predicted_speedup_decode": 2.088956020753975,
           "measured_speedup_e2e": 1.997080196750526,
-          "predicted_speedup_e2e": 2.02272383433064,
+          "predicted_speedup_e2e": 2.032454738662301,
           "mean_yield_measured": 3.1862068965517243,
           "mean_yield_predicted": 3.100609756097561,
           "round_ms_measured": 41.14126543620779,
-          "round_ms_predicted": 41.38045524901958,
+          "round_ms_predicted": 41.17171829952688,
           "ar_latency_ms": 3252.7792905625292,
           "spec_latency_ms": 1613.8085189375033,
-          "error_e2e": 0.012840564751400274,
-          "error_decode": -0.010026626432338537
+          "error_e2e": 0.017713130383713915,
+          "error_decode": -0.005121324672417438
         },
         {
           "model": "qwen2.5-3b-instruct",
@@ -2763,17 +2763,17 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 115.5,
           "measured_speedup_decode": 2.215870690322406,
-          "predicted_speedup_decode": 2.2611061636034346,
+          "predicted_speedup_decode": 2.270310984095589,
           "measured_speedup_e2e": 2.080472533418815,
-          "predicted_speedup_e2e": 2.1788182029132828,
+          "predicted_speedup_e2e": 2.1874086975209837,
           "mean_yield_measured": 4.125,
-          "mean_yield_predicted": 4.081584910644422,
+          "mean_yield_predicted": 4.0815849106444215,
           "round_ms_measured": 50.471055466519694,
-          "round_ms_predicted": 50.07704867532998,
+          "round_ms_predicted": 49.86831172583728,
           "ar_latency_ms": 3252.7792905625292,
           "spec_latency_ms": 1549.1216455625222,
-          "error_e2e": 0.047270832906819216,
-          "error_decode": 0.020414310942687086
+          "error_e2e": 0.051399940342611306,
+          "error_decode": 0.02456835320352635
         },
         {
           "model": "qwen2.5-3b-instruct",
@@ -2784,25 +2784,25 @@
           "mean_prompt_tokens": 547.9375,
           "mean_output_tokens": 115.5,
           "measured_speedup_decode": 2.118439739769585,
-          "predicted_speedup_decode": 2.252572777421014,
+          "predicted_speedup_decode": 2.2597921039903492,
           "measured_speedup_e2e": 1.9673659278510962,
-          "predicted_speedup_e2e": 2.152364278475344,
+          "predicted_speedup_e2e": 2.159044102718151,
           "mean_yield_measured": 5.03542234332425,
           "mean_yield_predicted": 5.122642450064736,
           "round_ms_measured": 64.44402166212294,
-          "round_ms_predicted": 63.08789783216302,
+          "round_ms_predicted": 62.8791608826703,
           "ar_latency_ms": 3252.7792905625292,
           "spec_latency_ms": 1638.1828051874834,
-          "error_e2e": 0.09403352371071949,
-          "error_decode": 0.06331690023244096
+          "error_e2e": 0.09742883728621865,
+          "error_decode": 0.06672475103593856
         }
       ],
       "metrics_e2e": {
         "n": 16,
-        "mape": 0.048475780517135074,
-        "r2": 0.9476233062976324,
+        "mape": 0.04863117258312823,
+        "r2": 0.943403743144853,
         "direction_error_rate": 0.0,
-        "mae_speedup": 0.0660151200660972,
+        "mae_speedup": 0.0669556915775354,
         "misfire": {
           "misfires": 0,
           "mean_extra_ms_per_request": 0.0,
@@ -2811,10 +2811,10 @@
         },
         "lookup_same_budget": {
           "n": 16,
-          "mape": 0.21386440448522945,
+          "mape": 0.21386440448522942,
           "r2": 0.29826586909352404,
           "direction_error_rate": 0.1875,
-          "mae_speedup": 0.2801621753180488,
+          "mae_speedup": 0.2801621753180489,
           "misfire": {
             "misfires": 3,
             "mean_extra_ms_per_request": 160.08966637500066,
@@ -2825,10 +2825,10 @@
       },
       "metrics_decode": {
         "n": 16,
-        "mape": 0.04944204807826631,
-        "r2": 0.9321451663458212,
+        "mape": 0.05172646489802306,
+        "r2": 0.9261786267105028,
         "direction_error_rate": 0.0625,
-        "mae_speedup": 0.07217346449499963,
+        "mae_speedup": 0.07487903835855568,
         "misfire": {
           "misfires": 0,
           "mean_extra_ms_per_request": 0.0,
@@ -2847,23 +2847,23 @@
       "(4, 1, 3)": 1.1150477318393284
     },
     "gamma_m1": {
-      "analytic_mape": 0.0752934450778299,
+      "analytic_mape": 0.07778872563093628,
       "lookup_mape": 0.32611309973686164
     },
     "batch_m1": {
-      "analytic_mape": 0.037229782293571795,
+      "analytic_mape": 0.03549787175217054,
       "lookup_mape": 0.17590620550610755
     },
     "m2_zero_shot": {
-      "analytic_mape": 0.04415011240356684,
+      "analytic_mape": 0.04574022119723554,
       "lookup_mape": 0.17753210719184098
     },
     "pooled": {
       "n": 16,
-      "mape": 0.048475780517135074,
-      "r2": 0.9476233062976324,
+      "mape": 0.04863117258312823,
+      "r2": 0.943403743144853,
       "direction_error_rate": 0.0,
-      "mae_speedup": 0.0660151200660972,
+      "mae_speedup": 0.0669556915775354,
       "misfire": {
         "misfires": 0,
         "mean_extra_ms_per_request": 0.0,
@@ -2873,10 +2873,10 @@
     },
     "pooled_lookup": {
       "n": 16,
-      "mape": 0.21386440448522945,
+      "mape": 0.21386440448522942,
       "r2": 0.29826586909352404,
       "direction_error_rate": 0.1875,
-      "mae_speedup": 0.2801621753180488,
+      "mae_speedup": 0.2801621753180489,
       "misfire": {
         "misfires": 3,
         "mean_extra_ms_per_request": 160.08966637500066,
@@ -2904,15 +2904,15 @@
       {
         "check": "gamma_holdout_mape_e2e",
         "observations": {
-          "gamma_m1": 0.0752934450778299,
-          "m2_zero_shot": 0.04415011240356684
+          "gamma_m1": 0.07778872563093628,
+          "m2_zero_shot": 0.04574022119723554
         },
         "criterion": "<= 12% on both models",
         "passed": true
       },
       {
         "check": "batch_holdout_mape_e2e",
-        "observations": 0.037229782293571795,
+        "observations": 0.03549787175217054,
         "criterion": "<= 10%",
         "passed": true
       },
@@ -2925,8 +2925,8 @@
       {
         "check": "b_crit_relative_error",
         "observations": {
-          "identical": 0.18326886872512738,
-          "diverse": 0.22262645673090864
+          "identical": 0.17233139686906918,
+          "diverse": 0.1993153746011047
         },
         "criterion": "<= 25% for both prompt mixes",
         "passed": true
@@ -2959,7 +2959,7 @@
       {
         "check": "beats_same_budget_lookup",
         "observations": {
-          "analytic_over_lookup_mape_ratio": 0.2486880435427845,
+          "analytic_over_lookup_mape_ratio": 0.2576447827986895,
           "analytic_direction_error": 0.0,
           "lookup_direction_error": 0.1875
         },
@@ -2973,6 +2973,1228 @@
       "NQ-Open short-output crossover: natural development rows do not identify a fixed-length threshold; the model first predicts a win at L=4 (M1 L_crit=4, M2 L_crit=4), so the 'M2 crosses 1.0x first' hypothesis is neither confirmed nor refuted -- Stage 2 must measure it."
     ],
     "rationale": "Stage 2-3 proceed only if every held-out error gate passes; a NO-GO means the analytic model must not replace the simple lookup baseline in the online controller."
+  },
+  "kv_context_convention": {
+    "convention": "sum_i t_i + B*k",
+    "interfaces": [
+      "code/roofline_model.py::OperatorRoofline.t_attn (SeqContext)",
+      "code/roofline_model.py::coerce_context (bare t == per-sequence t)",
+      "code/calibrate_stage1.py::HardwareProfile.t_attn",
+      "code/calibrate_stage1.py::Condition.kv_context",
+      "code/calibrate_stage1.py::Calibration.context_for",
+      "code/calibrate_stage1.py::_operator_round_seconds",
+      "code/calibrate_stage1.py::fit_calibration (AR and spec residuals)"
+    ],
+    "rejected_by_type": "a bare number is a per-*sequence* context; a per-request mean must go through SeqContext.from_mean so the B multiplier is explicit",
+    "cases": [
+      {
+        "case": "identical prompts, B=16, t=1024, k=1",
+        "batch": 16,
+        "per_sequence_context": 1024.0,
+        "sum_i_t_i": 16384.0,
+        "kv_tokens_old_t_plus_Bk": 1040.0,
+        "kv_tokens_sum_i_t_i_plus_Bk": 16400.0,
+        "tokens_under_counted": 15360.0,
+        "factor": 15.76923076923077,
+        "seconds_old": 0.00016859375,
+        "seconds_new": 0.00265859375
+      },
+      {
+        "case": "heterogeneous batch: distinct t_i",
+        "batch": 4,
+        "per_sequence_context": null,
+        "t_i": [
+          16.0,
+          64.0,
+          512.0,
+          2048.0
+        ],
+        "sum_i_t_i": 2640.0,
+        "sum_i_t_i_over_B_times_mean": 1.0,
+        "seconds_new": 0.00042861718749999996,
+        "seconds_if_B_times_mean": 0.00042861718749999996,
+        "note": "for a uniform batch sum_i t_i == B * mean; the heterogeneous form is the one that must not be written as t + B*k"
+      },
+      {
+        "case": "B=1: per-sequence and batch sums coincide",
+        "batch": 1,
+        "per_sequence_context": 1024.0,
+        "sum_i_t_i": 1024.0,
+        "seconds_old": 0.000166162109375,
+        "seconds_new": 0.000166162109375,
+        "note": "identical to the old expression, which is why the bug survived the B=1 sweeps and only surfaced on the batch axis"
+      },
+      {
+        "case": "draft step incremental context growth (gamma=3, B=1)",
+        "batch": 1,
+        "per_sequence_context": 1024.0,
+        "draft_context_tokens": [
+          1024.0,
+          1025.0,
+          1026.0
+        ],
+        "draft_attn_seconds": [
+          0.000166162109375,
+          0.00016632421875,
+          0.000166486328125
+        ],
+        "verify_context_tokens": 1024.0,
+        "verify_k": 4,
+        "verify_attn_seconds": 0.0001666484375,
+        "note": "serial draft steps see j extra committed tokens each; the verify step sees the whole gamma+1 block"
+      }
+    ],
+    "tau_step_sensitivity": {
+      "description": "tau_step(B) = tau0 + tau_seq*B refitted on the same AR calibration rows, old ``t + B*k`` attention vs ``sum_i t_i + B*k``",
+      "rows": [
+        [
+          "vllm_cuda_graph-g0",
+          1,
+          582.46875
+        ],
+        [
+          "batch-identical-B1-g0",
+          1,
+          1098.0
+        ],
+        [
+          "batch-identical-B4-g0",
+          4,
+          1098.0
+        ],
+        [
+          "batch-identical-B16-g0",
+          16,
+          1098.0
+        ],
+        [
+          "batch-diverse-B1-g0",
+          1,
+          1098.0
+        ],
+        [
+          "batch-diverse-B4-g0",
+          4,
+          1075.0
+        ],
+        [
+          "batch-diverse-B16-g0",
+          16,
+          1039.125
+        ]
+      ],
+      "old": {
+        "tau0_ms": 0.7135693319979314,
+        "tau_seq_ms_per_seq": 0.2013709018305407
+      },
+      "new": {
+        "tau0_ms": 0.8834889708917524,
+        "tau_seq_ms_per_seq": 0.02827907721228792
+      },
+      "issue_18_reference": {
+        "old_per_sequence_ms": 0.20137,
+        "new_per_sequence_ms": 0.02828,
+        "pooled_mape_old": 0.04848,
+        "pooled_mape_new": 0.04863
+      },
+      "note": "the per-sequence overhead drops by ~7x because the batch rows' KV term is no longer under-counted; the pooled MAPE barely moves, which is why the defect was invisible in the fit error"
+    }
+  },
+  "f_eff_aggregation": {
+    "profiled_quantities": {
+      "aggregate_F_eff_tflops": "sum(qkv,o,gate_up,down,lm_head) FLOPs / sum(seconds): the profiled quantity, i.e. one full block pass + one lm_head",
+      "block_F_eff_tflops": "sum(qkv,o,gate_up,down) FLOPs / sum(seconds): the efficiency the calibrated cost model applies to every transformer block",
+      "applied_by_cost_model": "block_F_eff is the correct denominator for T_linear when lm_head is timed separately; aggregate_F_eff is what validate_payload checks"
+    },
+    "models": {
+      "qwen2.5-1.5b-instruct": {
+        "M1_block_F_eff_tflops": 0.315,
+        "M1_aggregate_F_eff_tflops": 0.249,
+        "M1_lm_head_share_of_aggregate_time": 0.8679175475956246,
+        "profiled_curve_used_by_model": 0.249,
+        "block_over_aggregate_seconds": 0.1321
+      },
+      "qwen2.5-3b-instruct": {
+        "M1_block_F_eff_tflops": 0.27,
+        "M1_aggregate_F_eff_tflops": 0.243,
+        "M1_lm_head_share_of_aggregate_time": 0.8216954912424687,
+        "profiled_curve_used_by_model": 0.243,
+        "block_over_aggregate_seconds": 0.1783
+      },
+      "qwen2.5-7b-instruct": {
+        "M1_block_F_eff_tflops": 0.266,
+        "M1_aggregate_F_eff_tflops": 0.261,
+        "M1_lm_head_share_of_aggregate_time": 0.7060307240062763,
+        "profiled_curve_used_by_model": 0.261,
+        "block_over_aggregate_seconds": 0.294
+      },
+      "llama-3.2-3b-instruct": {
+        "M1_block_F_eff_tflops": 0.286,
+        "M1_aggregate_F_eff_tflops": 0.262,
+        "M1_lm_head_share_of_aggregate_time": 0.8133646876154708,
+        "profiled_curve_used_by_model": 0.262,
+        "block_over_aggregate_seconds": 0.1866
+      }
+    },
+    "default_model_impact": {
+      "model": "qwen2.5-1.5b-instruct",
+      "tokens": 1.0,
+      "block_only_F_eff_tflops": 0.315,
+      "aggregate_F_eff_tflops": 0.249,
+      "block_compute_seconds": 0.008318702933333333,
+      "aggregate_compute_seconds": 0.010523660337349397,
+      "aggregate_over_block_efficiency": 0.7904761904761904,
+      "over_charge_factor": 1.2650602409638554,
+      "note": "the cost model already avoids this over-charge by timing lm_head separately; the residual gap is that the *clamped* F_eff at M<1 extrapolates the aggregate curve"
+    },
+    "models_audited": [
+      "llama-3.2-3b-instruct",
+      "qwen2.5-1.5b-instruct",
+      "qwen2.5-3b-instruct",
+      "qwen2.5-7b-instruct"
+    ],
+    "note": "The two differ because lm_head is a single tall-skinny GEMM whose serial seconds dominate the aggregate at small M; using the aggregate for the blocks would make the whole depth, not just the head, pay the head's inefficiency."
+  },
+  "tau_step_counting": {
+    "equation_3": "T_step = T_linear + T_attn + T_head + tau_step(B): one step",
+    "equation_5": "T_round = sum_{j<gamma} T_draft_j + T_verify + tau_step(B) + tau_round,seq * B + tau_launch",
+    "code": "Calibration.round_seconds = _operator_round_seconds(...) + tau_step(B) + tau_round_per_seq*B + tau_launch",
+    "engine_steps_per_round": 4,
+    "tau_step_per_engine_step_ms": 0.9117680481040404,
+    "tau_step_charged_per_round_ms": 0.9117680481040404,
+    "tau_surcharge_charged_per_round_ms": 0.5248949484831202,
+    "round_overhead_total_ms": 1.4366629965871618,
+    "implicit_tau_per_engine_step_ms": 0.35916574914679045,
+    "ar_overhead_total_ms": 0.9117680481040401,
+    "counting_matches_equation_3": true,
+    "counting_note": "one tau_step is charged per *round*, not per engine step, because the serial draft steps share one scheduler pass in vLLM; the difference (gamma extra tau_step) is absorbed into tau_round,seq, which is fitted from the same rows and therefore cannot be separated from it.  Reading equation (5) as gamma+1 tau_step costs would double-count.",
+    "identifiability_warning": "tau0, tau_seq, tau_round_seq and tau_launch are collinear on the calibration grid; only their combination is identified, which is why they are reported together"
+  },
+  "revised_model_refit": {
+    "status": "parallel refit; frozen predictions untouched",
+    "frozen_source": "results/v2_paper/stage1_l4_calibration.json",
+    "frozen_snapshot": {
+      "path": "results/v2_paper/frozen_model_snapshot.json",
+      "source_commit": "f957c89",
+      "kv_convention": "t + B*k  (per-request mean treated as a per-sequence length)"
+    },
+    "budget": {
+      "conditions": 14,
+      "gammas": [
+        0,
+        3
+      ],
+      "batches": [
+        1,
+        4,
+        16
+      ],
+      "identical_for_both_models": true
+    },
+    "parameters": {
+      "frozen": {
+        "tau_step_base_ms": 0.7135693319979308,
+        "tau_step_per_seq_ms": 0.2013709018305407,
+        "tau_round_per_seq_ms": 0.722089712251402,
+        "prefill_rate_ar_tok_s": 17273.44365946149,
+        "prefill_rate_spec_tok_s": 14016.21701867889,
+        "survival_curve": [
+          0.7987804878048781,
+          0.698170731707317,
+          0.6036585365853658
+        ],
+        "survival_tail_ratio": 0.8693245601268231,
+        "mu_by_batch_kind": {
+          "identical": 3.657142857142857,
+          "diverse": 3.173574034952948
+        }
+      },
+      "revised": {
+        "tau_step_base_ms": 0.8834889708917525,
+        "tau_step_per_seq_ms": 0.028279077212287933,
+        "tau_round_per_seq_ms": 0.5165249484831202,
+        "prefill_rate_ar_tok_s": 17273.44365946149,
+        "prefill_rate_spec_tok_s": 14016.21701867889,
+        "survival_curve": [
+          0.7987804878048781,
+          0.698170731707317,
+          0.6036585365853658
+        ],
+        "survival_tail_ratio": 0.8693245601268231,
+        "mu_by_batch_kind": {
+          "identical": 3.657142857142857,
+          "diverse": 3.173574034952948
+        }
+      }
+    },
+    "per_axis": {
+      "frozen": {
+        "gamma_m1": {
+          "n": 4,
+          "mape_e2e": 0.0752934450778299,
+          "mape_decode": 0.054047872374816446,
+          "r2_e2e": -1.2381043064198196,
+          "direction_error_rate": 0.0,
+          "sign_error_count": 0,
+          "sign_errors": 0
+        },
+        "batch_m1": {
+          "n": 8,
+          "mape_e2e": 0.037229782293571795,
+          "mape_decode": 0.05569405697296518,
+          "r2_e2e": 0.9733068575866558,
+          "direction_error_rate": 0.0,
+          "sign_error_count": 0,
+          "sign_errors": 0
+        },
+        "m2_zero_shot": {
+          "n": 4,
+          "mape_e2e": 0.04415011240356684,
+          "mape_decode": 0.03233220599231848,
+          "r2_e2e": 0.7373208144802993,
+          "direction_error_rate": 0.0,
+          "sign_error_count": 0,
+          "sign_errors": 0
+        },
+        "pooled": {
+          "n": 16,
+          "mape_e2e": 0.048475780517135074,
+          "mape_decode": 0.04944204807826631,
+          "r2_e2e": 0.9476233062976324,
+          "direction_error_rate": 0.0,
+          "sign_error_count": 0,
+          "sign_errors": 0
+        }
+      },
+      "revised": {
+        "gamma_m1": {
+          "n": 4,
+          "mape_e2e": 0.07778872563093628,
+          "mape_decode": 0.055051853300543366,
+          "r2_e2e": -1.4426623110659982,
+          "direction_error_rate": 0.0,
+          "sign_errors": 0
+        },
+        "batch_m1": {
+          "n": 8,
+          "mape_e2e": 0.03549787175217054,
+          "mape_decode": 0.06019005894036923,
+          "r2_e2e": 0.9730421999373268,
+          "direction_error_rate": 0.0,
+          "sign_errors": 0
+        },
+        "m2_zero_shot": {
+          "n": 4,
+          "mape_e2e": 0.04574022119723554,
+          "mape_decode": 0.031473888410810405,
+          "r2_e2e": 0.7125483946995654,
+          "direction_error_rate": 0.0,
+          "sign_errors": 0
+        },
+        "pooled": {
+          "n": 16,
+          "mape_e2e": 0.04863117258312823,
+          "mape_decode": 0.05172646489802306,
+          "r2_e2e": 0.943403743144853,
+          "direction_error_rate": 0.0,
+          "sign_errors": 0
+        }
+      },
+      "delta_revised_minus_frozen": {
+        "gamma_m1": {
+          "mape_e2e": 0.0024952805531063826,
+          "mape_decode": 0.0010039809257269203,
+          "direction_error_rate": 0.0,
+          "sign_errors": 0
+        },
+        "batch_m1": {
+          "mape_e2e": -0.0017319105414012534,
+          "mape_decode": 0.004496001967404052,
+          "direction_error_rate": 0.0,
+          "sign_errors": 0
+        },
+        "m2_zero_shot": {
+          "mape_e2e": 0.0015901087936687,
+          "mape_decode": -0.0008583175815080751,
+          "direction_error_rate": 0.0,
+          "sign_errors": 0
+        },
+        "pooled": {
+          "mape_e2e": 0.00015539206599315264,
+          "mape_decode": 0.002284416819756746,
+          "direction_error_rate": 0.0,
+          "sign_errors": 0
+        }
+      }
+    },
+    "sign_errors": {
+      "frozen": {
+        "gamma_m1": [],
+        "batch_m1": [],
+        "m2_zero_shot": [],
+        "pooled": []
+      },
+      "revised": {
+        "gamma_m1": [],
+        "batch_m1": [],
+        "m2_zero_shot": [],
+        "pooled": []
+      }
+    },
+    "b_crit": {
+      "frozen": {
+        "measured": {
+          "identical": 35.02476609551113,
+          "diverse": 23.04435025061179
+        },
+        "predicted": {
+          "identical": 41.443715355197654,
+          "diverse": 28.17463229457152
+        },
+        "relative_errors": {
+          "identical": 0.18326886872512738,
+          "diverse": 0.22262645673090864
+        }
+      },
+      "revised": {
+        "measured": {
+          "identical": 35.02476609551113,
+          "diverse": 23.04435025061179
+        },
+        "predicted": {
+          "identical": 41.06063296176298,
+          "diverse": 27.63744355325154
+        },
+        "relative_errors": {
+          "identical": 0.17233139686906918,
+          "diverse": 0.1993153746011047
+        }
+      },
+      "measured_reference": {
+        "identical": 35.02476609551113,
+        "diverse": 23.04435025061179
+      },
+      "note": "measured B_crit is shared; only the prediction moves"
+    },
+    "interpretation": "`revised` changes exactly two things: the attention term now uses sum_i t_i (Issue #18) and the survival curve is refit from the same rounds under the same single-moment-plus-empirical-prefix rule. Everything else -- profile, budget, held-out rows, metric code -- is shared, so any per-axis delta is attributable to the convention."
+  },
+  "round_reconciliation": {
+    "gamma": 3,
+    "source": "results/v2_paper/stage1_l4_results.json :: vllm.engine_axis_m1",
+    "blocks": [
+      {
+        "engine": "vllm_cuda_graph",
+        "task": "gsm8k",
+        "n_requests": 8,
+        "gamma": 3,
+        "rounds": 298,
+        "prefill_first_emission": 8,
+        "full_rounds": 252,
+        "tail_rounds": 8,
+        "full_round_acceptances": 665,
+        "tail_round_acceptances": 7,
+        "round_acceptances_total": 672,
+        "engine_accepted_counter": 685,
+        "engine_drafted_counter": 870,
+        "counter_minus_round_acceptances": 13,
+        "emitted_total": 970,
+        "sum_of_round_increments": 970,
+        "goodput_tokens": 957,
+        "accepted_counted_twice_in_a_round": -290,
+        "unexplained": 0,
+        "unexplained_status": "zero: the increments reconstruct the emitted count exactly",
+        "verification_acceptance_rate": 0.7873563218390804,
+        "emitted_tokens_per_round": 3.2550335570469797,
+        "per_request_emitted": {
+          "gsm8k-132": 138,
+          "gsm8k-201": 128,
+          "gsm8k-300": 73,
+          "gsm8k-362": 50,
+          "gsm8k-629": 150,
+          "gsm8k-696": 160,
+          "gsm8k-731": 149,
+          "gsm8k-1212": 122
+        },
+        "per_request_rounds": {
+          "gsm8k-132": 38,
+          "gsm8k-201": 43,
+          "gsm8k-300": 25,
+          "gsm8k-362": 19,
+          "gsm8k-629": 46,
+          "gsm8k-696": 51,
+          "gsm8k-731": 39,
+          "gsm8k-1212": 37
+        },
+        "per_request_last_round": {
+          "gsm8k-132": 1,
+          "gsm8k-201": 1,
+          "gsm8k-300": 1,
+          "gsm8k-362": 1,
+          "gsm8k-629": 4,
+          "gsm8k-696": 3,
+          "gsm8k-731": 3,
+          "gsm8k-1212": 1
+        }
+      },
+      {
+        "engine": "vllm_cuda_graph",
+        "task": "nq_open",
+        "n_requests": 8,
+        "gamma": 3,
+        "rounds": 30,
+        "prefill_first_emission": 8,
+        "full_rounds": 10,
+        "tail_rounds": 8,
+        "full_round_acceptances": 7,
+        "tail_round_acceptances": 10,
+        "round_acceptances_total": 17,
+        "engine_accepted_counter": 25,
+        "engine_drafted_counter": 66,
+        "counter_minus_round_acceptances": 8,
+        "emitted_total": 47,
+        "sum_of_round_increments": 47,
+        "goodput_tokens": 40,
+        "accepted_counted_twice_in_a_round": -22,
+        "unexplained": 0,
+        "unexplained_status": "zero: the increments reconstruct the emitted count exactly",
+        "verification_acceptance_rate": 0.3787878787878788,
+        "emitted_tokens_per_round": 1.5666666666666667,
+        "per_request_emitted": {
+          "nq_open-233": 5,
+          "nq_open-569": 3,
+          "nq_open-1226": 13,
+          "nq_open-1361": 2,
+          "nq_open-1430": 7,
+          "nq_open-2392": 9,
+          "nq_open-3116": 3,
+          "nq_open-3596": 5
+        },
+        "per_request_rounds": {
+          "nq_open-233": 3,
+          "nq_open-569": 3,
+          "nq_open-1226": 6,
+          "nq_open-1361": 2,
+          "nq_open-1430": 4,
+          "nq_open-2392": 6,
+          "nq_open-3116": 3,
+          "nq_open-3596": 3
+        },
+        "per_request_last_round": {
+          "nq_open-233": 3,
+          "nq_open-569": 1,
+          "nq_open-1226": 4,
+          "nq_open-1361": 1,
+          "nq_open-1430": 2,
+          "nq_open-2392": 4,
+          "nq_open-3116": 1,
+          "nq_open-3596": 2
+        }
+      },
+      {
+        "engine": "vllm_eager",
+        "task": "gsm8k",
+        "n_requests": 8,
+        "gamma": 3,
+        "rounds": 273,
+        "prefill_first_emission": 8,
+        "full_rounds": 234,
+        "tail_rounds": 8,
+        "full_round_acceptances": 619,
+        "tail_round_acceptances": 6,
+        "round_acceptances_total": 625,
+        "engine_accepted_counter": 639,
+        "engine_drafted_counter": 795,
+        "counter_minus_round_acceptances": 14,
+        "emitted_total": 898,
+        "sum_of_round_increments": 898,
+        "goodput_tokens": 885,
+        "accepted_counted_twice_in_a_round": -265,
+        "unexplained": 0,
+        "unexplained_status": "zero: the increments reconstruct the emitted count exactly",
+        "verification_acceptance_rate": 0.8037735849056604,
+        "emitted_tokens_per_round": 3.2893772893772892,
+        "per_request_emitted": {
+          "gsm8k-132": 138,
+          "gsm8k-201": 104,
+          "gsm8k-300": 73,
+          "gsm8k-362": 50,
+          "gsm8k-629": 152,
+          "gsm8k-696": 142,
+          "gsm8k-731": 175,
+          "gsm8k-1212": 64
+        },
+        "per_request_rounds": {
+          "gsm8k-132": 38,
+          "gsm8k-201": 35,
+          "gsm8k-300": 25,
+          "gsm8k-362": 19,
+          "gsm8k-629": 46,
+          "gsm8k-696": 45,
+          "gsm8k-731": 46,
+          "gsm8k-1212": 19
+        },
+        "per_request_last_round": {
+          "gsm8k-132": 1,
+          "gsm8k-201": 1,
+          "gsm8k-300": 1,
+          "gsm8k-362": 1,
+          "gsm8k-629": 4,
+          "gsm8k-696": 3,
+          "gsm8k-731": 2,
+          "gsm8k-1212": 1
+        }
+      },
+      {
+        "engine": "vllm_eager",
+        "task": "nq_open",
+        "n_requests": 8,
+        "gamma": 3,
+        "rounds": 29,
+        "prefill_first_emission": 8,
+        "full_rounds": 9,
+        "tail_rounds": 8,
+        "full_round_acceptances": 6,
+        "tail_round_acceptances": 10,
+        "round_acceptances_total": 16,
+        "engine_accepted_counter": 24,
+        "engine_drafted_counter": 63,
+        "counter_minus_round_acceptances": 8,
+        "emitted_total": 45,
+        "sum_of_round_increments": 45,
+        "goodput_tokens": 38,
+        "accepted_counted_twice_in_a_round": -21,
+        "unexplained": 0,
+        "unexplained_status": "zero: the increments reconstruct the emitted count exactly",
+        "verification_acceptance_rate": 0.38095238095238093,
+        "emitted_tokens_per_round": 1.5517241379310345,
+        "per_request_emitted": {
+          "nq_open-233": 5,
+          "nq_open-569": 3,
+          "nq_open-1226": 11,
+          "nq_open-1361": 2,
+          "nq_open-1430": 7,
+          "nq_open-2392": 9,
+          "nq_open-3116": 3,
+          "nq_open-3596": 5
+        },
+        "per_request_rounds": {
+          "nq_open-233": 3,
+          "nq_open-569": 3,
+          "nq_open-1226": 5,
+          "nq_open-1361": 2,
+          "nq_open-1430": 4,
+          "nq_open-2392": 6,
+          "nq_open-3116": 3,
+          "nq_open-3596": 3
+        },
+        "per_request_last_round": {
+          "nq_open-233": 3,
+          "nq_open-569": 1,
+          "nq_open-1226": 4,
+          "nq_open-1361": 1,
+          "nq_open-1430": 2,
+          "nq_open-2392": 4,
+          "nq_open-3116": 1,
+          "nq_open-3596": 2
+        }
+      }
+    ],
+    "totals": {
+      "engine_accepted_counter": 1373,
+      "round_acceptances_total": 1330,
+      "emitted_total": 1960,
+      "unexplained": 0,
+      "counter_minus_round_acceptances": 43
+    },
+    "note": "`round_acceptances` is `sum(max(Y-1,0))` over the logged output increments. The vLLM engine counter `num_accepted_tokens` is summed once per batched step, so it double-counts a token that a round commits after a prefix mismatch; the per-round increment stream is the authoritative emitted-token count."
+  },
+  "survival_decomposition": {
+    "gamma": 3,
+    "source": "results/v2_paper/stage1_l4_results.json :: vllm.engine_axis_m1 [DEFAULT]",
+    "n_requests": 16,
+    "actual_emitted_token_yield": {
+      "emitted_tokens": 1017,
+      "rounds": 328,
+      "emitted_per_round": 3.100609756097561,
+      "counter_implied_yield": 3.1646341463414633,
+      "note": "emitted_per_round is the measured yield, not a model output"
+    },
+    "verification_acceptance_rate": {
+      "accepted_counter": 710,
+      "drafted_counter": 936,
+      "accepted_over_drafted": 0.7585470085470085,
+      "accepted_from_rounds": 689,
+      "counter_minus_round_acceptances": 21,
+      "note": "not a conditional per-position acceptance probability: drafts after the first rejection are counted in the denominator"
+    },
+    "identifiable_prefix_survival": {
+      "all_rounds": {
+        "rounds": 328,
+        "measured_mean_yield": 3.100609756097561,
+        "empirical_prefix_survival": [
+          0.7987804878048781,
+          0.698170731707317,
+          0.6036585365853658
+        ],
+        "identifiable_gamma": 3,
+        "tail_ratio_extrapolated": 0.8693245601268231,
+        "frozen_mean_yield": {
+          "1": 1.798780487804878,
+          "2": 2.4969512195121952,
+          "3": 3.100609756097561,
+          "5": 4.0815849106444215,
+          "8": 5.122642450064736
+        },
+        "mean_yield_with_gamma_minus_1_curve": {
+          "1": 1.798780487804878,
+          "2": 2.4969512195121952,
+          "3": 3.1496739458825025,
+          "5": 4.330416701225159,
+          "8": 5.8286312998545
+        }
+      },
+      "body_rounds_last_dropped": {
+        "rounds": 312,
+        "measured_mean_yield": 3.1538461538461537,
+        "empirical_prefix_survival": [
+          0.8141025641025641,
+          0.7147435897435898,
+          0.625
+        ],
+        "identifiable_gamma": 3,
+        "tail_ratio_extrapolated": 0.8761943479805555,
+        "frozen_mean_yield": {
+          "1": 1.814102564102564,
+          "2": 2.5288461538461537,
+          "3": 3.1538461538461537,
+          "5": 4.181290455979671,
+          "8": 5.292838329156843
+        },
+        "mean_yield_with_gamma_minus_1_curve": {
+          "1": 1.814102564102564,
+          "2": 2.5288461538461537,
+          "3": 3.198554701909691,
+          "5": 4.414038271716736,
+          "8": 5.96486163446059
+        }
+      },
+      "tail_rounds_only": {
+        "rounds": 16,
+        "measured_mean_yield": 2.0625,
+        "empirical_prefix_survival": [
+          0.5,
+          0.375,
+          0.1875
+        ],
+        "identifiable_gamma": 3,
+        "tail_ratio_extrapolated": 0.6123724356957945,
+        "frozen_mean_yield": {
+          "1": 1.5,
+          "2": 1.875,
+          "3": 2.0625,
+          "5": 2.2476323316929614,
+          "8": 2.333203494909645
+        },
+        "mean_yield_with_gamma_minus_1_curve": {
+          "1": 1.5,
+          "2": 1.875,
+          "3": 2.1997595264191645,
+          "5": 2.724579171233538,
+          "8": 3.276397029844318
+        }
+      },
+      "identifiable_only_for_gamma": 3,
+      "note": "S_j is identified for j <= gamma only from rounds that drew gamma drafts; a truncated last round cannot identify them"
+    },
+    "tail_extrapolation": {
+      "gamma_beyond_identifiable": [
+        5,
+        8
+      ],
+      "method": "S_j = S_gamma * q^(j-gamma), q = sqrt(S_gamma / S_1)",
+      "tail_ratio": 0.8693245601268231,
+      "predictions_using_extrapolation": [
+        5,
+        8
+      ],
+      "note": "every gamma > 3 prediction in the frozen report depends on this non-identifiable extrapolation"
+    },
+    "first_last_round_handling": {
+      "first_token_source": "prefill emits token 1; decode rounds start at 2",
+      "frozen_predictions": "curve_expect_rounds() targets L-1 tokens, so the prefill token is never charged a round; the *first* speculative round carries no warm-up term the fit does not already contain",
+      "last_round_in_fit": "included in the frozen fit_survival pool",
+      "censored_last_rounds": 8,
+      "censored_detail": [
+        {
+          "prompt_id": "gsm8k-132",
+          "last_round": 1,
+          "rounds": 38
+        },
+        {
+          "prompt_id": "gsm8k-201",
+          "last_round": 1,
+          "rounds": 43
+        },
+        {
+          "prompt_id": "gsm8k-300",
+          "last_round": 1,
+          "rounds": 25
+        },
+        {
+          "prompt_id": "gsm8k-362",
+          "last_round": 1,
+          "rounds": 19
+        },
+        {
+          "prompt_id": "gsm8k-1212",
+          "last_round": 1,
+          "rounds": 37
+        },
+        {
+          "prompt_id": "nq_open-569",
+          "last_round": 1,
+          "rounds": 3
+        },
+        {
+          "prompt_id": "nq_open-1361",
+          "last_round": 1,
+          "rounds": 2
+        },
+        {
+          "prompt_id": "nq_open-3116",
+          "last_round": 1,
+          "rounds": 3
+        }
+      ],
+      "sensitivity": {
+        "variants": [
+          {
+            "variant": "all_rounds",
+            "mean_yield_gamma3": 3.100609756097561,
+            "expected_rounds_L5": 1.4854672831938014,
+            "expected_rounds_L8": 2.656950833968499,
+            "expected_rounds_L128": 41.37638899815522
+          },
+          {
+            "variant": "body_rounds_last_dropped",
+            "mean_yield_gamma3": 3.1538461538461537,
+            "expected_rounds_L5": 1.4529232307523727,
+            "expected_rounds_L8": 2.6134100259997957,
+            "expected_rounds_L128": 40.682356733963005
+          }
+        ],
+        "body_minus_all": {
+          "mean_yield_gamma3": 0.05323639774859279,
+          "expected_rounds_L5": -0.03254405244142866,
+          "expected_rounds_L8": -0.04354080796870319,
+          "expected_rounds_L128": -0.6940322641922165
+        },
+        "short_output_verdict_flips": false,
+        "note": "L5/L8 are the NQ-Open regime where a single round is a large share of the request, so this is the sensitivity that matters"
+      }
+    },
+    "by_task": {
+      "gsm8k": {
+        "n_requests": 8,
+        "rounds": 298,
+        "emitted_tokens": 970,
+        "emitted_per_round": 3.2550335570469797,
+        "empirical_prefix_survival_body": [
+          0.8586206896551725,
+          0.7655172413793103,
+          0.6689655172413793
+        ],
+        "body_rounds": 290
+      },
+      "nq_open": {
+        "n_requests": 8,
+        "rounds": 30,
+        "emitted_tokens": 47,
+        "emitted_per_round": 1.5666666666666667,
+        "empirical_prefix_survival_body": [
+          0.22727272727272727,
+          0.045454545454545456,
+          0.045454545454545456
+        ],
+        "body_rounds": 22
+      }
+    },
+    "legacy_archive_single_moment_fit": {
+      "available": false
+    },
+    "frozen_predictions_unchanged": true
+  },
+  "legacy_survival_reproduction": {
+    "legacy_fit": {
+      "available": true,
+      "source": "results/v2_paper/archive_audit.json",
+      "source_sha256": "60f8cd9ea216304e4164dca46760b295812a5888dd285f0b5711c121a33d439d",
+      "gamma": 3,
+      "tasks": {
+        "GSM8K": {
+          "gamma": 3,
+          "n_questions": 96,
+          "rounds": 3831,
+          "mean_accepted_per_round": 2.1581832419733753,
+          "measured_round_yield": 3.1581832419733753,
+          "survival_alpha": 0.8441317296637307,
+          "survival_curve": [
+            1.0,
+            0.8441317296637307,
+            0.7125583770250817,
+            0.601493135284563
+          ],
+          "eta_accepted_over_drafted": 0.7248816412414518,
+          "naive_geometric_yield": 2.6312265535504396,
+          "naive_relative_error": -0.16685437419193871,
+          "jensen_gap_tokens_per_round": 0.02675062552960572,
+          "fit": "single-moment constant hazard: sum_j S_j = accepted / rounds",
+          "identifiable": "position curve NOT identifiable (round totals only)"
+        },
+        "NQ-Open": {
+          "gamma": 3,
+          "n_questions": 96,
+          "rounds": 174,
+          "mean_accepted_per_round": 0.9827586206896551,
+          "measured_round_yield": 1.9827586206896552,
+          "survival_alpha": 0.5378620056825683,
+          "survival_curve": [
+            1.0,
+            0.5378620056825683,
+            0.28929553715687506,
+            0.15560107785021277
+          ],
+          "eta_accepted_over_drafted": 0.3275862068965517,
+          "naive_geometric_yield": 1.470053097707983,
+          "naive_relative_error": -0.2585819159385825,
+          "jensen_gap_tokens_per_round": 0.14605684156378573,
+          "fit": "single-moment constant hazard: sum_j S_j = accepted / rounds",
+          "identifiable": "position curve NOT identifiable (round totals only)"
+        },
+        "NQ-Open-stop-control": {
+          "gamma": 3,
+          "n_questions": 96,
+          "rounds": 279,
+          "mean_accepted_per_round": 1.064516129032258,
+          "measured_round_yield": 2.064516129032258,
+          "survival_alpha": 0.5649770061963717,
+          "survival_curve": [
+            1.0,
+            0.5649770061963717,
+            0.319199017530615,
+            0.18034010530527003
+          ],
+          "eta_accepted_over_drafted": 0.3548387096774194,
+          "naive_geometric_yield": 1.5254271424255648,
+          "naive_relative_error": -0.26112122788761705,
+          "jensen_gap_tokens_per_round": 0.09757785870763436,
+          "fit": "single-moment constant hazard: sum_j S_j = accepted / rounds",
+          "identifiable": "position curve NOT identifiable (round totals only)"
+        }
+      },
+      "note": "The legacy archive is a different data source from Stage 1 (HF assisted decoding on the paired T4 archive vs vLLM CUDA Graph on the L4), so these rows are a description of the legacy estimator, not a comparison of the same measurement."
+    },
+    "stage1_empirical_prefix_fit": {
+      "gamma": 3,
+      "rounds": 328,
+      "survival_curve": [
+        0.7987804878048781,
+        0.698170731707317,
+        0.6036585365853658
+      ],
+      "hazard_curve": [
+        0.7987804878048781,
+        0.8740458015267174,
+        0.8646288209606987
+      ],
+      "tail_ratio": 0.8693245601268231,
+      "measured_mean_yield": 3.100609756097561,
+      "fit": "empirical prefix S_1..S_gamma from per-round commit counts",
+      "identifiable": "prefix only; j > gamma extrapolated geometrically"
+    },
+    "decomposition_using_legacy": {
+      "gamma": 3,
+      "source": "results/v2_paper/stage1_l4_results.json :: vllm.engine_axis_m1 [DEFAULT]",
+      "n_requests": 16,
+      "actual_emitted_token_yield": {
+        "emitted_tokens": 1017,
+        "rounds": 328,
+        "emitted_per_round": 3.100609756097561,
+        "counter_implied_yield": 3.1646341463414633,
+        "note": "emitted_per_round is the measured yield, not a model output"
+      },
+      "verification_acceptance_rate": {
+        "accepted_counter": 710,
+        "drafted_counter": 936,
+        "accepted_over_drafted": 0.7585470085470085,
+        "accepted_from_rounds": 689,
+        "counter_minus_round_acceptances": 21,
+        "note": "not a conditional per-position acceptance probability: drafts after the first rejection are counted in the denominator"
+      },
+      "identifiable_prefix_survival": {
+        "all_rounds": {
+          "rounds": 328,
+          "measured_mean_yield": 3.100609756097561,
+          "empirical_prefix_survival": [
+            0.7987804878048781,
+            0.698170731707317,
+            0.6036585365853658
+          ],
+          "identifiable_gamma": 3,
+          "tail_ratio_extrapolated": 0.8693245601268231,
+          "frozen_mean_yield": {
+            "1": 1.798780487804878,
+            "2": 2.4969512195121952,
+            "3": 3.100609756097561,
+            "5": 4.0815849106444215,
+            "8": 5.122642450064736
+          },
+          "mean_yield_with_gamma_minus_1_curve": {
+            "1": 1.798780487804878,
+            "2": 2.4969512195121952,
+            "3": 3.1496739458825025,
+            "5": 4.330416701225159,
+            "8": 5.8286312998545
+          }
+        },
+        "body_rounds_last_dropped": {
+          "rounds": 312,
+          "measured_mean_yield": 3.1538461538461537,
+          "empirical_prefix_survival": [
+            0.8141025641025641,
+            0.7147435897435898,
+            0.625
+          ],
+          "identifiable_gamma": 3,
+          "tail_ratio_extrapolated": 0.8761943479805555,
+          "frozen_mean_yield": {
+            "1": 1.814102564102564,
+            "2": 2.5288461538461537,
+            "3": 3.1538461538461537,
+            "5": 4.181290455979671,
+            "8": 5.292838329156843
+          },
+          "mean_yield_with_gamma_minus_1_curve": {
+            "1": 1.814102564102564,
+            "2": 2.5288461538461537,
+            "3": 3.198554701909691,
+            "5": 4.414038271716736,
+            "8": 5.96486163446059
+          }
+        },
+        "tail_rounds_only": {
+          "rounds": 16,
+          "measured_mean_yield": 2.0625,
+          "empirical_prefix_survival": [
+            0.5,
+            0.375,
+            0.1875
+          ],
+          "identifiable_gamma": 3,
+          "tail_ratio_extrapolated": 0.6123724356957945,
+          "frozen_mean_yield": {
+            "1": 1.5,
+            "2": 1.875,
+            "3": 2.0625,
+            "5": 2.2476323316929614,
+            "8": 2.333203494909645
+          },
+          "mean_yield_with_gamma_minus_1_curve": {
+            "1": 1.5,
+            "2": 1.875,
+            "3": 2.1997595264191645,
+            "5": 2.724579171233538,
+            "8": 3.276397029844318
+          }
+        },
+        "identifiable_only_for_gamma": 3,
+        "note": "S_j is identified for j <= gamma only from rounds that drew gamma drafts; a truncated last round cannot identify them"
+      },
+      "tail_extrapolation": {
+        "gamma_beyond_identifiable": [
+          5,
+          8
+        ],
+        "method": "S_j = S_gamma * q^(j-gamma), q = sqrt(S_gamma / S_1)",
+        "tail_ratio": 0.8693245601268231,
+        "predictions_using_extrapolation": [
+          5,
+          8
+        ],
+        "note": "every gamma > 3 prediction in the frozen report depends on this non-identifiable extrapolation"
+      },
+      "first_last_round_handling": {
+        "first_token_source": "prefill emits token 1; decode rounds start at 2",
+        "frozen_predictions": "curve_expect_rounds() targets L-1 tokens, so the prefill token is never charged a round; the *first* speculative round carries no warm-up term the fit does not already contain",
+        "last_round_in_fit": "included in the frozen fit_survival pool",
+        "censored_last_rounds": 8,
+        "censored_detail": [
+          {
+            "prompt_id": "gsm8k-132",
+            "last_round": 1,
+            "rounds": 38
+          },
+          {
+            "prompt_id": "gsm8k-201",
+            "last_round": 1,
+            "rounds": 43
+          },
+          {
+            "prompt_id": "gsm8k-300",
+            "last_round": 1,
+            "rounds": 25
+          },
+          {
+            "prompt_id": "gsm8k-362",
+            "last_round": 1,
+            "rounds": 19
+          },
+          {
+            "prompt_id": "gsm8k-1212",
+            "last_round": 1,
+            "rounds": 37
+          },
+          {
+            "prompt_id": "nq_open-569",
+            "last_round": 1,
+            "rounds": 3
+          },
+          {
+            "prompt_id": "nq_open-1361",
+            "last_round": 1,
+            "rounds": 2
+          },
+          {
+            "prompt_id": "nq_open-3116",
+            "last_round": 1,
+            "rounds": 3
+          }
+        ],
+        "sensitivity": {
+          "variants": [
+            {
+              "variant": "all_rounds",
+              "mean_yield_gamma3": 3.100609756097561,
+              "expected_rounds_L5": 1.4854672831938014,
+              "expected_rounds_L8": 2.656950833968499,
+              "expected_rounds_L128": 41.37638899815522
+            },
+            {
+              "variant": "body_rounds_last_dropped",
+              "mean_yield_gamma3": 3.1538461538461537,
+              "expected_rounds_L5": 1.4529232307523727,
+              "expected_rounds_L8": 2.6134100259997957,
+              "expected_rounds_L128": 40.682356733963005
+            }
+          ],
+          "body_minus_all": {
+            "mean_yield_gamma3": 0.05323639774859279,
+            "expected_rounds_L5": -0.03254405244142866,
+            "expected_rounds_L8": -0.04354080796870319,
+            "expected_rounds_L128": -0.6940322641922165
+          },
+          "short_output_verdict_flips": false,
+          "note": "L5/L8 are the NQ-Open regime where a single round is a large share of the request, so this is the sensitivity that matters"
+        }
+      },
+      "by_task": {
+        "gsm8k": {
+          "n_requests": 8,
+          "rounds": 298,
+          "emitted_tokens": 970,
+          "emitted_per_round": 3.2550335570469797,
+          "empirical_prefix_survival_body": [
+            0.8586206896551725,
+            0.7655172413793103,
+            0.6689655172413793
+          ],
+          "body_rounds": 290
+        },
+        "nq_open": {
+          "n_requests": 8,
+          "rounds": 30,
+          "emitted_tokens": 47,
+          "emitted_per_round": 1.5666666666666667,
+          "empirical_prefix_survival_body": [
+            0.22727272727272727,
+            0.045454545454545456,
+            0.045454545454545456
+          ],
+          "body_rounds": 22
+        }
+      },
+      "legacy_archive_single_moment_fit": {
+        "available": true,
+        "source": "results/v2_paper/archive_audit.json",
+        "source_sha256": "60f8cd9ea216304e4164dca46760b295812a5888dd285f0b5711c121a33d439d",
+        "gamma": 3,
+        "tasks": {
+          "GSM8K": {
+            "gamma": 3,
+            "n_questions": 96,
+            "rounds": 3831,
+            "mean_accepted_per_round": 2.1581832419733753,
+            "measured_round_yield": 3.1581832419733753,
+            "survival_alpha": 0.8441317296637307,
+            "survival_curve": [
+              1.0,
+              0.8441317296637307,
+              0.7125583770250817,
+              0.601493135284563
+            ],
+            "eta_accepted_over_drafted": 0.7248816412414518,
+            "naive_geometric_yield": 2.6312265535504396,
+            "naive_relative_error": -0.16685437419193871,
+            "jensen_gap_tokens_per_round": 0.02675062552960572,
+            "fit": "single-moment constant hazard: sum_j S_j = accepted / rounds",
+            "identifiable": "position curve NOT identifiable (round totals only)"
+          },
+          "NQ-Open": {
+            "gamma": 3,
+            "n_questions": 96,
+            "rounds": 174,
+            "mean_accepted_per_round": 0.9827586206896551,
+            "measured_round_yield": 1.9827586206896552,
+            "survival_alpha": 0.5378620056825683,
+            "survival_curve": [
+              1.0,
+              0.5378620056825683,
+              0.28929553715687506,
+              0.15560107785021277
+            ],
+            "eta_accepted_over_drafted": 0.3275862068965517,
+            "naive_geometric_yield": 1.470053097707983,
+            "naive_relative_error": -0.2585819159385825,
+            "jensen_gap_tokens_per_round": 0.14605684156378573,
+            "fit": "single-moment constant hazard: sum_j S_j = accepted / rounds",
+            "identifiable": "position curve NOT identifiable (round totals only)"
+          },
+          "NQ-Open-stop-control": {
+            "gamma": 3,
+            "n_questions": 96,
+            "rounds": 279,
+            "mean_accepted_per_round": 1.064516129032258,
+            "measured_round_yield": 2.064516129032258,
+            "survival_alpha": 0.5649770061963717,
+            "survival_curve": [
+              1.0,
+              0.5649770061963717,
+              0.319199017530615,
+              0.18034010530527003
+            ],
+            "eta_accepted_over_drafted": 0.3548387096774194,
+            "naive_geometric_yield": 1.5254271424255648,
+            "naive_relative_error": -0.26112122788761705,
+            "jensen_gap_tokens_per_round": 0.09757785870763436,
+            "fit": "single-moment constant hazard: sum_j S_j = accepted / rounds",
+            "identifiable": "position curve NOT identifiable (round totals only)"
+          }
+        },
+        "note": "The legacy archive is a different data source from Stage 1 (HF assisted decoding on the paired T4 archive vs vLLM CUDA Graph on the L4), so these rows are a description of the legacy estimator, not a comparison of the same measurement."
+      },
+      "frozen_predictions_unchanged": true
+    },
+    "note": "the legacy archive used HF assisted decoding on paired T4 runs with only per-question round totals, so the position curve was not identifiable and a constant hazard was matched to the mean accepted count; Stage 1 stores per-round commit streams, which identify the first gamma survival probabilities exactly.  Both are reported; neither is used to overwrite the other."
   },
   "notes": [
     "The legacy lookup_same_budget key denotes eight table records, not equal data access. The analytic fit uses 14 engine/batch conditions and hardware microbenchmarks. The natural-length sweep uses shared development prompts and realized output lengths: conditional prediction, not an online policy.",
