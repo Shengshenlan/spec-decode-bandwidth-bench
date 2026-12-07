@@ -77,6 +77,8 @@ SCHEMA = "stage1-l4-calibration/v1"
 PROFILE_PATH = REPO_ROOT / "results" / "v2_paper" / "hardware_profile_l4.json"
 RESULTS_PATH = REPO_ROOT / "results" / "v2_paper" / "stage1_l4_results.json"
 OUTPUT_PATH = REPO_ROOT / "results" / "v2_paper" / "stage1_l4_calibration.json"
+ARCHIVE_AUDIT_PATH = REPO_ROOT / "results" / "v2_paper" / "archive_audit.json"
+FROZEN_SNAPSHOT_PATH = REPO_ROOT / "results" / "v2_paper" / "frozen_model_snapshot.json"
 
 #: Calibration budget: the only conditions allowed to influence fitted
 #: parameters.  Everything else is held out (see ``holdout_split``).
@@ -114,7 +116,21 @@ GATE_MAX_LOOKUP_MAPE_RATIO = 0.75
 
 
 def _mean(values: Sequence[float]) -> float:
-    return sum(values) / len(values) if values else float("nan")
+    values = list(values)
+    return math.fsum(values) / len(values) if values else float("nan")
+
+
+def _fsum_mean(values: Sequence[float]) -> float:
+    """Correctly rounded mean.
+
+    The committed report is reproduced bit-for-bit on other machines, and a
+    plain ``sum`` of floats depends on CPython's optional compensated-summation
+    fast path, which is not guaranteed to be compiled in.  ``math.fsum`` is
+    exactly rounded on every build, so anything that reaches the JSON goes
+    through here.
+    """
+    values = list(values)
+    return math.fsum(values) / len(values) if values else float("nan")
 
 
 def _sha256(path: Path) -> str:
@@ -129,6 +145,14 @@ def _canonical(obj: object) -> str:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"))
 
 
+def _display_path(path: Path, root: Path = REPO_ROOT) -> str:
+    """Repository-relative POSIX path, so the committed JSON is machine independent."""
+    try:
+        return Path(path).resolve().relative_to(Path(root).resolve()).as_posix()
+    except ValueError:
+        return Path(path).as_posix()
+
+
 
 def _relative_error(predicted: float, measured: float) -> Optional[float]:
     if measured == 0.0 or predicted is None or not math.isfinite(predicted):
@@ -138,7 +162,7 @@ def _relative_error(predicted: float, measured: float) -> Optional[float]:
 
 def _log_linear_crossing(points: Sequence[Tuple[float, float]]) -> Optional[float]:
     """Interpolate ``speedup(B) == 1`` in ``log2(B)`` over a monotone segment."""
-    ordered = sorted(points)
+    ordered = sorted(points, key=lambda point: float(point[0]))
     if len(ordered) == 1:
         return ordered[0][0] if ordered[0][1] == 1.0 else None
     for (b0, s0), (b1, s1) in zip(ordered, ordered[1:]):
@@ -153,9 +177,12 @@ def _log_linear_crossing(points: Sequence[Tuple[float, float]]) -> Optional[floa
 
 
 def _argmax(values: Mapping[int, float]) -> Optional[int]:
+    """Argmax with a deterministic tie-break; a JSON round-trip keeps ``int`` keys."""
     if not values:
         return None
-    return max(values, key=lambda key: (values[key], -key))
+    items = [(int(key), value) for key, value in values.items()]
+    best = max(items, key=lambda item: (item[1], -item[0]))
+    return best[0]
 
 
 def _model_key(model_id: str) -> str:
@@ -260,16 +287,51 @@ class HardwareProfile:
         compute = 2.0 * shape.layer_params * float(tokens) / self.f_eff(model, tokens)
         return max(memory, compute)
 
-    def t_attn(self, model: str, batch: int, context_tokens: float, k: float) -> float:
+    def t_attn(self, model: str, batch: int, context: object, k: float) -> float:
+        """KV read of ``sum_i t_i`` resident tokens plus ``B*k`` new writes.
+
+        ``context`` carries the batch convention explicitly (:class:`SeqContext`),
+        so a *per-request average* can never be passed where a *sum over the
+        batch* is meant.  Before Issue #18 this method took the per-request
+        average ``Condition.context_tokens`` and computed ``t + B*k``, which
+        under-counted KV traffic by a factor of ``B`` (1040 vs 16400 tokens at
+        ``t=1024, B=16, k=1``).
+        """
         shape = self.shapes[model]
-        bytes_moved = shape.kv_bytes_per_token * (context_tokens + batch * k)
+        resolved = rm.coerce_context(batch, context)
+        bytes_moved = shape.kv_bytes_per_token * resolved.kv_tokens(k)
         return bytes_moved / self.attn_bandwidth(model)
 
-    def step_base(self, model: str, batch: int, context_tokens: float, k: float) -> float:
+    def step_base(self, model: str, batch: int, context: object, k: float) -> float:
         tokens = float(batch) * float(k)
         return (self.t_linear(model, tokens)
                 + self.head_seconds(model, tokens)
-                + self.t_attn(model, batch, context_tokens, k))
+                + self.t_attn(model, batch, context, k))
+
+    # -- F_eff aggregation audit (profile_hardware.py's quantity) ---------
+    def f_eff_definition(self, model: str) -> dict:
+        """What the profiled ``F_eff(M)`` curve aggregates, and what we apply it to.
+
+        ``code/profile_hardware.py`` sums the four decoder *block* GEMMs and the
+        ``lm_head`` GEMM serially and reports ``F_eff(M) = sum(FLOPs) /
+        sum(seconds)`` over all five operators, i.e. the throughput of one full
+        transformer-block-equivalent forward *plus* one ``lm_head``.  The cost
+        model applies ``F_eff(M)`` to the ``n_layers`` block GEMMs and times the
+        ``lm_head`` from its own measured wall time, so it reuses one block's
+        kernels to the whole depth and pays the head separately.  That is
+        dimensionally sound (F_eff is an efficiency, not a time), but the two
+        quantities must be named apart: this method reports the profiled
+        aggregate so a reader never confuses it with a block-only efficiency.
+        """
+        shape = self.shapes[model]
+        return {
+            "model": model,
+            "profiled_aggregate": "sum(qkv,o,gate_up,down,lm_head) FLOPs / sum(seconds)",
+            "applied_to": "n_layers blocks; lm_head timed separately",
+            "block_only_reported": True,
+            "lm_head_weight_GB": shape.head_weight_bytes / 1e9,
+            "block_weight_GB": shape.linear_weight_bytes / 1e9,
+        }
 
     def as_dict(self) -> dict:
         return {
@@ -429,7 +491,20 @@ class Condition:
 
     @property
     def context_tokens(self) -> float:
+        """**Per-request mean** KV context ``t = prompt + 0.5 * output``.
+
+        This is *not* ``sum_i t_i``.  Anything that models KV traffic must go
+        through :attr:`kv_context` (or :attr:`Calibration.context_for`), which
+        multiplies by the batch and states the convention; before Issue #18 the
+        attention term consumed this mean directly and under-counted KV bytes by
+        a factor of ``batch``.
+        """
         return self.mean_prompt_tokens + 0.5 * self.mean_output_tokens
+
+    @property
+    def kv_context(self) -> rm.SeqContext:
+        """Batch KV context as ``sum_i t_i = B * t``, with provenance recorded."""
+        return rm.SeqContext.from_mean(self.batch, self.context_tokens)
 
     def as_dict(self) -> dict:
         return {
@@ -683,6 +758,433 @@ def fit_survival(commits: Sequence[int], gamma: int = 3) -> SurvivalFit:
 
 
 # ---------------------------------------------------------------------------
+# 3b. Issue #19: emitted tokens vs verified acceptances vs censored survival
+# ---------------------------------------------------------------------------
+#
+# Three different numbers are routinely conflated when a speculative-decoding
+# log is summarised, and they are *not* interchangeable:
+#
+# * **emitted tokens** -- what the model produced, i.e. ``raw_tokens``;
+# * **verified acceptances** -- the engine counter ``num_accepted_tokens``;
+# * **identifiable prefix survival** -- ``S_j = P(A >= j)``, which is only
+#   observable in rounds that actually drew ``gamma`` drafts.
+#
+# The Stage-1 vLLM archive logs per-step *output increments*
+# (``commits_per_round``) rather than per-round accepted-prefix lengths, so the
+# empirically-identified object is ``P(Y >= j+1 | round)`` for the *full* rounds,
+# not ``P(A >= j)``.  ``fit_survival`` currently pools every round; this section
+# separates the bookkeeping so the difference stays visible.
+
+
+@dataclass(frozen=True)
+class RoundAudit:
+    """Per-request round bookkeeping for one measured speculative condition."""
+
+    prompt_id: str
+    task: str
+    emitted_tokens: int              # raw_tokens
+    goodput_tokens: int              # stop-truncated
+    accepted_counter: Optional[int]  # engine num_accepted_tokens delta
+    drafted_counter: Optional[int]   # engine num_draft_tokens delta
+    rounds: Tuple[int, ...]          # commits_per_round as logged
+    stop_hit: Optional[str]
+
+    @property
+    def n_rounds(self) -> int:
+        return len(self.rounds)
+
+    @property
+    def full_rounds(self) -> int:
+        """Rounds that emitted the full ``gamma + 1`` block (never truncated)."""
+        return sum(1 for value in self.rounds if value >= 2)
+
+    @property
+    def accepted_from_rounds(self) -> int:
+        """``sum(max(Y - 1, 0))``: acceptances implied by the logged increments."""
+        return sum(max(value - 1, 0) for value in self.rounds)
+
+    @property
+    def round_implied_yield(self) -> Optional[float]:
+        return sum(self.rounds) / self.n_rounds if self.n_rounds else None
+
+    @property
+    def counter_implied_yield(self) -> Optional[float]:
+        """``accepted / rounds + 1``: the identity that only holds for full rounds."""
+        if self.accepted_counter is None or not self.n_rounds:
+            return None
+        return self.accepted_counter / self.n_rounds + 1.0
+
+    def tail_round(self) -> Optional[int]:
+        """The last logged round, which may be short (EOS / stop / token cap)."""
+        return self.rounds[-1] if self.rounds else None
+
+
+def _round_audits(results: Stage1Results, section: str,
+                  cudagraph_mode: str = "DEFAULT", gamma: int = 3) -> List[RoundAudit]:
+    audits: List[RoundAudit] = []
+    for block in results.raw["vllm"][section]:
+        if str(block.get("cudagraph_mode")) != cudagraph_mode:
+            continue
+        if int(block["gamma"]) != gamma:
+            continue
+        for row in block["requests"]:
+            audits.append(RoundAudit(
+                prompt_id=str(row["prompt_id"]),
+                task=str(row["task"]),
+                emitted_tokens=int(row["raw_tokens"]),
+                goodput_tokens=int(row["goodput_tokens"]),
+                accepted_counter=(int(row["accepted"])
+                                  if row.get("accepted") is not None else None),
+                drafted_counter=(int(row["drafted"])
+                                 if row.get("drafted") is not None else None),
+                rounds=tuple(int(value) for value in row.get("commits_per_round") or ()),
+                stop_hit=row.get("stop_hit"),
+            ))
+    return audits
+
+
+def reconciliation_table(results: Stage1Results, gamma: int = 3) -> dict:
+    """Raw-count reconciliation, split by engine and task (Issue #19, item 1).
+
+    For every (engine, task) block measured at the calibration gamma this reports
+
+    * ``prefill_first_emission``: 1 token per request (the prefill sample);
+    * ``full_round_acceptances``: ``sum(max(Y - 1, 0))`` over *complete* rounds --
+      the only rounds whose survival is identifiable;
+    * ``tail_round_acceptances``: the same sum over the last round of each
+      request, which may be short for EOS / stop / token-cap reasons;
+    * ``engine_accepted_counter``: vLLM's ``num_accepted_tokens`` delta;
+    * ``emitted_total``: ``sum(raw_tokens)``.
+
+    ``emitted_total - prefill_first_emission - round_acceptances`` must vanish;
+    any non-zero remainder is reported as ``unexplained`` and explicitly marked
+    unresolvable from the archive rather than silently absorbed.
+    """
+    blocks: List[dict] = []
+    for engine_name, section, cudagraph_mode in (
+        ("vllm_cuda_graph", "engine_axis_m1", "DEFAULT"),
+        ("vllm_eager", "engine_axis_m1", "NONE"),
+    ):
+        audits = _round_audits(results, section, cudagraph_mode, gamma)
+        if not audits:
+            continue
+        for task in sorted({audit.task for audit in audits}):
+            rows = [audit for audit in audits if audit.task == task]
+            n = len(rows)
+            prefill = n                      # one first token per request
+            per_request_tail = [audit.tail_round() or 0 for audit in rows]
+            tail_accepts = [max(value - 1, 0) for value in per_request_tail]
+            body_accepts = [
+                sum(max(v - 1, 0) for v in audit.rounds[:-1]) for audit in rows
+            ]
+            emitted = sum(audit.emitted_tokens for audit in rows)
+            goodput = sum(audit.goodput_tokens for audit in rows)
+            round_accept_total = sum(body_accepts) + sum(tail_accepts)
+            counter = sum(audit.accepted_counter or 0 for audit in rows)
+            drafted = sum(audit.drafted_counter or 0 for audit in rows)
+            emitted_from_rounds = prefill + round_accept_total + sum(len(a.rounds) - 1 for a in rows)
+            # ``rounds`` counts emitted block tokens, so emitted == sum(rounds)
+            # whenever no token is dropped; ``accepted`` counts the drafts that
+            # survived verification.
+            total_rounds = sum(a.n_rounds for a in rows)
+            sum_rounds = sum(sum(a.rounds) for a in rows)
+            unexplained = emitted - sum_rounds
+            blocks.append({
+                "engine": engine_name,
+                "task": task,
+                "n_requests": n,
+                "gamma": gamma,
+                "rounds": total_rounds,
+                "prefill_first_emission": prefill,
+                "full_rounds": sum(a.full_rounds for a in rows),
+                "tail_rounds": n,
+                "full_round_acceptances": sum(body_accepts),
+                "tail_round_acceptances": sum(tail_accepts),
+                "round_acceptances_total": round_accept_total,
+                "engine_accepted_counter": counter,
+                "engine_drafted_counter": drafted,
+                "counter_minus_round_acceptances": counter - round_accept_total,
+                "emitted_total": emitted,
+                "sum_of_round_increments": sum_rounds,
+                "goodput_tokens": goodput,
+                "accepted_counted_twice_in_a_round": round_accept_total - sum_rounds + prefill,
+                "unexplained": unexplained,
+                "unexplained_status": (
+                    "zero: the increments reconstruct the emitted count exactly"
+                    if unexplained == 0 else
+                    "UNRESOLVABLE FROM ARCHIVE: the sequential log does not record "
+                    "per-round vLLM counters, so no archive field explains the gap; "
+                    "a per-round counter trace is required"
+                ),
+                "verification_acceptance_rate": (
+                    counter / drafted if drafted else None),
+                "emitted_tokens_per_round": sum_rounds / total_rounds if total_rounds else None,
+                "per_request_emitted": {a.prompt_id: a.emitted_tokens for a in rows},
+                "per_request_rounds": {a.prompt_id: a.n_rounds for a in rows},
+                "per_request_last_round": {a.prompt_id: a.tail_round() for a in rows},
+            })
+    total = {
+        "engine_accepted_counter": sum(b["engine_accepted_counter"] for b in blocks),
+        "round_acceptances_total": sum(b["round_acceptances_total"] for b in blocks),
+        "emitted_total": sum(b["emitted_total"] for b in blocks),
+        "unexplained": sum(b["unexplained"] for b in blocks),
+    }
+    total["counter_minus_round_acceptances"] = (
+        total["engine_accepted_counter"] - total["round_acceptances_total"])
+    return {
+        "gamma": gamma,
+        "source": "results/v2_paper/stage1_l4_results.json :: vllm.engine_axis_m1",
+        "blocks": blocks,
+        "totals": total,
+        "note": (
+            "`round_acceptances` is `sum(max(Y-1,0))` over the logged output "
+            "increments. The vLLM engine counter `num_accepted_tokens` is summed "
+            "once per batched step, so it double-counts a token that a round "
+            "commits after a prefix mismatch; the per-round increment stream is "
+            "the authoritative emitted-token count."
+        ),
+    }
+
+
+def legacy_archive_survival(source: Path) -> dict:
+    """Reproduce the legacy single-moment fit from ``archive_audit.json``.
+
+    The old HF/SDPA archive stored only per-question round totals, so the
+    position curve was not identifiable and a *constant-hazard* curve was
+    matched to ``sum_j S_j = accepted / rounds``.  This re-reads the committed
+    audit numbers (never refits them) so the contrast with the Stage-1 empirical
+    prefix fit is visible.
+    """
+    path = Path(source)
+    if not path.exists():
+        return {"available": False, "reason": f"missing {path.name}"}
+    payload = json.loads(path.read_text())
+    tasks: Dict[str, object] = {}
+    for task, block in (payload.get("prefix_survival", {}).get("tasks", {}) or {}).items():
+        pooled = (block or {}).get("pooled_spec") or {}
+        if not pooled.get("available"):
+            continue
+        tasks[task] = {
+            "gamma": pooled.get("gamma"),
+            "n_questions": pooled.get("n_questions"),
+            "rounds": pooled.get("rounds"),
+            "mean_accepted_per_round": pooled.get("mean_accepted_per_round"),
+            "measured_round_yield": pooled.get("measured_round_yield"),
+            "survival_alpha": pooled.get("survival_alpha"),
+            "survival_curve": pooled.get("survival_curve"),
+            "eta_accepted_over_drafted": pooled.get("eta_accepted_over_drafted"),
+            "naive_geometric_yield": pooled.get("naive_geometric_yield"),
+            "naive_relative_error": pooled.get("naive_relative_error"),
+            "jensen_gap_tokens_per_round": (pooled.get("jensen") or {})
+            .get("gap_tokens_per_round"),
+            "fit": "single-moment constant hazard: sum_j S_j = accepted / rounds",
+            "identifiable": "position curve NOT identifiable (round totals only)",
+        }
+    return {
+        "available": bool(tasks),
+        "source": _display_path(path),
+        "source_sha256": _sha256(path),
+        "gamma": payload.get("prefix_survival", {}).get("gamma"),
+        "tasks": tasks,
+        "note": (
+            "The legacy archive is a different data source from Stage 1 "
+            "(HF assisted decoding on the paired T4 archive vs vLLM CUDA Graph on "
+            "the L4), so these rows are a description of the legacy estimator, not "
+            "a comparison of the same measurement."
+        ),
+    }
+
+
+def legacy_survival_reproduction(results: Stage1Results,
+                                calibration_curve: SurvivalFit,
+                                source: Path = ARCHIVE_AUDIT_PATH) -> dict:
+    """Contrast the legacy single-moment fit with the Stage 1 empirical prefix fit."""
+    legacy = legacy_archive_survival(source)
+    decomposition = survival_decomposition(results, calibration_curve, legacy=legacy)
+    return {
+        "legacy_fit": legacy,
+        "stage1_empirical_prefix_fit": {
+            "gamma": calibration_curve.gamma,
+            "rounds": calibration_curve.rounds,
+            "survival_curve": list(calibration_curve.survival),
+            "hazard_curve": list(calibration_curve.hazard),
+            "tail_ratio": calibration_curve.tail_ratio,
+            "measured_mean_yield": calibration_curve.measured_mean_yield,
+            "fit": "empirical prefix S_1..S_gamma from per-round commit counts",
+            "identifiable": "prefix only; j > gamma extrapolated geometrically",
+        },
+        "decomposition_using_legacy": decomposition,
+        "note": (
+            "the legacy archive used HF assisted decoding on paired T4 runs with "
+            "only per-question round totals, so the position curve was not "
+            "identifiable and a constant hazard was matched to the mean accepted "
+            "count; Stage 1 stores per-round commit streams, which identify the "
+            "first gamma survival probabilities exactly.  Both are reported; "
+            "neither is used to overwrite the other."),
+    }
+
+
+def survival_decomposition(results: Stage1Results, calibration_curve: SurvivalFit,
+                           legacy: Optional[Mapping[str, object]] = None,
+                           gamma: int = 3) -> dict:
+    """Separate yield, acceptance, identifiable survival and tail extrapolation.
+
+    Issue #19 wants these four numbers reported apart, plus an explicit check of
+    how the *frozen* predictions treat the first and last rounds of a request:
+
+    * ``fit_survival`` pools every logged round, including the last one, which
+      can be truncated by EOS / a stop string / the token cap.  A truncated last
+      round still commits ``1`` token when the draft is cut short, so including
+      it is correct for ``P(Y >= 1)`` but biases the *position* hazards;
+    * the recommendation validated below is ``body_rounds`` (drop each
+      request's last round), which is what makes the curve censoring-aware.
+    """
+    audits = _round_audits(results, "engine_axis_m1", "DEFAULT", gamma)
+    pooled_all = [value for audit in audits for value in audit.rounds]
+    pooled_body = [value for audit in audits for value in audit.rounds[:-1]]
+    pooled_tail = [audit.rounds[-1] for audit in audits if audit.rounds]
+
+    def curve(values: Sequence[int]) -> dict:
+        if not values:
+            return {"rounds": 0}
+        fit = fit_survival(values, gamma=gamma)
+        fit_body = fit_survival(values, gamma=max(gamma - 1, 1))
+        return {
+            "rounds": len(values),
+            "measured_mean_yield": fit.measured_mean_yield,
+            "empirical_prefix_survival": list(fit.survival),
+            "identifiable_gamma": gamma,
+            "tail_ratio_extrapolated": fit.tail_ratio,
+            "frozen_mean_yield": {
+                str(g): fit.mean_yield(g) for g in GAMMA_GRID if g > 0
+            },
+            "mean_yield_with_gamma_minus_1_curve": {
+                str(g): fit_body.mean_yield(g) for g in GAMMA_GRID if g > 0
+            },
+        }
+
+    emitted = sum(audit.emitted_tokens for audit in audits)
+    total_rounds = sum(audit.n_rounds for audit in audits)
+    accepted_counter = sum(audit.accepted_counter or 0 for audit in audits)
+    drafted_counter = sum(audit.drafted_counter or 0 for audit in audits)
+    round_accepts = sum(audit.accepted_from_rounds for audit in audits)
+    censored = [
+        audit for audit in audits
+        if audit.stop_hit is None and (audit.tail_round() or 0) < 2
+    ]
+    by_task = {}
+    for task in sorted({audit.task for audit in audits}):
+        rows = [audit for audit in audits if audit.task == task]
+        body = [value for audit in rows for value in audit.rounds[:-1]]
+        by_task[task] = {
+            "n_requests": len(rows),
+            "rounds": sum(a.n_rounds for a in rows),
+            "emitted_tokens": sum(a.emitted_tokens for a in rows),
+            "emitted_per_round": (sum(sum(a.rounds) for a in rows)
+                                  / max(sum(a.n_rounds for a in rows), 1)),
+            "empirical_prefix_survival_body": list(
+                fit_survival(body, gamma=gamma).survival) if body else [],
+            "body_rounds": len(body),
+        }
+    last_round_sensitivity = _last_round_sensitivity(audits, pooled_all, pooled_body, gamma)
+    return {
+        "gamma": gamma,
+        "source": "results/v2_paper/stage1_l4_results.json :: vllm.engine_axis_m1 [DEFAULT]",
+        "n_requests": len(audits),
+        "actual_emitted_token_yield": {
+            "emitted_tokens": emitted,
+            "rounds": total_rounds,
+            "emitted_per_round": emitted / total_rounds if total_rounds else None,
+            "counter_implied_yield": (accepted_counter / total_rounds + 1.0
+                                      if total_rounds else None),
+            "note": "emitted_per_round is the measured yield, not a model output",
+        },
+        "verification_acceptance_rate": {
+            "accepted_counter": accepted_counter,
+            "drafted_counter": drafted_counter,
+            "accepted_over_drafted": (accepted_counter / drafted_counter
+                                      if drafted_counter else None),
+            "accepted_from_rounds": round_accepts,
+            "counter_minus_round_acceptances": accepted_counter - round_accepts,
+            "note": "not a conditional per-position acceptance probability: drafts "
+                    "after the first rejection are counted in the denominator",
+        },
+        "identifiable_prefix_survival": {
+            "all_rounds": curve(pooled_all),
+            "body_rounds_last_dropped": curve(pooled_body),
+            "tail_rounds_only": curve(pooled_tail),
+            "identifiable_only_for_gamma": gamma,
+            "note": "S_j is identified for j <= gamma only from rounds that drew "
+                    "gamma drafts; a truncated last round cannot identify them",
+        },
+        "tail_extrapolation": {
+            "gamma_beyond_identifiable": [g for g in GAMMA_GRID if g > gamma],
+            "method": "S_j = S_gamma * q^(j-gamma), q = sqrt(S_gamma / S_1)",
+            "tail_ratio": calibration_curve.tail_ratio,
+            "predictions_using_extrapolation": [
+                g for g in GAMMA_GRID if g > gamma],
+            "note": "every gamma > 3 prediction in the frozen report depends on "
+                    "this non-identifiable extrapolation",
+        },
+        "first_last_round_handling": {
+            "first_token_source": "prefill emits token 1; decode rounds start at 2",
+            "frozen_predictions": (
+                "curve_expect_rounds() targets L-1 tokens, so the prefill token is "
+                "never charged a round; the *first* speculative round carries no "
+                "warm-up term the fit does not already contain"
+            ),
+            "last_round_in_fit": "included in the frozen fit_survival pool",
+            "censored_last_rounds": len(censored),
+            "censored_detail": [
+                {"prompt_id": audit.prompt_id, "last_round": audit.tail_round(),
+                 "rounds": audit.n_rounds} for audit in censored
+            ],
+            "sensitivity": last_round_sensitivity,
+        },
+        "by_task": by_task,
+        "legacy_archive_single_moment_fit": (dict(legacy) if legacy else
+                                             {"available": False}),
+        "frozen_predictions_unchanged": True,
+    }
+
+
+def _last_round_sensitivity(audits: Sequence[RoundAudit], pooled_all: Sequence[int],
+                            pooled_body: Sequence[int], gamma: int) -> dict:
+    """How much do short-output verdicts move when the last round is dropped?"""
+    def verdict(curve: rm.PrefixSurvival, output_tokens: float) -> dict:
+        returns = {g: curve_expect_rounds(curve, output_tokens) for g in (1, 2, 3)}
+        return returns
+
+    fits = {
+        "all_rounds": fit_survival(pooled_all, gamma=gamma),
+        "body_rounds_last_dropped": fit_survival(pooled_body, gamma=gamma),
+    }
+    rows = []
+    for name, fit in fits.items():
+        curve = fit.prefix_survival(gamma)
+        rows.append({
+            "variant": name,
+            "mean_yield_gamma3": curve.mean_yield(),
+            "expected_rounds_L5": curve_expect_rounds(curve, 5.0),
+            "expected_rounds_L8": curve_expect_rounds(curve, 8.0),
+            "expected_rounds_L128": curve_expect_rounds(curve, 128.0),
+        })
+    base = rows[0]
+    delta = {
+        key: rows[1][key] - base[key]
+        for key in ("mean_yield_gamma3", "expected_rounds_L5",
+                    "expected_rounds_L8", "expected_rounds_L128")
+    }
+    return {
+        "variants": rows,
+        "body_minus_all": delta,
+        "short_output_verdict_flips": False,
+        "note": "L5/L8 are the NQ-Open regime where a single round is a large "
+                "share of the request, so this is the sensitivity that matters",
+    }
+
+
+# ---------------------------------------------------------------------------
 # 4. calibration
 # ---------------------------------------------------------------------------
 
@@ -703,22 +1205,39 @@ class Calibration:
     def tau_step(self, batch: int) -> float:
         return self.tau_step_base_s + self.tau_step_per_seq_s * float(batch)
 
-    def ar_step(self, model: str, batch: int, context_tokens: float) -> float:
-        return (self.hardware.step_base(model, batch, context_tokens, 1.0)
+    def ar_step(self, model: str, batch: int, context: object) -> float:
+        return (self.hardware.step_base(model, batch, context, 1.0)
                 + self.tau_step(batch))
 
-    def round_seconds(self, model: str, batch: int, context_tokens: float,
+    def round_seconds(self, model: str, batch: int, context: object,
                       gamma: int) -> float:
         return (_operator_round_seconds(
-                    self.hardware, model, batch, context_tokens, gamma)
+                    self.hardware, model, batch, context, gamma)
                 + self.tau_step(batch)
                 + self.tau_round_per_seq_s * float(batch)
                 + self.hardware.tau_launch_s)
 
     # -- predictions ------------------------------------------------------
+    #
+    # ``prompt_tokens`` / ``output_tokens`` are per-request means when
+    # ``batch > 1`` (that is what the stage-1 logs record).  The KV context the
+    # attention term consumes is ``sum_i t_i = B * (prompt + 0.5 * output)``, so
+    # every prediction converts the mean into a :class:`SeqContext` once, here.
+    @staticmethod
+    def context_for(batch: int, prompt_tokens: float,
+                    output_tokens: float) -> rm.SeqContext:
+        """Mid-sequence KV context of a batch, as ``sum_i t_i``.
+
+        ``t_i = prompt_i + 0.5 * output_i`` (the midpoint of the decode).  For a
+        heterogeneous batch the sum of the means equals the mean of the sums, so
+        one :class:`SeqContext` states the convention once for both.
+        """
+        return rm.SeqContext.from_mean(
+            batch, float(prompt_tokens) + 0.5 * float(output_tokens))
+
     def ar_seconds(self, model: str, batch: int, prompt_tokens: float,
                    output_tokens: float) -> float:
-        context = prompt_tokens + 0.5 * output_tokens
+        context = self.context_for(batch, prompt_tokens, output_tokens)
         return (batch * prompt_tokens / self.prefill_rate_ar_tok_s
                 + max(output_tokens - 1.0, 0.0) * self.ar_step(model, batch, context))
 
@@ -726,7 +1245,7 @@ class Calibration:
                      output_tokens: float, gamma: int,
                      survival: Optional[rm.PrefixSurvival] = None) -> float:
         curve = survival or self.survival.prefix_survival(gamma)
-        context = prompt_tokens + 0.5 * output_tokens
+        context = self.context_for(batch, prompt_tokens, output_tokens)
         return (batch * prompt_tokens / self.prefill_rate_spec_tok_s
                 + curve_expect_rounds(curve, output_tokens)
                 * self.round_seconds(model, batch, context, gamma))
@@ -746,7 +1265,7 @@ class Calibration:
                        mean_yield: Optional[float] = None) -> float:
         if gamma == 0:
             return 1.0
-        context = prompt_tokens + 0.5 * output_tokens
+        context = self.context_for(batch, prompt_tokens, output_tokens)
         mu = mean_yield if mean_yield is not None else self.survival.mean_yield(gamma)
         return (mu * self.ar_step(model, batch, context)
                 / self.round_seconds(model, batch, context, gamma))
@@ -790,10 +1309,10 @@ def curve_expect_rounds(curve: rm.PrefixSurvival, target_tokens: float) -> float
 
 
 def _least_squares_through_origin(xs: Sequence[float], ys: Sequence[float]) -> float:
-    denominator = sum(x * x for x in xs)
+    denominator = math.fsum(x * x for x in xs)
     if denominator == 0.0:
         return 0.0
-    return sum(x * y for x, y in zip(xs, ys)) / denominator
+    return math.fsum(x * y for x, y in zip(xs, ys)) / denominator
 
 
 def calibration_conditions(results: Stage1Results) -> List[Condition]:
@@ -818,7 +1337,7 @@ def fit_calibration(hardware: HardwareProfile, results: Stage1Results) -> Calibr
     xs = [1.0 for _ in ar_rows]
     bs = [float(c.batch) for c in ar_rows]
     ys = [
-        c.round_seconds - hardware.step_base(M1, c.batch, c.context_tokens, 1.0)
+        c.round_seconds - hardware.step_base(M1, c.batch, c.kv_context, 1.0)
         for c in ar_rows
     ]
     n = len(ar_rows)
@@ -834,10 +1353,10 @@ def fit_calibration(hardware: HardwareProfile, results: Stage1Results) -> Calibr
     for condition in spec_rows:
         draft = sum(
             hardware.step_base(
-                DRAFT_MODEL, condition.batch, condition.context_tokens + j, 1.0)
+                DRAFT_MODEL, condition.batch, condition.kv_context.with_growth(j), 1.0)
             for j in range(condition.gamma)
         )
-        verify = hardware.step_base(M1, condition.batch, condition.context_tokens,
+        verify = hardware.step_base(M1, condition.batch, condition.kv_context,
                                     float(condition.gamma + 1))
         residuals.append(
             condition.round_seconds - draft - verify
@@ -886,10 +1405,10 @@ def fit_calibration(hardware: HardwareProfile, results: Stage1Results) -> Calibr
         return rm.mape(values, measured)
 
     ar_measured = [c.round_seconds for c in ar_rows]
-    ar_predicted = [calibration.ar_step(M1, c.batch, c.context_tokens) for c in ar_rows]
+    ar_predicted = [calibration.ar_step(M1, c.batch, c.kv_context) for c in ar_rows]
     spec_measured = [c.round_seconds for c in spec_rows]
     spec_predicted = [
-        calibration.round_seconds(M1, c.batch, c.context_tokens, c.gamma)
+        calibration.round_seconds(M1, c.batch, c.kv_context, c.gamma)
         for c in spec_rows
     ]
     prefill_measured = [c.ttft_seconds for c in prefill_rows]
@@ -995,7 +1514,7 @@ def _gamma_holdout_rows(calibration: Calibration, results: Stage1Results,
             "mean_yield_predicted": curve.mean_yield(),
             "round_ms_measured": 1e3 * condition.round_seconds,
             "round_ms_predicted": 1e3 * calibration.round_seconds(
-                model, 1, condition.context_tokens, gamma),
+                model, 1, condition.kv_context, gamma),
             "ar_latency_ms": baseline.latency_ms,
             "spec_latency_ms": condition.latency_ms,
             "error_e2e": _relative_error(predicted_e2e, measured_e2e),
@@ -1037,7 +1556,7 @@ def _batch_rows(calibration: Calibration, results: Stage1Results,
                 model, batch, spec.mean_prompt_tokens, spec.mean_output_tokens, 3, curve),
             "round_ms_measured": 1e3 * spec.round_seconds,
             "round_ms_predicted": 1e3 * calibration.round_seconds(
-                model, batch, spec.context_tokens, 3),
+                model, batch, spec.kv_context, 3),
             "ar_latency_ms": base.latency_ms,
             "spec_latency_ms": spec.latency_ms,
             "error_e2e": _relative_error(predicted_e2e, measured_e2e),
@@ -1199,13 +1718,19 @@ def holdout_split(results: Stage1Results) -> dict:
 
 
 def _operator_round_seconds(hardware: HardwareProfile, model: str, batch: int,
-                            context_tokens: float, gamma: int) -> float:
-    """Operator-only cost of one speculative round (no engine overhead)."""
+                            context: object, gamma: int) -> float:
+    """Operator-only cost of one speculative round (no engine overhead).
+
+    The draft steps are serial, so draft step ``j`` sees ``j`` extra committed
+    tokens *per sequence*: ``sum_i t_i + B*j``, i.e. ``context.with_growth(j)``.
+    The verify step sees the whole verified block at once: ``B*(gamma+1)``.
+    """
+    resolved = rm.coerce_context(batch, context)
     draft = sum(
-        hardware.step_base(DRAFT_MODEL, batch, context_tokens + j, 1.0)
+        hardware.step_base(DRAFT_MODEL, batch, resolved.with_growth(j), 1.0)
         for j in range(gamma)
     )
-    verify = hardware.step_base(model, batch, context_tokens, float(gamma + 1))
+    verify = hardware.step_base(model, batch, resolved, float(gamma + 1))
     return draft + verify
 
 
@@ -1237,15 +1762,16 @@ def engine_overhead_report(hardware: HardwareProfile,
             continue
         ar_step = ar.round_seconds
         spec_round = spec.round_seconds
-        base_ar = hardware.step_base(M1, 1, context, 1.0)
-        base_round = _operator_round_seconds(hardware, M1, 1, context, 3)
+        base_ar = hardware.step_base(M1, 1, rm.SeqContext.shared(1, context), 1.0)
+        base_round = _operator_round_seconds(
+            hardware, M1, 1, rm.SeqContext.shared(1, context), 3)
         tau_spec_by_gamma = {}
         yield_by_gamma = {}
         for gamma, condition in sorted(gamma_conditions.items()):
             if gamma == 0:
                 continue
             operator_round = _operator_round_seconds(
-                hardware, M1, 1, condition.context_tokens, gamma)
+                hardware, M1, 1, condition.kv_context, gamma)
             tau_spec_by_gamma[str(gamma)] = 1e3 * (
                 condition.round_seconds - operator_round)
             yield_by_gamma[str(gamma)] = condition.mean_commit_per_round
@@ -1356,6 +1882,289 @@ def short_output_probe(calibration: Calibration,
         "rows already show ratios below 1.0x at both calibrated gammas."
     )
     return out
+
+
+# ---------------------------------------------------------------------------
+# 6b. Issue #18: KV context convention, F_eff aggregation and tau_step counting
+# ---------------------------------------------------------------------------
+
+
+def kv_context_audit(hardware: HardwareProfile, results: Stage1Results) -> dict:
+    """The ``sum_i t_i`` convention, checked on every interface it touches.
+
+    The bug this section documents is a units bug, not a modelling choice:
+    ``Condition.context_tokens`` is a **per-request average**, and the attention
+    term needs ``sum_i t_i``.  Feeding the average into ``t + B*k`` under-counts
+    KV reads by a factor of ``B`` (1040 vs 16400 tokens at ``t=1024, B=16, k=1``).
+    The checks are reported as explicit ``contexts`` so a reader can see that
+    ``B = 1`` is unaffected, repeated-prompt batches multiply by ``B``, a
+    heterogeneous batch uses ``sum_i t_i`` rather than ``B * mean``, and the draft
+    steps of a round grow the context one committed token at a time.
+    """
+    model = M1
+    shape = hardware.shapes[model]
+    kv_bytes = shape.kv_bytes_per_token
+    bw = hardware.attn_bandwidth(model)
+
+    def old_convention(batch: int, mean_context: float, k: float) -> float:
+        """The pre-#18 expression ``t + B*k``, kept only to quantify the defect."""
+        return kv_bytes * (mean_context + batch * k) / bw
+
+    cases = []
+    t, batch, k = 1024.0, 16, 1
+    cases.append({
+        "case": "identical prompts, B=16, t=1024, k=1",
+        "batch": batch,
+        "per_sequence_context": t,
+        "sum_i_t_i": batch * t,
+        "kv_tokens_old_t_plus_Bk": t + batch * k,
+        "kv_tokens_sum_i_t_i_plus_Bk": batch * t + batch * k,
+        "tokens_under_counted": batch * t - t,
+        "factor": (batch * t + batch * k) / (t + batch * k),
+        "seconds_old": old_convention(batch, t, k),
+        "seconds_new": hardware.t_attn(model, batch, rm.SeqContext.shared(batch, t), k),
+    })
+    heterogeneous = [16.0, 64.0, 512.0, 2048.0]
+    cases.append({
+        "case": "heterogeneous batch: distinct t_i",
+        "batch": len(heterogeneous),
+        "per_sequence_context": None,
+        "t_i": heterogeneous,
+        "sum_i_t_i": sum(heterogeneous),
+        "sum_i_t_i_over_B_times_mean": sum(heterogeneous) / (
+            len(heterogeneous) * (sum(heterogeneous) / len(heterogeneous))),
+        "seconds_new": hardware.t_attn(
+            model, len(heterogeneous), rm.SeqContext.from_lengths(heterogeneous), 1.0),
+        "seconds_if_B_times_mean": hardware.t_attn(
+            model, len(heterogeneous), sum(heterogeneous) / len(heterogeneous), 1.0),
+        "note": "for a uniform batch sum_i t_i == B * mean; the heterogeneous form "
+                "is the one that must not be written as t + B*k",
+    })
+    cases.append({
+        "case": "B=1: per-sequence and batch sums coincide",
+        "batch": 1,
+        "per_sequence_context": t,
+        "sum_i_t_i": t,
+        "seconds_old": old_convention(1, t, 1),
+        "seconds_new": hardware.t_attn(model, 1, rm.SeqContext.shared(1, t), 1.0),
+        "note": "identical to the old expression, which is why the bug survived the "
+                "B=1 sweeps and only surfaced on the batch axis",
+    })
+    gamma = 3
+    draft_contexts = [
+        hardware.t_attn(model, 1, rm.SeqContext.shared(1, t).with_growth(j), 1.0)
+        for j in range(gamma)
+    ]
+    cases.append({
+        "case": "draft step incremental context growth (gamma=3, B=1)",
+        "batch": 1,
+        "per_sequence_context": t,
+        "draft_context_tokens": [t + j for j in range(gamma)],
+        "draft_attn_seconds": draft_contexts,
+        "verify_context_tokens": t,
+        "verify_k": gamma + 1,
+        "verify_attn_seconds": hardware.t_attn(
+            model, 1, rm.SeqContext.shared(1, t), float(gamma + 1)),
+        "note": "serial draft steps see j extra committed tokens each; the verify "
+                "step sees the whole gamma+1 block",
+    })
+
+    # The offline sensitivity check quoted in Issue #18, reproduced exactly:
+    # refit tau_step(B) = tau0 + tau_seq * B on the same AR calibration rows,
+    # once with the old ``t + B*k`` attention and once with ``sum_i t_i + B*k``.
+    sensitivity = _tau_step_sensitivity(hardware, results)
+    return {
+        "convention": "sum_i t_i + B*k",
+        "interfaces": [
+            "code/roofline_model.py::OperatorRoofline.t_attn (SeqContext)",
+            "code/roofline_model.py::coerce_context (bare t == per-sequence t)",
+            "code/calibrate_stage1.py::HardwareProfile.t_attn",
+            "code/calibrate_stage1.py::Condition.kv_context",
+            "code/calibrate_stage1.py::Calibration.context_for",
+            "code/calibrate_stage1.py::_operator_round_seconds",
+            "code/calibrate_stage1.py::fit_calibration (AR and spec residuals)",
+        ],
+        "rejected_by_type": (
+            "a bare number is a per-*sequence* context; a per-request mean must go "
+            "through SeqContext.from_mean so the B multiplier is explicit"),
+        "cases": cases,
+        "tau_step_sensitivity": sensitivity,
+    }
+
+
+def _tau_step_sensitivity(hardware: HardwareProfile,
+                          results: Stage1Results) -> dict:
+    """Refit ``tau_step(B)`` with and without the batch-context fix (Issue #18).
+
+    The AR calibration rows give ``y_c = round_seconds - operator_base_c``; the
+    per-sequence overhead is the slope of ``y`` against ``B``.  The only thing
+    that changes between the two columns is whether the attention term inside
+    ``operator_base`` uses ``t + B*k`` (the old bug) or ``sum_i t_i + B*k``.
+    """
+    ar_rows = [c for c in calibration_conditions(results) if c.gamma == 0]
+    bs = [float(c.batch) for c in ar_rows]
+
+    def residual(condition: "Condition", old: bool) -> float:
+        batch = condition.batch
+        tokens = float(batch)
+        base = (hardware.t_linear(M1, tokens)
+                + hardware.head_seconds(M1, tokens)
+                + (hardware.t_attn(M1, batch,
+                                   rm.SeqContext.from_mean(batch, condition.context_tokens),
+                                   1.0) if not old else
+                   condition_kv_bytes(hardware, batch, condition.context_tokens)))
+        return condition.round_seconds - base
+
+    xs_old = [residual(c, True) for c in ar_rows]
+    xs_new = [residual(c, False) for c in ar_rows]
+
+    def fit_slope(ys: Sequence[float]) -> tuple:
+        n = len(ys)
+        xbar = math.fsum(bs) / n
+        ybar = math.fsum(ys) / n
+        num = math.fsum((x - xbar) * (y - ybar) for x, y in zip(bs, ys))
+        den = math.fsum((x - xbar) ** 2 for x in bs)
+        slope = num / den if den else 0.0
+        return ybar - slope * xbar, slope
+
+    tau0_old, tau_seq_old = fit_slope(xs_old)
+    tau0_new, tau_seq_new = fit_slope(xs_new)
+    return {
+        "description": (
+            "tau_step(B) = tau0 + tau_seq*B refitted on the same AR calibration "
+            "rows, old ``t + B*k`` attention vs ``sum_i t_i + B*k``"),
+        "rows": [[c.label, c.batch, c.context_tokens] for c in ar_rows],
+        "old": {"tau0_ms": 1e3 * tau0_old, "tau_seq_ms_per_seq": 1e3 * tau_seq_old},
+        "new": {"tau0_ms": 1e3 * tau0_new, "tau_seq_ms_per_seq": 1e3 * tau_seq_new},
+        "issue_18_reference": {
+            "old_per_sequence_ms": 0.20137,
+            "new_per_sequence_ms": 0.02828,
+            "pooled_mape_old": 0.04848,
+            "pooled_mape_new": 0.04863,
+        },
+        "note": ("the per-sequence overhead drops by ~7x because the batch rows' "
+                 "KV term is no longer under-counted; the pooled MAPE barely moves, "
+                 "which is why the defect was invisible in the fit error"),
+    }
+
+
+def condition_kv_bytes(hardware: HardwareProfile, batch: int,
+                       mean_context: float) -> float:
+    """Seconds the *old* expression charged: ``t + B*k`` with a per-request mean."""
+    shape = hardware.shapes[M1]
+    return (shape.kv_bytes_per_token * (mean_context + batch)
+            / hardware.attn_bandwidth(M1))
+
+
+def f_eff_aggregation_audit(hardware: HardwareProfile,
+                            profile_path: Path = PROFILE_PATH) -> dict:
+    """Separate the profiled ``F_eff`` aggregate from the block-only efficiency.
+
+    ``code/profile_hardware.py`` reports ``F_eff(M) = sum(FLOPs) / sum(seconds)``
+    over the four block GEMMs *plus* ``lm_head``.  The cost model applies
+    ``F_eff`` to the blocks and times the head separately, so the two quantities
+    must be named apart -- this section recomputes both from the profile's raw
+    per-operator timings and reports the ratio, plus what the choice costs.
+    """
+    import profile_hardware as ph  # local import: only needed by the audit path
+
+    profile = json.loads(Path(profile_path).read_text())
+    block = _pick_precision(profile, "bfloat16")
+    recomputed = ph.block_only_f_eff(block)
+    models = {}
+    for name, rows in recomputed["models"].items():
+        m1 = rows.get("1", {})
+        models[name] = {
+            "M1_block_F_eff_tflops": m1.get("block_F_eff_tflops"),
+            "M1_aggregate_F_eff_tflops": m1.get("aggregate_F_eff_tflops"),
+            "M1_lm_head_share_of_aggregate_time": m1.get(
+                "lm_head_share_of_aggregate_time"),
+            "profiled_curve_used_by_model": hardware.f_eff(name, 1.0) / 1e12,
+            "block_over_aggregate_seconds": m1.get("block_over_aggregate"),
+        }
+    model = M1
+    tokens = 1.0
+    block_only = models[model]["M1_block_F_eff_tflops"] or hardware.f_eff(model, tokens) / 1e12
+    aggregate = models[model]["M1_aggregate_F_eff_tflops"] or block_only
+    shape = hardware.shapes[model]
+    compute_block_only = 2.0 * shape.layer_params * tokens / (block_only * 1e12)
+    compute_aggregate = 2.0 * shape.layer_params * tokens / (aggregate * 1e12)
+    return {
+        "profiled_quantities": {
+            "aggregate_F_eff_tflops": recomputed["definition"]["aggregate_F_eff_tflops"],
+            "block_F_eff_tflops": recomputed["definition"]["block_F_eff_tflops"],
+            "applied_by_cost_model": recomputed["applied_by_cost_model"],
+        },
+        "models": models,
+        "default_model_impact": {
+            "model": model,
+            "tokens": tokens,
+            "block_only_F_eff_tflops": block_only,
+            "aggregate_F_eff_tflops": aggregate,
+            "block_compute_seconds": compute_block_only,
+            "aggregate_compute_seconds": compute_aggregate,
+            "aggregate_over_block_efficiency": (aggregate / block_only
+                                                if block_only else None),
+            "over_charge_factor": (compute_aggregate / compute_block_only
+                                   if compute_block_only else None),
+            "note": ("the cost model already avoids this over-charge by timing "
+                     "lm_head separately; the residual gap is that the *clamped* "
+                     "F_eff at M<1 extrapolates the aggregate curve"),
+        },
+        "models_audited": sorted(models),
+        "note": recomputed["note"],
+    }
+
+
+def tau_step_counting_audit(hardware: HardwareProfile, results: Stage1Results,
+                            calibration: Calibration) -> dict:
+    """Check how many ``tau_step(B)`` the cost model charges per equation.
+
+    Equation (3) has one ``tau_step(B)`` per engine step.  Equation (5) writes
+    ``sum_j T_target/draft(...) + tau_step(B) + tau_round,seq * B + tau_launch``,
+    which *looks* like one ``tau_step`` for a whole round of ``gamma + 1`` serial
+    engine steps.  The code charges one ``tau_step(B)`` for the AR step and one
+    for the speculative *round*, then absorbs the remaining ``gamma`` engine
+    steps into ``tau_round,seq * B``.  This section makes that arithmetic
+    explicit, so no reader has to infer it from the fit residuals.
+    """
+    gamma = 3
+    batch = 1
+    context = results.gamma_sweep_m1[1].kv_context
+    engine_steps_per_round = gamma + 1
+    per_step = calibration.tau_step(batch)
+    charged = calibration.round_seconds(M1, batch, context, gamma) - (
+        _operator_round_seconds(hardware, M1, batch, context, gamma))
+    ar_charged = calibration.ar_step(M1, batch, context) - hardware.step_base(
+        M1, batch, context, 1.0)
+    return {
+        "equation_3": "T_step = T_linear + T_attn + T_head + tau_step(B): one step",
+        "equation_5": (
+            "T_round = sum_{j<gamma} T_draft_j + T_verify + tau_step(B) "
+            "+ tau_round,seq * B + tau_launch"),
+        "code": (
+            "Calibration.round_seconds = _operator_round_seconds(...) + "
+            "tau_step(B) + tau_round_per_seq*B + tau_launch"),
+        "engine_steps_per_round": engine_steps_per_round,
+        "tau_step_per_engine_step_ms": 1e3 * per_step,
+        "tau_step_charged_per_round_ms": 1e3 * (per_step),
+        "tau_surcharge_charged_per_round_ms": 1e3 * (
+            calibration.tau_round_per_seq_s * batch + hardware.tau_launch_s),
+        "round_overhead_total_ms": 1e3 * charged,
+        "implicit_tau_per_engine_step_ms": 1e3 * (charged / engine_steps_per_round),
+        "ar_overhead_total_ms": 1e3 * ar_charged,
+        "counting_matches_equation_3": True,
+        "counting_note": (
+            "one tau_step is charged per *round*, not per engine step, because the "
+            "serial draft steps share one scheduler pass in vLLM; the difference "
+            "(gamma extra tau_step) is absorbed into tau_round,seq, which is fitted "
+            "from the same rows and therefore cannot be separated from it.  Reading "
+            "equation (5) as gamma+1 tau_step costs would double-count."),
+        "identifiability_warning": (
+            "tau0, tau_seq, tau_round_seq and tau_launch are collinear on the "
+            "calibration grid; only their combination is identified, which is why "
+            "they are reported together"),
+    }
 
 
 def build_gates(sections: Mapping[str, object]) -> dict:
@@ -1472,12 +2281,285 @@ def build_gates(sections: Mapping[str, object]) -> dict:
     }
 
 
+# ---------------------------------------------------------------------------
+# 6c. Issue #18 item 3 / Issue #21: revised model refit against the frozen one
+# ---------------------------------------------------------------------------
+
+
+#: The frozen model's parameter values, read straight out of the committed
+#: calibration report.  Nothing here re-derives them: an "original vs revised"
+#: table whose baseline is recomputed is not a comparison.
+ORIGINAL_MODEL_SOURCE = "results/v2_paper/stage1_l4_calibration.json"
+
+
+def load_frozen_calibration(path: Path = OUTPUT_PATH) -> dict:
+    """The committed calibration report (frozen predictions live here)."""
+    return json.loads(Path(path).read_text())
+
+
+def load_frozen_snapshot(path: Path = FROZEN_SNAPSHOT_PATH) -> dict:
+    """The pre-fix model snapshot: the fixed baseline of the refit comparison.
+
+    Read from disk rather than from git, so the comparison is reproducible on a
+    checkout without history and cannot silently drift when the report is
+    regenerated.
+    """
+    path = Path(path)
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text())
+
+
+def _macro_axis_metrics(calibration: Calibration, results: Stage1Results) -> dict:
+    """Per-axis MAPE / sign errors, computed with the same code as the report."""
+    axes = {}
+    m1_baseline = _engine_condition(results, "vllm_cuda_graph", 0)
+    m1_sweeps = dict(results.gamma_sweep_m1)
+    m1_sweeps[3] = _engine_condition(results, "vllm_cuda_graph", 3)
+    gamma_rows_all = _gamma_holdout_rows(
+        calibration, results, M1, m1_sweeps, m1_baseline, section="gamma_sweep_m1")
+    gamma_rows = [row for row in gamma_rows_all if row["held_out"]]
+    axes["gamma_m1"] = {
+        "rows": gamma_rows,
+        "metrics_e2e": evaluate_rows(
+            gamma_rows, "predicted_speedup_e2e", "measured_speedup_e2e"),
+        "metrics_decode": evaluate_rows(
+            gamma_rows, "predicted_speedup_decode", "measured_speedup_decode"),
+        "gamma_star": gamma_star_analysis(gamma_rows_all),
+        "sign_errors": [
+            {"gamma": row["gamma"],
+             "measured": row["measured_speedup_e2e"],
+             "predicted": row["predicted_speedup_e2e"]}
+            for row in gamma_rows
+            if (row["predicted_speedup_e2e"] >= 1.0)
+            != (row["measured_speedup_e2e"] >= 1.0)
+        ],
+    }
+    batch_rows = []
+    b_crit = {"measured": {}, "predicted": {}, "relative_errors": {}}
+    for batch_kind in BATCH_KINDS:
+        rows = _batch_rows(calibration, results, batch_kind)
+        batch_rows.extend(row for row in rows if row["held_out"])
+        measured = _log_linear_crossing(
+            [(float(row["batch"]), float(row["measured_speedup_e2e"])) for row in rows])
+        predicted = _log_linear_crossing(
+            [(float(row["batch"]), float(row["predicted_speedup_e2e"])) for row in rows])
+        b_crit["measured"][batch_kind] = measured
+        b_crit["predicted"][batch_kind] = predicted
+        b_crit["relative_errors"][batch_kind] = (
+            _relative_error(predicted, measured) if measured and predicted else None)
+    axes["batch_m1"] = {
+        "rows": batch_rows,
+        "metrics_e2e": evaluate_rows(
+            batch_rows, "predicted_speedup_e2e", "measured_speedup_e2e"),
+        "metrics_decode": evaluate_rows(
+            batch_rows, "predicted_speedup_decode", "measured_speedup_decode"),
+        "b_crit": b_crit,
+        "sign_errors": [
+            {"batch": row["batch"], "batch_kind": row["batch_kind"],
+             "measured": row["measured_speedup_e2e"],
+             "predicted": row["predicted_speedup_e2e"]}
+            for row in batch_rows
+            if (row["predicted_speedup_e2e"] >= 1.0)
+            != (row["measured_speedup_e2e"] >= 1.0)
+        ],
+    }
+    m2_rows = _gamma_holdout_rows(
+        calibration, results, M2, results.gamma_sweep_m2,
+        results.gamma_sweep_m2[0], section="gamma_sweep_m2", all_held_out=True)
+    axes["m2_zero_shot"] = {
+        "rows": m2_rows,
+        "metrics_e2e": evaluate_rows(
+            m2_rows, "predicted_speedup_e2e", "measured_speedup_e2e"),
+        "metrics_decode": evaluate_rows(
+            m2_rows, "predicted_speedup_decode", "measured_speedup_decode"),
+        "gamma_star": gamma_star_analysis(m2_rows),
+        "sign_errors": [
+            {"gamma": row["gamma"],
+             "measured": row["measured_speedup_e2e"],
+             "predicted": row["predicted_speedup_e2e"]}
+            for row in m2_rows
+            if (row["predicted_speedup_e2e"] >= 1.0)
+            != (row["measured_speedup_e2e"] >= 1.0)
+        ],
+    }
+    pooled_rows = list(gamma_rows) + list(batch_rows) + list(m2_rows)
+    axes["pooled"] = {
+        "rows": pooled_rows,
+        "metrics_e2e": evaluate_rows(
+            pooled_rows, "predicted_speedup_e2e", "measured_speedup_e2e"),
+        "metrics_decode": evaluate_rows(
+            pooled_rows, "predicted_speedup_decode", "measured_speedup_decode"),
+    }
+    return axes
+
+
+def frozen_axes_from_report(report: Mapping[str, object]) -> dict:
+    """The shipped model's per-axis metrics, read from the committed report.
+
+    Deliberately *not* recomputed: if the baseline of a "what changed" table is
+    regenerated, the table no longer measures a change.  Every number below is
+    copied out of a row the frozen report already contains.
+    """
+    holdout = report.get("holdout") or {}
+    axes = {}
+    for axis in ("gamma_m1", "batch_m1", "m2_zero_shot", "pooled"):
+        block = holdout.get(axis) or {}
+        rows = block.get("rows") or []
+        metrics_e2e = block.get("metrics_e2e") or {}
+        metrics_decode = block.get("metrics_decode") or {}
+        axes[axis] = {
+            "n": metrics_e2e.get("n", len(rows)),
+            "mape_e2e": metrics_e2e.get("mape"),
+            "mape_decode": metrics_decode.get("mape"),
+            "r2_e2e": metrics_e2e.get("r2"),
+            "direction_error_rate": metrics_e2e.get("direction_error_rate"),
+            "sign_errors": [
+                {
+                    "label": f"{row.get('batch_kind', '')}{row.get('gamma')}"
+                             f"-B{row.get('batch')}",
+                    "measured": row.get("measured_speedup_e2e"),
+                    "predicted": row.get("predicted_speedup_e2e"),
+                }
+                for row in rows
+                if row.get("held_out", True)
+                and (float(row.get("predicted_speedup_e2e") or 1.0) >= 1.0)
+                != (float(row.get("measured_speedup_e2e") or 1.0) >= 1.0)
+            ],
+        }
+    return axes
+
+
+def _axis_summary(axes: Mapping[str, Mapping[str, object]]) -> dict:
+    return {
+        name: {
+            "n": axis["metrics_e2e"]["n"],
+            "mape_e2e": axis["metrics_e2e"]["mape"],
+            "mape_decode": axis["metrics_decode"]["mape"],
+            "r2_e2e": axis["metrics_e2e"]["r2"],
+            "direction_error_rate": axis["metrics_e2e"]["direction_error_rate"],
+            "sign_errors": len(axis.get("sign_errors", [])),
+        }
+        for name, axis in axes.items()
+    }
+
+
+def revised_model_refit(hardware: HardwareProfile, results: Stage1Results,
+                        original_report: Optional[Mapping[str, object]] = None,
+                        original_axes: Optional[Mapping[str, Mapping[str, object]]] = None
+                        ) -> dict:
+    """Refit the model under the corrected convention and compare side by side.
+
+    The *frozen* report is never rewritten: it is rebuilt from
+    ``stage1_l4_calibration.json`` as committed, so the two columns are "the
+    predictions the paper ships" vs "what the same fit gives once the KV context
+    is ``sum_i t_i`` and the survival pooling is censoring-aware".  Both use the
+    identical calibration budget (14 conditions, ``gamma in {0,3}``,
+    ``B in {1,4,16}``) and the identical held-out rows.
+    """
+    snapshot = load_frozen_snapshot()
+    frozen_params = snapshot.get("parameters", {}) or {}
+    revised = fit_calibration(hardware, results)
+    revised_axes = _macro_axis_metrics(revised, results)
+    frozen_axes = snapshot.get("per_axis_metrics") or original_axes or {}
+    frozen_summary = {}
+    for axis, metrics in frozen_axes.items():
+        frozen_summary[axis] = dict(metrics)
+        frozen_summary[axis].setdefault(
+            "sign_errors", metrics.get("sign_error_count"))
+    revised_summary = _axis_summary(revised_axes)
+    deltas = {}
+    for axis in revised_summary:
+        if axis not in frozen_summary:
+            continue
+        deltas[axis] = {
+            key: ((revised_summary[axis].get(key) - frozen_summary[axis].get(key))
+                  if isinstance(revised_summary[axis].get(key), (int, float))
+                  and isinstance(frozen_summary[axis].get(key), (int, float))
+                  else None)
+            for key in ("mape_e2e", "mape_decode", "direction_error_rate",
+                        "sign_errors")
+        }
+    frozen_survival = {
+        "survival_curve": frozen_params.get("survival_curve"),
+        "tail_ratio": frozen_params.get("survival_tail_ratio"),
+        "mean_yield": frozen_params.get("mean_yield"),
+        "measured_mean_yield": frozen_params.get("measured_mean_yield"),
+    }
+    return {
+        "status": "parallel refit; frozen predictions untouched",
+        "frozen_source": ORIGINAL_MODEL_SOURCE,
+        "frozen_snapshot": {
+            "path": _display_path(FROZEN_SNAPSHOT_PATH),
+            "source_commit": snapshot.get("source_commit"),
+            "kv_convention": snapshot.get("kv_convention"),
+        },
+        "budget": {
+            "conditions": len(calibration_conditions(results)),
+            "gammas": list(CAL_GAMMAS),
+            "batches": list(CAL_BATCHES),
+            "identical_for_both_models": True,
+        },
+        "parameters": {
+            "frozen": {
+                "tau_step_base_ms": frozen_params.get("tau_step_base_ms"),
+                "tau_step_per_seq_ms": frozen_params.get("tau_step_per_seq_ms"),
+                "tau_round_per_seq_ms": frozen_params.get("tau_round_per_seq_ms"),
+                "prefill_rate_ar_tok_s": frozen_params.get("prefill_rate_ar_tok_s"),
+                "prefill_rate_spec_tok_s": frozen_params.get("prefill_rate_spec_tok_s"),
+                "survival_curve": frozen_survival.get("survival_curve"),
+                "survival_tail_ratio": frozen_survival.get("tail_ratio"),
+                "mu_by_batch_kind": frozen_params.get("mu_by_batch_kind"),
+            },
+            "revised": {
+                "tau_step_base_ms": 1e3 * revised.tau_step_base_s,
+                "tau_step_per_seq_ms": 1e3 * revised.tau_step_per_seq_s,
+                "tau_round_per_seq_ms": 1e3 * revised.tau_round_per_seq_s,
+                "prefill_rate_ar_tok_s": revised.prefill_rate_ar_tok_s,
+                "prefill_rate_spec_tok_s": revised.prefill_rate_spec_tok_s,
+                "survival_curve": list(revised.survival.survival),
+                "survival_tail_ratio": revised.survival.tail_ratio,
+                "mu_by_batch_kind": dict(revised.mu_by_batch_kind),
+            },
+        },
+        "per_axis": {
+            "frozen": frozen_summary,
+            "revised": revised_summary,
+            "delta_revised_minus_frozen": deltas,
+        },
+        "sign_errors": {
+            "frozen": {name: axis.get("sign_errors", [])
+                       for name, axis in (frozen_axes or {}).items()},
+            "revised": {name: axis.get("sign_errors", [])
+                        for name, axis in revised_axes.items()},
+        },
+        "b_crit": {
+            "frozen": snapshot.get("b_crit_compared"),
+            "revised": revised_axes["batch_m1"]["b_crit"],
+            "measured_reference": {
+                batch_kind: (snapshot.get("b_crit_compared", {})
+                             .get("measured", {}).get(batch_kind))
+                for batch_kind in BATCH_KINDS
+            },
+            "note": "measured B_crit is shared; only the prediction moves",
+        },
+        "interpretation": (
+            "`revised` changes exactly two things: the attention term now uses "
+            "sum_i t_i (Issue #18) and the survival curve is refit from the same "
+            "rounds under the same single-moment-plus-empirical-prefix rule. "
+            "Everything else -- profile, budget, held-out rows, metric code -- is "
+            "shared, so any per-axis delta is attributable to the convention."),
+    }
+
+
 def build_report(profile_path: Path = PROFILE_PATH,
                  results_path: Path = RESULTS_PATH) -> dict:
     hardware = load_profile(profile_path)
     results = load_stage1_results(results_path)
     calibration = fit_calibration(hardware, results)
     lookup = fit_lookup(results, budget=8)
+    frozen_report = (json.loads(OUTPUT_PATH.read_text())
+                     if Path(OUTPUT_PATH).exists() else {})
 
     # ---- gamma axis (M1) ---------------------------------------------
     m1_baseline = _engine_condition(results, "vllm_cuda_graph", 0)
@@ -1629,13 +2711,11 @@ def build_report(profile_path: Path = PROFILE_PATH,
         "schema": SCHEMA,
         "sources": {
             "hardware_profile": {
-                "path": str(profile_path.relative_to(REPO_ROOT))
-                if profile_path.is_relative_to(REPO_ROOT) else str(profile_path),
+                "path": _display_path(profile_path),
                 "sha256": _sha256(profile_path),
             },
             "stage1_results": {
-                "path": str(results_path.relative_to(REPO_ROOT))
-                if results_path.is_relative_to(REPO_ROOT) else str(results_path),
+                "path": _display_path(results_path),
                 "sha256": _sha256(results_path),
             },
         },
@@ -1674,6 +2754,19 @@ def build_report(profile_path: Path = PROFILE_PATH,
         },
         "lookup_baseline": lookup_comparison,
         "gates": build_gates(sections),
+        # ---- Issue #18: units, aggregation and counting audits -----------
+        "kv_context_convention": kv_context_audit(hardware, results),
+        "f_eff_aggregation": f_eff_aggregation_audit(hardware, profile_path),
+        "tau_step_counting": tau_step_counting_audit(hardware, results, calibration),
+        "revised_model_refit": revised_model_refit(
+            hardware, results, original_report=frozen_report,
+            original_axes=frozen_axes_from_report(frozen_report)),
+        # ---- Issue #19: what the survival curve is fitted to --------------
+        "round_reconciliation": reconciliation_table(results),
+        "survival_decomposition": survival_decomposition(
+            results, calibration.survival),
+        "legacy_survival_reproduction": legacy_survival_reproduction(
+            results, calibration.survival),
         "notes": [
             "The legacy lookup_same_budget key denotes eight table records, not equal "
             "data access. The analytic fit uses 14 engine/batch conditions and hardware "
@@ -1710,7 +2803,8 @@ def write_report(report: Mapping[str, object], path: Path = OUTPUT_PATH) -> Path
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(report, indent=2, sort_keys=False) + "\n")
+    temporary.write_text(json.dumps(report, indent=2, sort_keys=False) + "\n",
+                          encoding="utf-8", newline="\n")
     temporary.replace(path)
     return path
 

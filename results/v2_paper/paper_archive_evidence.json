@@ -12,8 +12,8 @@
       },
       "stage1_l4_calibration": {
         "path": "results/v2_paper/stage1_l4_calibration.json",
-        "bytes": 110344,
-        "sha256": "cb574b3c438ab661eef58184bf6f31bf3b06295c46fe17396520db7859112e39"
+        "bytes": 153099,
+        "sha256": "3d70b82930d4fe719d833e0ea2edc6ede1bfb3280274a1da7f5f2723041ead13"
       },
       "hardware_profile_l4": {
         "path": "results/v2_paper/hardware_profile_l4.json",
@@ -11891,8 +11891,8 @@
         "questions_faster_at_calibration_gamma": 1,
         "n_questions": 8,
         "mean_output_tokens_at_calibration_gamma": 5.0,
-        "calibration_predicted_at_mean_output": 1.205257076998,
-        "measured_over_predicted_at_mean_output": 0.534927686219,
+        "calibration_predicted_at_mean_output": 1.211338105847,
+        "measured_over_predicted_at_mean_output": 0.532242299971,
         "length_matched": {
           "n_questions": 8,
           "ratio": 0.644725379498,
@@ -11903,8 +11903,8 @@
           "direction": "spec_slower",
           "questions_faster": 1,
           "mean_output_tokens": 5.0,
-          "calibration_predicted_at_mean_output": 1.205257076998,
-          "measured_over_predicted_at_mean_output": 0.534927686219
+          "calibration_predicted_at_mean_output": 1.211338105847,
+          "measured_over_predicted_at_mean_output": 0.532242299971
         },
         "nq_direction_failure": {
           "failure": true,
@@ -11928,8 +11928,8 @@
         "questions_faster_at_calibration_gamma": 3,
         "n_questions": 8,
         "mean_output_tokens_at_calibration_gamma": 13.5,
-        "calibration_predicted_at_mean_output": 1.842478430307,
-        "measured_over_predicted_at_mean_output": 0.608486325824,
+        "calibration_predicted_at_mean_output": 1.849280348792,
+        "measured_over_predicted_at_mean_output": 0.606248225803,
         "length_matched": {
           "n_questions": 7,
           "ratio": 0.877421120129,
@@ -11940,8 +11940,8 @@
           "direction": "spec_slower",
           "questions_faster": 2,
           "mean_output_tokens": 8.571428571429,
-          "calibration_predicted_at_mean_output": 1.601110769528,
-          "measured_over_predicted_at_mean_output": 0.548007756133
+          "calibration_predicted_at_mean_output": 1.606777046342,
+          "measured_over_predicted_at_mean_output": 0.546075214434
         },
         "nq_direction_failure": {
           "failure": true,
@@ -13664,7 +13664,7 @@
           "M1": {
             "calibration_gamma": 3,
             "mean_output_tokens": 5.0,
-            "predicted_at_mean_output": 1.205257076998,
+            "predicted_at_mean_output": 1.211338105847,
             "measured_ratio": 0.644725379498,
             "measured_ci95": [
               0.498440585822,
@@ -13681,7 +13681,7 @@
           "M2": {
             "calibration_gamma": 5,
             "mean_output_tokens": 13.5,
-            "predicted_at_mean_output": 1.842478430307,
+            "predicted_at_mean_output": 1.849280348792,
             "measured_ratio": 1.121122930467,
             "measured_ci95": [
               0.733307871895,
@@ -13911,7 +13911,7 @@
             "1": 1.798780487804878,
             "2": 2.4969512195121952,
             "3": 3.100609756097561,
-            "5": 4.081584910644422,
+            "5": 4.0815849106444215,
             "8": 5.122642450064736
           }
         },
@@ -13933,7 +13933,7 @@
         "claim": {
           "check": "beats_same_budget_lookup",
           "observations": {
-            "analytic_over_lookup_mape_ratio": 0.2486880435427845,
+            "analytic_over_lookup_mape_ratio": 0.2576447827986895,
             "analytic_direction_error": 0.0,
             "lookup_direction_error": 0.1875
           },

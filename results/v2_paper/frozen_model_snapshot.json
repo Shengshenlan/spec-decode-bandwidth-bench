@@ -1,0 +1,91 @@
+{
+  "schema": "frozen-model-snapshot/v1",
+  "description": "The model as shipped before the Issue #18 KV-context fix. Copied from the committed results/v2_paper/stage1_l4_calibration.json at the start of the fix, so the 'original vs revised' table has a fixed baseline that does not depend on git history.",
+  "source_commit": "f957c89",
+  "source_path": "results/v2_paper/stage1_l4_calibration.json",
+  "parameters": {
+    "tau_step_base_ms": 0.7135693319979308,
+    "tau_step_per_seq_ms": 0.2013709018305407,
+    "tau_round_per_seq_ms": 0.722089712251402,
+    "prefill_rate_ar_tok_s": 17273.44365946149,
+    "prefill_rate_spec_tok_s": 14016.21701867889,
+    "survival_curve": [
+      0.7987804878048781,
+      0.698170731707317,
+      0.6036585365853658
+    ],
+    "survival_hazard": [
+      0.7987804878048781,
+      0.8740458015267174,
+      0.8646288209606987
+    ],
+    "survival_tail_ratio": 0.8693245601268231,
+    "measured_mean_yield": 3.100609756097561,
+    "mean_yield": {
+      "1": 1.798780487804878,
+      "2": 2.4969512195121952,
+      "3": 3.100609756097561,
+      "5": 4.081584910644422,
+      "8": 5.122642450064736
+    },
+    "mu_by_batch_kind": {
+      "identical": 3.657142857142857,
+      "diverse": 3.173574034952948
+    },
+    "fit_mape": {
+      "ar_step": 0.00828403436763443,
+      "spec_round": 0.015868252703512806,
+      "prefill": 0.054771117916551516
+    }
+  },
+  "per_axis_metrics": {
+    "gamma_m1": {
+      "n": 4,
+      "mape_e2e": 0.0752934450778299,
+      "mape_decode": 0.054047872374816446,
+      "r2_e2e": -1.2381043064198196,
+      "direction_error_rate": 0.0,
+      "sign_error_count": 0
+    },
+    "batch_m1": {
+      "n": 8,
+      "mape_e2e": 0.037229782293571795,
+      "mape_decode": 0.05569405697296518,
+      "r2_e2e": 0.9733068575866558,
+      "direction_error_rate": 0.0,
+      "sign_error_count": 0
+    },
+    "m2_zero_shot": {
+      "n": 4,
+      "mape_e2e": 0.04415011240356684,
+      "mape_decode": 0.03233220599231848,
+      "r2_e2e": 0.7373208144802993,
+      "direction_error_rate": 0.0,
+      "sign_error_count": 0
+    },
+    "pooled": {
+      "n": 16,
+      "mape_e2e": 0.048475780517135074,
+      "mape_decode": 0.04944204807826631,
+      "r2_e2e": 0.9476233062976324,
+      "direction_error_rate": 0.0,
+      "sign_error_count": 0
+    }
+  },
+  "b_crit_compared": {
+    "measured": {
+      "identical": 35.02476609551113,
+      "diverse": 23.04435025061179
+    },
+    "predicted": {
+      "identical": 41.443715355197654,
+      "diverse": 28.17463229457152
+    },
+    "relative_errors": {
+      "identical": 0.18326886872512738,
+      "diverse": 0.22262645673090864
+    }
+  },
+  "kv_convention": "t + B*k  (per-request mean treated as a per-sequence length)",
+  "note": "This file is read-only input to revised_model_refit(); nothing regenerates it.  Frozen predictions in the calibration report are never rewritten by the fix."
+}
