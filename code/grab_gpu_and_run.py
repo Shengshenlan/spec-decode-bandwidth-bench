@@ -54,11 +54,10 @@ AUTH_ERROR_MARKERS = (
     "Unauthorized",
     "not authenticated",
     "invalid_grant",
-    "credentials",
     "RefreshError",
-    "OAuth",
-    "login",
-    "401",
+    "HTTP 401",
+    "401 Client Error",
+    "status 401",
 )
 RETRYABLE_MARKERS = (
     "Service Unavailable",
