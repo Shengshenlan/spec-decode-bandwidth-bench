@@ -63,7 +63,7 @@ RATIOS = ['1.5', '2', '3', '4', '5', '6', '8', '10', '11', '12', '13', '256']
 
 
 def frozen_prediction():
-    probe = read(DATA / 'stage1_l4_calibration.json')['holdout']['m2_zero_shot']['nq_short_output']
+    probe = read(DATA / 'frozen_model_snapshot.json')['nq_short_output']
     return {
         'M1': {'gamma': probe['qwen2.5-1.5b-instruct']['gamma'],
                'by_length': probe['qwen2.5-1.5b-instruct']['speedup_by_length'],
@@ -111,17 +111,13 @@ def full_l4_curve():
     pred = frozen_prediction()
     lines = ['| forced L | M1 measured | 95% CI | M1 frozen prediction | M1 visible match | M2 measured | 95% CI | M2 frozen prediction | M2 visible match |',
              '|--:|--:|--:|--:|--:|--:|--:|--:|--:|']
-    columns = {
-        'M1': {'2': '0.631', '3': '0.838', '4': '1.035', '8': '1.243', '16': '1.390',
-               '32': '1.492', '64': '1.533', '256': '1.573'},
-        'M2': {'2': '0.623', '3': '0.897', '4': '1.148', '8': '1.565', '16': '1.888',
-               '32': '2.074', '64': '2.161', '256': '2.237'},
-    }
     for length in LENGTHS:
         a = l4['M1'][str(length)]
         b = l4['M2'][str(length)]
-        pa = columns['M1'].get(str(length), '--')
-        pb = columns['M2'].get(str(length), '--')
+        pa_v = pred['M1']['by_length'].get(str(length))
+        pb_v = pred['M2']['by_length'].get(str(length))
+        pa = f'{pa_v:.3f}' if pa_v is not None else '--'
+        pb = f'{pb_v:.3f}' if pb_v is not None else '--'
         lines.append(f'| {length} | {a["request_speedup"]:.3f} | {ci(a["request_ci95"])} | {pa} | '
                      f'{a["visible_matches"]}/{a["n_pairs"]} | {b["request_speedup"]:.3f} | {ci(b["request_ci95"])} | '
                      f'{pb} | {b["visible_matches"]}/{b["n_pairs"]} |')

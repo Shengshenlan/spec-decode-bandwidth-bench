@@ -11232,8 +11232,8 @@
       },
       {
         "path": "results/v2_paper/frozen_model_snapshot.json",
-        "bytes": 2893,
-        "sha256": "220034e2091605e7c103aaff3794394060837258eb8694dfdb4bbcbaae2280ac",
+        "bytes": 5921,
+        "sha256": "b1b0bc4db7a244aa6c3c3fc4e427772c333b826bfdaa3bb783c7a6dc4937fb4e",
         "scoring_support": "unclassified",
         "detail": "not inspected by this audit"
       },

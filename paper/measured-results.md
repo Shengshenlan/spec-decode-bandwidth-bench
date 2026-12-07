@@ -15,14 +15,14 @@ Both tables below are cells of `results/v2_paper/prospective/l4-shapes-1-M1.summ
 | 2 | 0.617 | [0.607, 0.626] | 0.631 | 8/8 | 0.607 | [0.594, 0.628] | 0.623 | 8/8 |
 | 3 | 0.749 | [0.623, 0.841] | 0.838 | 8/8 | 0.735 | [0.641, 0.864] | 0.897 | 8/8 |
 | 4 | 0.960 | [0.803, 1.072] | 1.035 | 8/8 | 0.809 | [0.735, 0.967] | 1.148 | 6/8 |
-| 5 | 1.173 | [0.953, 1.343] | -- | 8/8 | 0.948 | [0.769, 1.193] | -- | 6/8 |
-| 6 | 1.059 | [1.051, 1.067] | -- | 8/8 | 1.036 | [0.829, 1.380] | -- | 6/8 |
+| 5 | 1.173 | [0.953, 1.343] | 1.205 | 8/8 | 0.948 | [0.769, 1.193] | 1.359 | 6/8 |
+| 6 | 1.059 | [1.051, 1.067] | 1.102 | 8/8 | 1.036 | [0.829, 1.380] | 1.541 | 6/8 |
 | 8 | 1.272 | [1.115, 1.376] | 1.243 | 6/8 | 1.020 | [0.888, 1.206] | 1.565 | 6/8 |
-| 12 | 1.366 | [1.233, 1.533] | -- | 6/8 | 1.141 | [0.923, 1.452] | -- | 6/8 |
+| 12 | 1.366 | [1.233, 1.533] | 1.336 | 6/8 | 1.141 | [0.923, 1.452] | 1.815 | 6/8 |
 | 16 | 1.305 | [1.167, 1.482] | 1.390 | 4/8 | 1.174 | [0.874, 1.536] | 1.888 | 6/8 |
-| 32 | 1.521 | [1.370, 1.711] | 1.492 | 4/8 | 1.343 | [1.006, 1.692] | 2.074 | 6/8 |
+| 32 | 1.521 | [1.370, 1.711] | 1.482 | 4/8 | 1.343 | [1.006, 1.692] | 2.066 | 6/8 |
 | 64 | 1.527 | [1.342, 1.772] | 1.533 | 2/8 | 1.558 | [1.255, 1.858] | 2.161 | 2/8 |
-| 128 | 1.731 | [1.583, 1.909] | -- | 2/8 | 1.704 | [1.310, 2.277] | -- | 2/8 |
+| 128 | 1.731 | [1.583, 1.909] | 1.560 | 2/8 | 1.704 | [1.310, 2.277] | 2.211 | 2/8 |
 | 256 | 1.838 | [1.687, 1.978] | 1.573 | 2/8 | 1.866 | [1.425, 2.612] | 2.237 | 2/8 |
 
 Table: **Measured fixed-length curve on the L4 (E0, issue #14).** "Frozen prediction" is the short-output probe from the calibration report (M1 gamma=3, M2 gamma=5), shown only at the lengths the probe prints. `visible match` counts pairs whose re-tokenized visible text is identical; a forced length keeps the token count equal but lets the text differ, so 2/8 at 256 tokens is expected rather than a defect.
@@ -33,29 +33,29 @@ The point estimates cross parity at **L=5 for M1** and at **L=6 for M2** on this
 
 | model | gamma | L | frozen L4 prediction | L4 measured | 95% CI (4 prompts x 2 reps) | error | direction |
 |:--|--:|--:|--:|--:|--:|--:|:--|
-| M1 | 3 | 2 | 0.633x | **0.617x** | [0.607, 0.626] | -2.5% | same sign |
-| M1 | 3 | 3 | 0.842x | **0.749x** | [0.623, 0.841] | -11.0% | same sign |
-| M1 | 3 | 4 | 1.040x | **0.960x** | [0.803, 1.072] | -7.8% | inconclusive (interval spans 1) |
-| M1 | 3 | 5 | 1.211x | **1.173x** | [0.953, 1.343] | -3.1% | inconclusive (interval spans 1) |
-| M1 | 3 | 8 | 1.250x | **1.272x** | [1.115, 1.376] | +1.7% | same sign |
-| M1 | 3 | 16 | 1.399x | **1.305x** | [1.167, 1.482] | -6.8% | same sign |
-| M1 | 3 | 64 | 1.544x | **1.527x** | [1.342, 1.772] | -1.1% | same sign |
-| M1 | 3 | 256 | 1.585x | **1.838x** | [1.687, 1.978] | +16.0% | same sign |
-| M2 | 5 | 2 | 0.625x | **0.607x** | [0.594, 0.628] | -2.9% | same sign |
-| M2 | 5 | 3 | 0.900x | **0.735x** | [0.641, 0.864] | -18.3% | same sign |
-| M2 | 5 | 4 | 1.152x | **0.809x** | [0.735, 0.967] | -29.7% | **sign error** |
-| M2 | 5 | 5 | 1.363x | **0.948x** | [0.769, 1.193] | -30.4% | inconclusive (interval spans 1) |
-| M2 | 5 | 8 | 1.571x | **1.020x** | [0.888, 1.206] | -35.1% | inconclusive (interval spans 1) |
-| M2 | 5 | 16 | 1.895x | **1.174x** | [0.874, 1.536] | -38.0% | inconclusive (interval spans 1) |
-| M2 | 5 | 64 | 2.170x | **1.558x** | [1.255, 1.858] | -28.2% | same sign |
-| M2 | 5 | 256 | 2.246x | **1.866x** | [1.425, 2.612] | -16.9% | same sign |
+| M1 | 3 | 2 | 0.631x | **0.617x** | [0.607, 0.626] | -2.1% | same sign |
+| M1 | 3 | 3 | 0.838x | **0.749x** | [0.623, 0.841] | -10.6% | same sign |
+| M1 | 3 | 4 | 1.035x | **0.960x** | [0.803, 1.072] | -7.3% | inconclusive (interval spans 1) |
+| M1 | 3 | 5 | 1.205x | **1.173x** | [0.953, 1.343] | -2.7% | inconclusive (interval spans 1) |
+| M1 | 3 | 8 | 1.243x | **1.272x** | [1.115, 1.376] | +2.3% | same sign |
+| M1 | 3 | 16 | 1.390x | **1.305x** | [1.167, 1.482] | -6.2% | same sign |
+| M1 | 3 | 64 | 1.533x | **1.527x** | [1.342, 1.772] | -0.4% | same sign |
+| M1 | 3 | 256 | 1.573x | **1.838x** | [1.687, 1.978] | +16.8% | same sign |
+| M2 | 5 | 2 | 0.623x | **0.607x** | [0.594, 0.628] | -2.7% | same sign |
+| M2 | 5 | 3 | 0.897x | **0.735x** | [0.641, 0.864] | -18.0% | same sign |
+| M2 | 5 | 4 | 1.148x | **0.809x** | [0.735, 0.967] | -29.5% | **sign error** |
+| M2 | 5 | 5 | 1.359x | **0.948x** | [0.769, 1.193] | -30.2% | inconclusive (interval spans 1) |
+| M2 | 5 | 8 | 1.565x | **1.020x** | [0.888, 1.206] | -34.9% | inconclusive (interval spans 1) |
+| M2 | 5 | 16 | 1.888x | **1.174x** | [0.874, 1.536] | -37.8% | inconclusive (interval spans 1) |
+| M2 | 5 | 64 | 2.161x | **1.558x** | [1.255, 1.858] | -27.9% | same sign |
+| M2 | 5 | 256 | 2.237x | **1.866x** | [1.425, 2.612] | -16.6% | same sign |
 
 Table: **Frozen prediction versus measured L4 speedup (issue #14).** The L4 measurement is the same device, dtype, engine and CUDA Graph mode the model was calibrated on; the model still shifted its own crossover. Intervals are prompt-clustered.
 
 Two cells carry the argument.
 
-* **M1 at L=4.** Predicted **1.040x**, measured **0.960x** with a 95% interval of [0.803, 1.072]. The interval **crosses 1.0**, so the correct label is *inconclusive*: the measurement cannot reject parity and cannot confirm the predicted win either. The point estimate is -7.8% off the prediction, and the neighbouring lengths behave the same way (L=5 1.173, L=6 1.059), so the honest statement is that the L=4 cell of the frozen curve is not resolved at this sample size.
-* **M2 at L=4.** Predicted **1.152x**, measured **0.809x** with a 95% interval of [0.735, 0.967]. Here the interval lies **entirely below 1.0**, so this is a clear directional falsification on the calibrated device: the frozen curve said speculation already pays for the 3B target at four output tokens, and the measurement says it loses. Four of the eight measured pairs also differ in visible text (`6/8` identical), which does not repair a ratio of totals.
+* **M1 at L=4.** Predicted **1.035x**, measured **0.960x** with a 95% interval of [0.803, 1.072]. The interval **crosses 1.0**, so the correct label is *inconclusive*: the measurement cannot reject parity and cannot confirm the predicted win either. The point estimate is -7.3% off the prediction, and the neighbouring lengths behave the same way (L=5 1.173, L=6 1.059), so the honest statement is that the L=4 cell of the frozen curve is not resolved at this sample size.
+* **M2 at L=4.** Predicted **1.148x**, measured **0.809x** with a 95% interval of [0.735, 0.967]. Here the interval lies **entirely below 1.0**, so this is a clear directional falsification on the calibrated device: the frozen curve said speculation already pays for the 3B target at four output tokens, and the measurement says it loses. Two of the eight measured pairs also differ in visible text (`6/8` identical), which does not repair a ratio of totals.
 
 ### A sharper word for the M4 result
 
@@ -457,9 +457,9 @@ The M4 run is the frozen protocol executed on hardware that needed no cloud allo
 
 ### Varying one length at a time
 
-Four fixed prompt endings were front-padded to exactly 256 tokens; for each we forced 12 output lengths from 2 to 256 with EOS suppressed, twice. The two passes share prompts in the bootstrap, so the intervals resample four prompts, not eight independent ones. The frozen L4 model predicts **1.040x** for M1 at four output tokens, i.e. that speculation already pays there. Measured, it is **0.761x** ([0.728, 0.795]); at 256 tokens it is still **0.933x** ([0.815, 1.071]). No tested length has a point estimate above one, and the 256 interval covers a win, so we claim a sub-parity curve, not a loss on every prompt. Holding output at 32 and raising input to 2,048, 4,096 and 8,192 tokens gives 0.805, 0.756 and 0.757. These are context-cost probes, not retrieval-quality measurements.
+Four fixed prompt endings were front-padded to exactly 256 tokens; for each we forced 12 output lengths from 2 to 256 with EOS suppressed, twice. The two passes share prompts in the bootstrap, so the intervals resample four prompts, not eight independent ones. The frozen L4 model predicts **1.035x** for M1 at four output tokens, i.e. that speculation already pays there. Measured, it is **0.761x** ([0.728, 0.795]); at 256 tokens it is still **0.933x** ([0.815, 1.071]). No tested length has a point estimate above one, and the 256 interval covers a win, so we claim a sub-parity curve, not a loss on every prompt. Holding output at 32 and raising input to 2,048, 4,096 and 8,192 tokens gives 0.805, 0.756 and 0.757. These are context-cost probes, not retrieval-quality measurements.
 
-The alternative explanation for a sub-parity curve is that the 1.5B target is simply too small to amortize the draft on this device, where the four-bit kernel may already be latency-bound. We therefore ran a second, post-hoc sensitivity with the same draft, toolchain, precision and $\gamma$ taken from the L4 choice for M2 ($\gamma=5$), swapping in the 3B M2 snapshot and evaluating the same 96 fixed-length pairs, the same 100 NQ questions, and the 240 prespecified Spec-Bench held-out items. The larger target narrows the gap but does not restore the prediction: at four tokens it measures **0.898x** ([0.854, 0.938]) against a predicted **1.152x**, and only the 256-token cell reaches parity at **1.006x** ([0.819, 1.300]), whose interval spans 0.82--1.30. So the falsified quantity is the *level* of the short-output curve on this deployment, for both target sizes, not one small model's miss.
+The alternative explanation for a sub-parity curve is that the 1.5B target is simply too small to amortize the draft on this device, where the four-bit kernel may already be latency-bound. We therefore ran a second, post-hoc sensitivity with the same draft, toolchain, precision and $\gamma$ taken from the L4 choice for M2 ($\gamma=5$), swapping in the 3B M2 snapshot and evaluating the same 96 fixed-length pairs, the same 100 NQ questions, and the 240 prespecified Spec-Bench held-out items. The larger target narrows the gap but does not restore the prediction: at four tokens it measures **0.898x** ([0.854, 0.938]) against a predicted **1.148x**, and only the 256-token cell reaches parity at **1.006x** ([0.819, 1.300]), whose interval spans 0.82--1.30. So the falsified quantity is the *level* of the short-output curve on this deployment, for both target sizes, not one small model's miss.
 
 ![Forced output length, both target sizes. Dashed lines are the frozen L4 model for the same pair, a different deployment and precision; they are reference, not predictions for this device. Whiskers resample the four paired prompts.](figures/length.svg)
 

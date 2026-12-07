@@ -91,7 +91,7 @@ Table: **Frozen prediction versus measured L4 speedup (issue #14).** The L4 meas
 Two cells carry the argument.
 
 * **M1 at L=4.** Predicted **{pred["M1"]["by_length"]["4"]:.3f}x**, measured **{m1_4["request_speedup"]:.3f}x** with a 95% interval of {ci(m1_4["request_ci95"])}. The interval **crosses 1.0**, so the correct label is *inconclusive*: the measurement cannot reject parity and cannot confirm the predicted win either. The point estimate is {pct((m1_4["request_speedup"] - pred["M1"]["by_length"]["4"]) / pred["M1"]["by_length"]["4"], 1, sign=True)} off the prediction, and the neighbouring lengths behave the same way (L=5 {m1["5"]["request_speedup"]:.3f}, L=6 {m1["6"]["request_speedup"]:.3f}), so the honest statement is that the L=4 cell of the frozen curve is not resolved at this sample size.
-* **M2 at L=4.** Predicted **{pred["M2"]["by_length"]["4"]:.3f}x**, measured **{m2_4["request_speedup"]:.3f}x** with a 95% interval of {ci(m2_4["request_ci95"])}. Here the interval lies **entirely below 1.0**, so this is a clear directional falsification on the calibrated device: the frozen curve said speculation already pays for the 3B target at four output tokens, and the measurement says it loses. Four of the eight measured pairs also differ in visible text (`6/8` identical), which does not repair a ratio of totals.
+* **M2 at L=4.** Predicted **{pred["M2"]["by_length"]["4"]:.3f}x**, measured **{m2_4["request_speedup"]:.3f}x** with a 95% interval of {ci(m2_4["request_ci95"])}. Here the interval lies **entirely below 1.0**, so this is a clear directional falsification on the calibrated device: the frozen curve said speculation already pays for the 3B target at four output tokens, and the measurement says it loses. Two of the eight measured pairs also differ in visible text (`6/8` identical), which does not repair a ratio of totals.
 
 ### A sharper word for the M4 result
 
@@ -382,9 +382,9 @@ def section_m4(dep):
     q = qual['scores']
     m2f, m2nq = three['fixed'], three['nq_open']['all']
     m2sb = three['spec_bench_heldout']['all']
-    pred = read(DATA / 'stage1_l4_calibration.json')['holdout']['m2_zero_shot']['nq_short_output']
-    m1_pred = pred['qwen2.5-1.5b-instruct']['speedup_by_length']['4']
-    m2_pred = pred['qwen2.5-3b-instruct']['speedup_by_length']['4']
+    pred = A.frozen_prediction()
+    m1_pred = pred['M1']['by_length']['4']
+    m2_pred = pred['M2']['by_length']['4']
     stump, static = dep['stump'], dep['static']
     arm = lambda g: 'AR' if g == 0 else 'draft'
     rule = (f'use {arm(stump["short"])} at every input length' if stump['cut'] is None

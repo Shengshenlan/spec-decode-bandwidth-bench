@@ -87,5 +87,68 @@
     }
   },
   "kv_convention": "t + B*k  (per-request mean treated as a per-sequence length)",
-  "note": "This file is read-only input to revised_model_refit(); nothing regenerates it.  Frozen predictions in the calibration report are never rewritten by the fix."
+  "note": "This file is read-only input to revised_model_refit(); nothing regenerates it.  Frozen predictions in the calibration report are never rewritten by the fix.",
+  "nq_short_output": {
+    "qwen2.5-1.5b-instruct": {
+      "gamma": 3,
+      "prompt_tokens": 256.0,
+      "speedup_by_length": {
+        "2": 0.6305762853473528,
+        "3": 0.8380857056887838,
+        "4": 1.0352581553369051,
+        "5": 1.205257076998427,
+        "6": 1.1018379931339628,
+        "8": 1.2427966130549724,
+        "12": 1.3363038102612046,
+        "16": 1.3901701266070703,
+        "32": 1.48199373944237,
+        "64": 1.5330111912206479,
+        "128": 1.5597816442758363,
+        "256": 1.5733818703724294
+      },
+      "l_crit": 4,
+      "speedup_at_L5": 1.205257076998427,
+      "speedup_at_L8": 1.2427966130549724,
+      "crosses_1_0_at_short_output": true,
+      "validated_against_measurement": false
+    },
+    "qwen2.5-3b-instruct": {
+      "gamma": 5,
+      "prompt_tokens": 256.0,
+      "speedup_by_length": {
+        "2": 0.6234934778197267,
+        "3": 0.8973436197747164,
+        "4": 1.1479000631899405,
+        "5": 1.3587211660568546,
+        "6": 1.541019648915886,
+        "8": 1.5653894751406159,
+        "12": 1.815438535852305,
+        "16": 1.8875449210652824,
+        "32": 2.066262126259145,
+        "64": 2.161229450109941,
+        "128": 2.2112269470458017,
+        "256": 2.2365708177805494
+      },
+      "l_crit": 4,
+      "speedup_at_L5": 1.3587211660568546,
+      "speedup_at_L8": 1.5653894751406159,
+      "crosses_1_0_at_short_output": true,
+      "validated_against_measurement": false
+    },
+    "comparison": {
+      "m1_l_crit": 4,
+      "m2_l_crit": 4,
+      "m2_extends_win_to_shorter_outputs": true,
+      "short_output_gain_m2_vs_m1": 0.15346408905842757,
+      "nq_crossing_from_below_confirmed": false
+    },
+    "archive_direction_check": {
+      "source": "results/v2_paper/paper_archive_evidence.json",
+      "supported_by_archive_rows": true,
+      "note": "Stage 1 does contain eight natural NQ-Open development prompts per arm. Their measured mean output is short enough to test the direction of this probe, so the probe's >1.0x prediction is contradicted where the archive can test it: M1 gamma=3 measures 0.645x end-to-end [0.498, 0.832]; M2 gamma=5 measures 1.121x pooled but 0.877x [0.685, 0.987] once the one question whose output length differs between arms is excluded. A fixed-length sweep is still required to locate L_crit; the direction, not just the threshold, is at stake.",
+      "m1_gamma3_e2e_ratio": 0.645,
+      "m2_gamma5_e2e_ratio_length_matched": 0.877
+    },
+    "note": "Stage 1 includes eight natural NQ-Open development prompts per arm, not a measured fixed-output sweep at t=256. The model predicts both M1 and M2 already exceed 1.0x on vLLM CUDA Graph at L>=4, i.e. the hypothesis that M2 is the first to cross 1.0x cannot be confirmed here; an independent paired sweep is required. M2 is predicted to have a higher short-output speedup and an equal-or-earlier L_crit. These predictions should be read against archive_direction_check, where the archived NQ rows already show ratios below 1.0x at both calibrated gammas."
+  }
 }

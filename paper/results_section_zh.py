@@ -71,10 +71,9 @@ def section():
     fam_zh = {'math_reasoning': '数学推理', 'mt_bench': '多轮对话', 'qa': '问答',
               'rag': '检索增强', 'summarization': '摘要', 'translation': '翻译'}
     reg = read(PAPER.parent / 'results' / 'v2_paper' / 'paper_batch_baseline.json')['metrics']
-    m1_pred = read(PAPER.parent / 'results' / 'v2_paper' / 'stage1_l4_calibration.json')[
-        'holdout']['m2_zero_shot']['nq_short_output']['qwen2.5-1.5b-instruct']['speedup_by_length']['4']
-    m2_pred = read(PAPER.parent / 'results' / 'v2_paper' / 'stage1_l4_calibration.json')[
-        'holdout']['m2_zero_shot']['nq_short_output']['qwen2.5-3b-instruct']['speedup_by_length']['4']
+    frozen_pred = A.frozen_prediction()
+    m1_pred = frozen_pred['M1']['by_length']['4']
+    m2_pred = frozen_pred['M2']['by_length']['4']
     regrets = [
         f"| {label} | {held[key]['request_rate_relative_to_ar']:.3f}× | {held[key]['spec_choices']} | "
         f"{nq_m4[key]['request_rate_relative_to_ar']:.3f}× | {nq_m4[key]['spec_choices']} |"
@@ -358,7 +357,7 @@ M4 是在无需云端分配的硬件上执行冻结协议的部署，作为**独
 
 四条固定 Prompt 结尾被前向填充到精确 256 token；对每条我们在抑制 EOS 的前提下强制 12 档输出长度（2 到 256），跑两遍。两遍共享 Prompt，因此 bootstrap 重抽的是 4 条 Prompt 而非 8 条独立样本。冻结的 L4 模型预测 M1 在 4 个输出 token 时为 **{m1_pred:.3f}×**，即那时投机已经划算。实测为 **{m4["4"]["request_speedup"]:.3f}×**（{ci(m4["4"]["request_ci95"])}）；在 256 token 上仍只有 **{m4["256"]["request_speedup"]:.3f}×**（{ci(m4["256"]["request_ci95"])}）。没有任何被测长度的点估计高于 1，而 256 处的区间覆盖了盈利，所以我们宣称的是“整条曲线低于盈亏线”，而不是“每条 Prompt 都亏”。把输出固定在 32、把输入拉到 2,048 / 4,096 / 8,192，M1 分别为 {ctxm["2048"]["request_speedup"]:.3f}、{ctxm["4096"]["request_speedup"]:.3f}、{ctxm["8192"]["request_speedup"]:.3f}。这些是上下文代价探针，不是检索质量评测。
 
-“曲线低于盈亏线”的一个替代解释是：1.5B 目标模型在这台设备上太小，摊不薄草稿开销，而 4-bit kernel 本身可能已陷入延迟受限。为此我们做了一组事后敏感性实验：草稿模型、工具链、精度不变，$\gamma$ 沿用 L4 上为 M2 选的 $\gamma=5$，换上 3B 的 M2 快照，并重跑同样的 96 对定长、同样的 100 道 NQ 以及 240 条预留 Spec-Bench 留出项。换更大目标确实缩小了差距，但没能挽救预测：4 token 处实测 **{m2f["4"]["request_speedup"]:.3f}×**（{ci(m2f["4"]["request_ci95"])}），而预测为 **{m2_pred:.3f}×**；只有 256 token 格点触及盈亏线 **{m2f["256"]["request_speedup"]:.3f}×**（{ci(m2f["256"]["request_ci95"])}），区间为 {m2f["256"]["request_ci95"][0]:.2f}–{m2f["256"]["request_ci95"][1]:.2f}。因此被证伪的量是**这个部署上短输出曲线的水位**，且对两个目标尺寸皆然，而不是某个小模型的偶发失手。
+“曲线低于盈亏线”的一个替代解释是：1.5B 目标模型在这台设备上太小，摊不薄草稿开销，而 4-bit kernel 本身可能已陷入延迟受限。为此我们做了一组事后敏感性实验：草稿模型、工具链、精度不变，$\\gamma$ 沿用 L4 上为 M2 选的 $\\gamma=5$，换上 3B 的 M2 快照，并重跑同样的 96 对定长、同样的 100 道 NQ 以及 240 条预留 Spec-Bench 留出项。换更大目标确实缩小了差距，但没能挽救预测：4 token 处实测 **{m2f["4"]["request_speedup"]:.3f}×**（{ci(m2f["4"]["request_ci95"])}），而预测为 **{m2_pred:.3f}×**；只有 256 token 格点触及盈亏线 **{m2f["256"]["request_speedup"]:.3f}×**（{ci(m2f["256"]["request_ci95"])}），区间为 {m2f["256"]["request_ci95"][0]:.2f}–{m2f["256"]["request_ci95"][1]:.2f}。因此被证伪的量是**这个部署上短输出曲线的水位**，且对两个目标尺寸皆然，而不是某个小模型的偶发失手。
 
 ![强制输出长度扫描（两个目标尺寸）。虚线为同一配对在 L4 上的冻结模型（不同部署与精度），仅作参考而非本设备的预测。误差棒重抽 4 条配对 Prompt。](figures/length.svg)
 
