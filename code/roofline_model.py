@@ -889,7 +889,7 @@ def build_audit_report(root: Path = REPO_ROOT) -> dict:
         "schema": SCHEMA_AUDIT,
         "generated_by": "code/roofline_model.py audit",
         "inputs": {
-            name: {"path": str(path.relative_to(root)), "sha256": sha256_file(path),
+            name: {"path": path.relative_to(root).as_posix(), "sha256": sha256_file(path),
                    "bytes": path.stat().st_size}
             for name, path in {
                 "paired_benchmark_data": zip_path,
