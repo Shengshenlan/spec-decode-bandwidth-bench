@@ -14,6 +14,8 @@ import json
 import os
 from pathlib import Path
 import random
+import re
+import string
 import subprocess
 import time
 
@@ -29,6 +31,16 @@ SEED = 20260301
 
 def digest(ids):
     return hashlib.sha256(json.dumps(list(ids), separators=(',', ':')).encode()).hexdigest()
+
+
+def normalize_answer(text):
+    """Lowercase, strip ASCII punctuation and English articles, collapse spaces.
+
+    Byte-identical to code/mac_paper_anchor.normalize_answer and
+    code/paper_quality_audit.normalize_answer so offline EM scoring matches.
+    """
+    plain = (text or '').lower().translate(str.maketrans('', '', string.punctuation))
+    return ' '.join(re.sub(r'\b(a|an|the)\b', ' ', plain).split())
 
 
 def exact_prompt(tok, text, count):
@@ -109,6 +121,7 @@ def measure(engine, tok, case, rid):
                 commits=commits, raw_tokens=n, visible_tokens=visible,
                 delivered_tokens=n if case['fixed'] else visible,
                 visible_sha256=sha256_text(done.text), raw_sha256=digest(done.token_ids),
+                normalized_visible_sha256=sha256_text(normalize_answer(done.text)),
                 finish_reason=done.finish_reason, stop_reason=done.stop_reason)
 
 
