@@ -11102,7 +11102,7 @@
     "note": "GSM8K answers are committed as text in the raw zip, so this cell is fully recomputable offline"
   },
   "inventory": {
-    "n_files": 60,
+    "n_files": 62,
     "by_scoring_support": {
       "aggregate_only": 4,
       "answer_text_present": 2,
@@ -11113,7 +11113,7 @@
       "not_applicable": 9,
       "recomputed_scores": 1,
       "timing_only": 3,
-      "unclassified": 34
+      "unclassified": 36
     },
     "hash_only_records_cannot_be_scored": [
       "results/v2_paper/prospective/a100-natural-1-M1.jsonl",
@@ -11183,8 +11183,8 @@
       },
       {
         "path": "results/v2_paper/archive_audit.json",
-        "bytes": 53831,
-        "sha256": "3c899dba94c471548d1936a9f4b5bd4c1ef20fc2d3e117eaebc16404f46dab34",
+        "bytes": 53836,
+        "sha256": "60f8cd9ea216304e4164dca46760b295812a5888dd285f0b5711c121a33d439d",
         "scoring_support": "aggregate_only",
         "detail": "derived archive audit"
       },
@@ -11231,6 +11231,13 @@
         "detail": "not inspected by this audit"
       },
       {
+        "path": "results/v2_paper/frozen_model_snapshot.json",
+        "bytes": 2893,
+        "sha256": "220034e2091605e7c103aaff3794394060837258eb8694dfdb4bbcbaae2280ac",
+        "scoring_support": "unclassified",
+        "detail": "not inspected by this audit"
+      },
+      {
         "path": "results/v2_paper/hardware_profile_a100.json",
         "bytes": 104355,
         "sha256": "53a9a764e74c81868c1802bf5cb8cd7be6c791a9a566452902027cac3ef5e20b",
@@ -11252,9 +11259,16 @@
         "detail": "not inspected by this audit"
       },
       {
+        "path": "results/v2_paper/heldout_metric_audit.json",
+        "bytes": 45247,
+        "sha256": "d248f84e774b8db39fdbe21e4be480e58ff48c5a36bf2c15aabf793bbed81333",
+        "scoring_support": "unclassified",
+        "detail": "not inspected by this audit"
+      },
+      {
         "path": "results/v2_paper/paper_archive_evidence.json",
-        "bytes": 679741,
-        "sha256": "02ca356a6b50e04d25571051d2665b05599d56bcfd4209176095b24445155535",
+        "bytes": 679743,
+        "sha256": "81f5cfed0415fe88278096e05a47459ba76ad7d7d9fa271e4ac5abae161aaeaf",
         "scoring_support": "aggregate_only",
         "detail": "derived evidence report"
       },
@@ -11570,8 +11584,8 @@
       },
       {
         "path": "results/v2_paper/serving_replay.json",
-        "bytes": 65364,
-        "sha256": "2a42c65304ad094e8b43057bc6c03e9648e0315e2d41bde22795802d9fcd5005",
+        "bytes": 779919,
+        "sha256": "929f756fbff1b9fd87540700fb9802dca44d5723ed8b7b2854a7c79a17fb3fda",
         "scoring_support": "unclassified",
         "detail": "not inspected by this audit"
       },
@@ -11584,8 +11598,8 @@
       },
       {
         "path": "results/v2_paper/stage1_l4_calibration.json",
-        "bytes": 110344,
-        "sha256": "cb574b3c438ab661eef58184bf6f31bf3b06295c46fe17396520db7859112e39",
+        "bytes": 153099,
+        "sha256": "3d70b82930d4fe719d833e0ea2edc6ede1bfb3280274a1da7f5f2723041ead13",
         "scoring_support": "unclassified",
         "detail": "not inspected by this audit"
       },

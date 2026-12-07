@@ -32,8 +32,8 @@
       },
       "serving_replay": {
         "path": "results/v2_paper/serving_replay.json",
-        "bytes": 797823,
-        "sha256": "c1127d1d6776e86afec1715c0c29abcb836663038d9fbd9b41cf2def967b7f1e"
+        "bytes": 779919,
+        "sha256": "929f756fbff1b9fd87540700fb9802dca44d5723ed8b7b2854a7c79a17fb3fda"
       }
     },
     "calibration_recorded": {
