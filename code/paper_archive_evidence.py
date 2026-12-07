@@ -74,11 +74,32 @@ class EvidenceError(ValueError):
     """Raised when the committed archive cannot support a requested estimate."""
 
 
+def canonical_bytes(path: Path) -> bytes:
+    """File bytes with CRLF folded to LF, matching the committed git object."""
+
+    with open(path, "rb") as handle:
+        return handle.read().replace(b"\r\n", b"\n")
+
+
 def sha256_file(path: Path) -> str:
+    """SHA-256 of the file's **canonical** bytes (CRLF folded to LF).
+
+    Git's ``core.autocrlf`` checkout on Windows rewrites text files to CRLF in
+    the working tree while the committed object stays LF, so a raw byte digest
+    would disagree with every recorded digest purely because of the checkout.
+    The archive digests in ``stage1_l4_calibration.json`` are LF digests, so the
+    comparison is made on canonical bytes on every platform.
+    """
+
     digest = hashlib.sha256()
     with open(path, "rb") as handle:
-        for chunk in iter(lambda: handle.read(1 << 20), b""):
+        chunk = handle.read(1 << 20)
+        while chunk:
+            # Fold a CRLF that a Windows autocrlf checkout introduced back to
+            # the LF the committed object (and every recorded digest) uses.
+            chunk = chunk.replace(b"\r\n", b"\n")
             digest.update(chunk)
+            chunk = handle.read(1 << 20)
     return digest.hexdigest()
 
 
@@ -673,13 +694,13 @@ def build_source_audit() -> Dict[str, Any]:
     for name, path in required.items():
         source_entries[name] = {
             "path": path.relative_to(REPO_ROOT).as_posix(),
-            "bytes": path.stat().st_size,
+            "bytes": len(canonical_bytes(path)),
             "sha256": sha256_file(path),
         }
     if SERVING_PATH.exists():
         source_entries["serving_replay"] = {
             "path": SERVING_PATH.relative_to(REPO_ROOT).as_posix(),
-            "bytes": SERVING_PATH.stat().st_size,
+            "bytes": len(canonical_bytes(SERVING_PATH)),
             "sha256": sha256_file(SERVING_PATH),
         }
     calibration_sources = _dig(calibration, "sources", default={}) or {}

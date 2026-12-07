@@ -1,0 +1,1129 @@
+{
+  "schema": "paper-cross-gpu-audit/v1",
+  "generated_by": "code/paper_cross_gpu_audit.py",
+  "issue": "#13",
+  "command": "python code/paper_cross_gpu_audit.py --output results/v2_paper/paper_cross_gpu_audit.json",
+  "python": "3.9+ (stdlib only)",
+  "sources": {
+    "gpu_required": false,
+    "network_required": false,
+    "raw_files": {
+      "M1/L4": {
+        "path": "results/v2_paper/prospective/l4-shapes-1-M1.jsonl",
+        "sha256": "0107e1ab83bbde2ec20b6bca2ea524b166829c46c763c2e27ca376aba3cf690b"
+      },
+      "M1/T4": {
+        "path": "results/v2_paper/prospective/t4-shapes-1.jsonl",
+        "sha256": "83c8e3a13b94cf43c838bfaefcadb282295ddffe0e1b2ac1a4859249dd26aa99"
+      },
+      "M2/L4": {
+        "path": "results/v2_paper/prospective/l4-shapes-1-M2.jsonl",
+        "sha256": "2b94538060594f7915e2fbbef91cc5d01be4040c7500c972a2a3744b5b1356af"
+      },
+      "M2/T4": {
+        "path": "results/v2_paper/prospective/t4-shapes-1-M2.jsonl",
+        "sha256": "0d524ebf290a58dc398ebbafbe19492b6a2c8280b30c300a04d9e5386bd1798b"
+      },
+      "M1/A100": {
+        "path": "results/v2_paper/prospective/a100-shapes-1-M1.jsonl",
+        "sha256": "b227a18bb6bdbb2e688e9507ee996754448641ba3251ed56b5b949e4ae804089"
+      },
+      "M2/A100": {
+        "path": "results/v2_paper/prospective/a100-shapes-1-M2.jsonl",
+        "sha256": "cca15b5d0797bbeae0f07936d61267b650766f1ee70f27bb5c31d9ba7bdc7226"
+      }
+    }
+  },
+  "definitions": {
+    "throughput": "sum(delivered_tokens) / sum(seconds) over the requests of one cell (ratio of sums, not a mean of per-request ratios)",
+    "A": "low-bandwidth GPU, same model, model-dependent dtype, gamma=0",
+    "S": "low-bandwidth GPU, same model, same dtype, gamma=gamma*",
+    "H": "A100-SXM4-40GB, same model, bfloat16, gamma=0",
+    "S_over_H": "S / H -- fraction of A100 AR throughput reached",
+    "gap_closed": "(S - A) / (H - A) -- fraction of the original bandwidth gap closed",
+    "seconds": "engine.add_request -> the engine step that reports the request finished (prefill + decode + stop-string processing)",
+    "delivered_tokens": "raw_tokens for forced-length (ignore_eos) requests"
+  },
+  "scope": {
+    "shape": {
+      "input_tokens": 256,
+      "output_tokens": 256,
+      "forced_length": true,
+      "batch_size": 1
+    },
+    "repeats_per_prompt": 2,
+    "unique_prompts": 4,
+    "requests_per_arm": 8,
+    "independent_sessions_per_cell": 1,
+    "H_comes_from_a_different_session": true,
+    "gammas": {
+      "M1": 3,
+      "M2": 5
+    },
+    "dtype": {
+      "A100": "torch.bfloat16",
+      "L4": "torch.bfloat16",
+      "T4": "torch.float16 (T4 has no usable bf16 matmul; paper_measure forces fp16 on T4)"
+    },
+    "fixed_fields": [
+      "max_model_len=9216",
+      "max_num_seqs=8",
+      "enable_prefix_caching=False",
+      "cuda_graph=FULL_AND_PIECEWISE",
+      "async_scheduling=False"
+    ],
+    "independent_session_counts": "one vLLM session per (cell, arm); the AR and spec arms of a cell share a session, the A100 reference is a separate session on separate hardware"
+  },
+  "table": [
+    {
+      "cell": "M1/L4",
+      "model": "M1",
+      "hardware": "L4",
+      "reference": "M1/A100",
+      "reference_hardware": "A100",
+      "gamma_spec": 3,
+      "A_tok_s": 68.38733421900803,
+      "S_tok_s": 125.67167945939681,
+      "H_tok_s": 173.33637408667482,
+      "spec_vs_ar_speedup": 1.8376455361885826,
+      "S_over_H": 0.7250162011382341,
+      "S_over_H_pct": 72.5016201138234,
+      "S_over_H_ci95": [
+        0.6657483329168197,
+        0.7805840091943317
+      ],
+      "gap_closed": 0.5458301029968472,
+      "gap_closed_pct": 54.58301029968472,
+      "gap_closed_ci95": [
+        0.4479418575178919,
+        0.6376072395626838
+      ],
+      "n_unique_prompts": 4,
+      "n_repeats_per_prompt": 2,
+      "n_requests_per_arm": 8,
+      "bootstrap": {
+        "draws": 10000,
+        "seed": 13,
+        "unit": "prompt_id (2 fixed-length repeats stay inside one cluster)",
+        "interval": "percentile",
+        "holds_H_fixed": true
+      },
+      "raw_files": {
+        "low_bandwidth": "results/v2_paper/prospective/l4-shapes-1-M1.jsonl",
+        "reference": "results/v2_paper/prospective/a100-shapes-1-M1.jsonl"
+      },
+      "matches_expected": {
+        "S_over_H_pct": true,
+        "gap_closed_pct": true
+      }
+    },
+    {
+      "cell": "M1/T4",
+      "model": "M1",
+      "hardware": "T4",
+      "reference": "M1/A100",
+      "reference_hardware": "A100",
+      "gamma_spec": 3,
+      "A_tok_s": 57.53932285486375,
+      "S_tok_s": 99.02530111722865,
+      "H_tok_s": 173.33637408667482,
+      "spec_vs_ar_speedup": 1.7210021982185724,
+      "S_over_H": 0.5712897921108712,
+      "S_over_H_pct": 57.12897921108711,
+      "S_over_H_ci95": [
+        0.5436069410378993,
+        0.6019971933416959
+      ],
+      "gap_closed": 0.3582645483719202,
+      "gap_closed_pct": 35.82645483719202,
+      "gap_closed_ci95": [
+        0.3168261440401512,
+        0.4042303957778309
+      ],
+      "n_unique_prompts": 4,
+      "n_repeats_per_prompt": 2,
+      "n_requests_per_arm": 8,
+      "bootstrap": {
+        "draws": 10000,
+        "seed": 13,
+        "unit": "prompt_id (2 fixed-length repeats stay inside one cluster)",
+        "interval": "percentile",
+        "holds_H_fixed": true
+      },
+      "raw_files": {
+        "low_bandwidth": "results/v2_paper/prospective/t4-shapes-1.jsonl",
+        "reference": "results/v2_paper/prospective/a100-shapes-1-M1.jsonl"
+      },
+      "matches_expected": {
+        "S_over_H_pct": true,
+        "gap_closed_pct": true
+      }
+    },
+    {
+      "cell": "M2/L4",
+      "model": "M2",
+      "hardware": "L4",
+      "reference": "M2/A100",
+      "reference_hardware": "A100",
+      "gamma_spec": 5,
+      "A_tok_s": 36.60558217116674,
+      "S_tok_s": 68.30604304447014,
+      "H_tok_s": 117.20978825651716,
+      "spec_vs_ar_speedup": 1.866000729754082,
+      "S_over_H": 0.5827673956289411,
+      "S_over_H_pct": 58.27673956289411,
+      "S_over_H_ci95": [
+        0.44517545188345453,
+        0.815785424044506
+      ],
+      "gap_closed": 0.39328544269434684,
+      "gap_closed_pct": 39.32854426943469,
+      "gap_closed_ci95": [
+        0.19320751406697026,
+        0.7321262439004187
+      ],
+      "n_unique_prompts": 4,
+      "n_repeats_per_prompt": 2,
+      "n_requests_per_arm": 8,
+      "bootstrap": {
+        "draws": 10000,
+        "seed": 13,
+        "unit": "prompt_id (2 fixed-length repeats stay inside one cluster)",
+        "interval": "percentile",
+        "holds_H_fixed": true
+      },
+      "raw_files": {
+        "low_bandwidth": "results/v2_paper/prospective/l4-shapes-1-M2.jsonl",
+        "reference": "results/v2_paper/prospective/a100-shapes-1-M2.jsonl"
+      },
+      "matches_expected": {
+        "S_over_H_pct": true,
+        "gap_closed_pct": true
+      }
+    },
+    {
+      "cell": "M2/T4",
+      "model": "M2",
+      "hardware": "T4",
+      "reference": "M2/A100",
+      "reference_hardware": "A100",
+      "gamma_spec": 5,
+      "A_tok_s": 32.546451171307346,
+      "S_tok_s": 67.69870068159365,
+      "H_tok_s": 117.20978825651716,
+      "spec_vs_ar_speedup": 2.0800639776442416,
+      "S_over_H": 0.5775857263169267,
+      "S_over_H_pct": 57.75857263169267,
+      "S_over_H_ci95": [
+        0.48039497743085785,
+        0.6824909896437403
+      ],
+      "gap_closed": 0.41520037740665905,
+      "gap_closed_pct": 41.520037740665906,
+      "gap_closed_ci95": [
+        0.2806473643832859,
+        0.5604335341053457
+      ],
+      "n_unique_prompts": 4,
+      "n_repeats_per_prompt": 2,
+      "n_requests_per_arm": 8,
+      "bootstrap": {
+        "draws": 10000,
+        "seed": 13,
+        "unit": "prompt_id (2 fixed-length repeats stay inside one cluster)",
+        "interval": "percentile",
+        "holds_H_fixed": true
+      },
+      "raw_files": {
+        "low_bandwidth": "results/v2_paper/prospective/t4-shapes-1-M2.jsonl",
+        "reference": "results/v2_paper/prospective/a100-shapes-1-M2.jsonl"
+      },
+      "matches_expected": {
+        "S_over_H_pct": true,
+        "gap_closed_pct": true
+      }
+    }
+  ],
+  "reproduces_expected": true,
+  "expected": {
+    "S_over_H_pct": {
+      "M1/L4": 72.5,
+      "M1/T4": 57.1,
+      "M2/L4": 58.3,
+      "M2/T4": 57.8
+    },
+    "gap_closed_pct": {
+      "M1/L4": 54.6,
+      "M1/T4": 35.8,
+      "M2/L4": 39.3,
+      "M2/T4": 41.5
+    },
+    "order": [
+      "M1/L4",
+      "M1/T4",
+      "M2/L4",
+      "M2/T4"
+    ]
+  },
+  "speedup_ordering": {
+    "per_hardware": {
+      "A100": {
+        "available": true,
+        "M1_gamma": 3,
+        "M1_spec_vs_ar": 1.9346841036589497,
+        "M2_gamma": 5,
+        "M2_spec_vs_ar": 1.6843692425687566
+      },
+      "L4": {
+        "available": true,
+        "M1_gamma": 3,
+        "M1_spec_vs_ar": 1.8376455361885826,
+        "M2_gamma": 5,
+        "M2_spec_vs_ar": 1.866000729754082
+      },
+      "T4": {
+        "available": true,
+        "M1_gamma": 3,
+        "M1_spec_vs_ar": 1.7210021982185724,
+        "M2_gamma": 5,
+        "M2_spec_vs_ar": 2.0800639776442416
+      }
+    },
+    "observations": [
+      {
+        "hardware": "A100",
+        "status": "measured",
+        "expected_M1_speedup": 1.935,
+        "M1_matches_expected": true,
+        "M1_above_M2": true
+      },
+      {
+        "hardware": "L4",
+        "status": "measured",
+        "expected_M1_speedup": 1.838,
+        "M1_matches_expected": true,
+        "M1_above_M2": false
+      },
+      {
+        "hardware": "T4",
+        "status": "measured",
+        "expected_M1_speedup": 1.721,
+        "M1_matches_expected": true,
+        "M1_above_M2": false
+      }
+    ],
+    "reading": "On the narrow-bandwidth GPUs the hypothesis 'a larger target benefits more from speculation' is inverted at the 256-token point (M2 > M1), while on the A100 the ordering reverses (M1 1.935x vs M2 1.684x). A single scalar per GPU (BW_eff) therefore cannot attribute a speedup to hardware: the crossing depends on the target/draft pair, gamma*, and the kernel mix, not on bandwidth alone.",
+    "attribution_limit": "Speedup ratios are per-host vs that host's own AR baseline and come from different assignments, so they bound what a bandwidth-only argument may claim -- they are not a hardware-causal experiment. Isolating a hardware effect needs the same (target, draft, gamma, dtype, engine config) on each GPU, which is exactly what these cells hold fixed; the residual difference is what remains unattributed."
+  },
+  "engine_configuration": {
+    "M1/L4": {
+      "session": "l4-shapes-1-M1",
+      "raw_file": "results/v2_paper/prospective/l4-shapes-1-M1.jsonl",
+      "raw_sha256": "0107e1ab83bbde2ec20b6bca2ea524b166829c46c763c2e27ca376aba3cf690b",
+      "n_request_rows": 216,
+      "n_prompt_keys": 108,
+      "gpu": "NVIDIA L4",
+      "dtype": "torch.bfloat16",
+      "dtype_policy": "torch.bfloat16",
+      "vllm": "0.34.0",
+      "torch": "2.14.0+cu130",
+      "cuda": "13.0",
+      "driver": "580.82.07, 23034 MiB",
+      "cuda_graph_mode": "FULL_AND_PIECEWISE",
+      "async_scheduling": false,
+      "prefix_caching": false,
+      "max_model_len": 9216,
+      "max_num_seqs": 8,
+      "attention_backend": {
+        "recorded_field": null,
+        "note": "paper_measure.runtime_metadata() records dtype, vLLM/torch/CUDA versions, cuda_graph mode, async_scheduling, prefix caching and max_model_len, but not the resolved V1 attention backend. The committed engine logs are the only artifacts that name it; they are grepped read-only below.",
+        "engine_logs_examined": [
+          "results/v2_paper/prospective/l4-grab-1.engine.log",
+          "results/v2_paper/prospective/l4-grab-2.engine.log"
+        ],
+        "attention_backend_log_lines": [
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 41,
+            "text": "(EngineCore pid=3203) INFO 12-03 03:38:13 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 42,
+            "text": "(EngineCore pid=3203) INFO 12-03 03:38:13 [flash_attn.py:1131] Using FlashAttention version 2",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 154,
+            "text": "(EngineCore pid=4634) INFO 12-03 03:42:50 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 155,
+            "text": "(EngineCore pid=4634) INFO 12-03 03:42:50 [flash_attn.py:1131] Using FlashAttention version 2",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 311,
+            "text": "(EngineCore pid=5654) INFO 12-03 03:45:44 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 312,
+            "text": "(EngineCore pid=5654) INFO 12-03 03:45:44 [flash_attn.py:1131] Using FlashAttention version 2",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 440,
+            "text": "(EngineCore pid=6907) INFO 12-03 03:49:51 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 441,
+            "text": "(EngineCore pid=6907) INFO 12-03 03:49:51 [flash_attn.py:1131] Using FlashAttention version 2",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 617,
+            "text": "(EngineCore pid=8066) INFO 12-03 03:53:26 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 618,
+            "text": "(EngineCore pid=8066) INFO 12-03 03:53:26 [flash_attn.py:1131] Using FlashAttention version 2",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-2.engine.log",
+            "line": 41,
+            "text": "(EngineCore pid=1604) INFO 12-03 04:05:55 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-2.engine.log",
+            "line": 42,
+            "text": "(EngineCore pid=1604) INFO 12-03 04:05:55 [flash_attn.py:1131] Using FlashAttention version 2",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-2.engine.log",
+            "line": 239,
+            "text": "(EngineCore pid=4589) INFO 12-03 04:16:56 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-2.engine.log",
+            "line": 240,
+            "text": "(EngineCore pid=4589) INFO 12-03 04:16:56 [flash_attn.py:1131] Using FlashAttention version 2",
+            "backend": "FLASH_ATTN"
+          }
+        ],
+        "distinct_backends_logged": [
+          "FLASH_ATTN"
+        ],
+        "backend_consistent_across_sessions": true,
+        "resolved_backend": "FLASH_ATTN",
+        "engine_init_lines": [
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 36,
+            "fields": {
+              "dtype": "torch.bfloat16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "None",
+              "seed": "0"
+            }
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 149,
+            "fields": {
+              "dtype": "torch.bfloat16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "SpeculativeConfig(method='draft_model'",
+              "seed": "0"
+            }
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 306,
+            "fields": {
+              "dtype": "torch.bfloat16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "None",
+              "seed": "0"
+            }
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 435,
+            "fields": {
+              "dtype": "torch.bfloat16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "SpeculativeConfig(method='draft_model'",
+              "seed": "0"
+            }
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 612,
+            "fields": {
+              "dtype": "torch.bfloat16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "None",
+              "seed": "0"
+            }
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-2.engine.log",
+            "line": 36,
+            "fields": {
+              "dtype": "torch.bfloat16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "None",
+              "seed": "0"
+            }
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-2.engine.log",
+            "line": 234,
+            "fields": {
+              "dtype": "torch.bfloat16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "SpeculativeConfig(method='draft_model'",
+              "seed": "0"
+            }
+          }
+        ],
+        "status": "logged"
+      },
+      "target": "Qwen/Qwen2.5-1.5B-Instruct",
+      "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+      "gamma_ar": 0,
+      "gamma_spec": 3,
+      "max_num_seqs_source": "code/paper_measure.py: _make_vllm(..., max_num_seqs=8)",
+      "A_tok_s": 68.38733421900803,
+      "S_tok_s": 125.67167945939681
+    },
+    "M1/T4": {
+      "session": "t4-t4-20261203T015354",
+      "raw_file": "results/v2_paper/prospective/t4-shapes-1.jsonl",
+      "raw_sha256": "83c8e3a13b94cf43c838bfaefcadb282295ddffe0e1b2ac1a4859249dd26aa99",
+      "n_request_rows": 216,
+      "n_prompt_keys": 108,
+      "gpu": "Tesla T4",
+      "dtype": "torch.float16",
+      "dtype_policy": "torch.float16 (T4 has no usable bf16 matmul; paper_measure forces fp16 on T4)",
+      "vllm": "0.34.0",
+      "torch": "2.14.0+cu130",
+      "cuda": "13.0",
+      "driver": "580.82.07, 15360 MiB",
+      "cuda_graph_mode": "FULL_AND_PIECEWISE",
+      "async_scheduling": false,
+      "prefix_caching": false,
+      "max_model_len": 9216,
+      "max_num_seqs": 8,
+      "attention_backend": {
+        "recorded_field": null,
+        "note": "paper_measure.runtime_metadata() records dtype, vLLM/torch/CUDA versions, cuda_graph mode, async_scheduling, prefix caching and max_model_len, but not the resolved V1 attention backend. The committed engine logs are the only artifacts that name it; they are grepped read-only below.",
+        "engine_logs_examined": [
+          "results/v2_paper/prospective/t4-shapes-1.engine.log"
+        ],
+        "attention_backend_log_lines": [
+          {
+            "path": "results/v2_paper/prospective/t4-shapes-1.engine.log",
+            "line": 509,
+            "text": "(EngineCore pid=3206) INFO 12-03 01:58:41 [cuda.py:549] Using TRITON_ATTN attention backend out of potential backends: ['TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "TRITON_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/t4-shapes-1.engine.log",
+            "line": 737,
+            "text": "(EngineCore pid=4571) INFO 12-03 02:03:32 [cuda.py:549] Using TRITON_ATTN attention backend out of potential backends: ['TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "TRITON_ATTN"
+          }
+        ],
+        "distinct_backends_logged": [
+          "TRITON_ATTN"
+        ],
+        "backend_consistent_across_sessions": true,
+        "resolved_backend": "TRITON_ATTN",
+        "engine_init_lines": [
+          {
+            "path": "results/v2_paper/prospective/t4-shapes-1.engine.log",
+            "line": 503,
+            "fields": {
+              "dtype": "torch.float16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "None",
+              "seed": "0"
+            }
+          },
+          {
+            "path": "results/v2_paper/prospective/t4-shapes-1.engine.log",
+            "line": 731,
+            "fields": {
+              "dtype": "torch.float16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "SpeculativeConfig(method='draft_model'",
+              "seed": "0"
+            }
+          }
+        ],
+        "status": "logged"
+      },
+      "target": "Qwen/Qwen2.5-1.5B-Instruct",
+      "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+      "gamma_ar": 0,
+      "gamma_spec": 3,
+      "max_num_seqs_source": "code/paper_measure.py: _make_vllm(..., max_num_seqs=8)",
+      "A_tok_s": 57.53932285486375,
+      "S_tok_s": 99.02530111722865
+    },
+    "M2/L4": {
+      "session": "l4-shapes-1-M2",
+      "raw_file": "results/v2_paper/prospective/l4-shapes-1-M2.jsonl",
+      "raw_sha256": "2b94538060594f7915e2fbbef91cc5d01be4040c7500c972a2a3744b5b1356af",
+      "n_request_rows": 216,
+      "n_prompt_keys": 108,
+      "gpu": "NVIDIA L4",
+      "dtype": "torch.bfloat16",
+      "dtype_policy": "torch.bfloat16",
+      "vllm": "0.34.0",
+      "torch": "2.14.0+cu130",
+      "cuda": "13.0",
+      "driver": "580.82.07, 23034 MiB",
+      "cuda_graph_mode": "FULL_AND_PIECEWISE",
+      "async_scheduling": false,
+      "prefix_caching": false,
+      "max_model_len": 9216,
+      "max_num_seqs": 8,
+      "attention_backend": {
+        "recorded_field": null,
+        "note": "paper_measure.runtime_metadata() records dtype, vLLM/torch/CUDA versions, cuda_graph mode, async_scheduling, prefix caching and max_model_len, but not the resolved V1 attention backend. The committed engine logs are the only artifacts that name it; they are grepped read-only below.",
+        "engine_logs_examined": [
+          "results/v2_paper/prospective/l4-grab-1.engine.log",
+          "results/v2_paper/prospective/l4-grab-2.engine.log"
+        ],
+        "attention_backend_log_lines": [
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 41,
+            "text": "(EngineCore pid=3203) INFO 12-03 03:38:13 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 42,
+            "text": "(EngineCore pid=3203) INFO 12-03 03:38:13 [flash_attn.py:1131] Using FlashAttention version 2",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 154,
+            "text": "(EngineCore pid=4634) INFO 12-03 03:42:50 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 155,
+            "text": "(EngineCore pid=4634) INFO 12-03 03:42:50 [flash_attn.py:1131] Using FlashAttention version 2",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 311,
+            "text": "(EngineCore pid=5654) INFO 12-03 03:45:44 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 312,
+            "text": "(EngineCore pid=5654) INFO 12-03 03:45:44 [flash_attn.py:1131] Using FlashAttention version 2",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 440,
+            "text": "(EngineCore pid=6907) INFO 12-03 03:49:51 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 441,
+            "text": "(EngineCore pid=6907) INFO 12-03 03:49:51 [flash_attn.py:1131] Using FlashAttention version 2",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 617,
+            "text": "(EngineCore pid=8066) INFO 12-03 03:53:26 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 618,
+            "text": "(EngineCore pid=8066) INFO 12-03 03:53:26 [flash_attn.py:1131] Using FlashAttention version 2",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-2.engine.log",
+            "line": 41,
+            "text": "(EngineCore pid=1604) INFO 12-03 04:05:55 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-2.engine.log",
+            "line": 42,
+            "text": "(EngineCore pid=1604) INFO 12-03 04:05:55 [flash_attn.py:1131] Using FlashAttention version 2",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-2.engine.log",
+            "line": 239,
+            "text": "(EngineCore pid=4589) INFO 12-03 04:16:56 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "FLASH_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-2.engine.log",
+            "line": 240,
+            "text": "(EngineCore pid=4589) INFO 12-03 04:16:56 [flash_attn.py:1131] Using FlashAttention version 2",
+            "backend": "FLASH_ATTN"
+          }
+        ],
+        "distinct_backends_logged": [
+          "FLASH_ATTN"
+        ],
+        "backend_consistent_across_sessions": true,
+        "resolved_backend": "FLASH_ATTN",
+        "engine_init_lines": [
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 36,
+            "fields": {
+              "dtype": "torch.bfloat16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "None",
+              "seed": "0"
+            }
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 149,
+            "fields": {
+              "dtype": "torch.bfloat16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "SpeculativeConfig(method='draft_model'",
+              "seed": "0"
+            }
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 306,
+            "fields": {
+              "dtype": "torch.bfloat16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "None",
+              "seed": "0"
+            }
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 435,
+            "fields": {
+              "dtype": "torch.bfloat16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "SpeculativeConfig(method='draft_model'",
+              "seed": "0"
+            }
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-1.engine.log",
+            "line": 612,
+            "fields": {
+              "dtype": "torch.bfloat16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "None",
+              "seed": "0"
+            }
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-2.engine.log",
+            "line": 36,
+            "fields": {
+              "dtype": "torch.bfloat16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "None",
+              "seed": "0"
+            }
+          },
+          {
+            "path": "results/v2_paper/prospective/l4-grab-2.engine.log",
+            "line": 234,
+            "fields": {
+              "dtype": "torch.bfloat16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "SpeculativeConfig(method='draft_model'",
+              "seed": "0"
+            }
+          }
+        ],
+        "status": "logged"
+      },
+      "target": "Qwen/Qwen2.5-3B-Instruct",
+      "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+      "gamma_ar": 0,
+      "gamma_spec": 5,
+      "max_num_seqs_source": "code/paper_measure.py: _make_vllm(..., max_num_seqs=8)",
+      "A_tok_s": 36.60558217116674,
+      "S_tok_s": 68.30604304447014
+    },
+    "M2/T4": {
+      "session": "t4m2-t4-20261203T020955",
+      "raw_file": "results/v2_paper/prospective/t4-shapes-1-M2.jsonl",
+      "raw_sha256": "0d524ebf290a58dc398ebbafbe19492b6a2c8280b30c300a04d9e5386bd1798b",
+      "n_request_rows": 216,
+      "n_prompt_keys": 108,
+      "gpu": "Tesla T4",
+      "dtype": "torch.float16",
+      "dtype_policy": "torch.float16 (T4 has no usable bf16 matmul; paper_measure forces fp16 on T4)",
+      "vllm": "0.34.0",
+      "torch": "2.14.0+cu130",
+      "cuda": "13.0",
+      "driver": "580.82.07, 15360 MiB",
+      "cuda_graph_mode": "FULL_AND_PIECEWISE",
+      "async_scheduling": false,
+      "prefix_caching": false,
+      "max_model_len": 9216,
+      "max_num_seqs": 8,
+      "attention_backend": {
+        "recorded_field": null,
+        "note": "paper_measure.runtime_metadata() records dtype, vLLM/torch/CUDA versions, cuda_graph mode, async_scheduling, prefix caching and max_model_len, but not the resolved V1 attention backend. The committed engine logs are the only artifacts that name it; they are grepped read-only below.",
+        "engine_logs_examined": [
+          "results/v2_paper/prospective/t4-shapes-1.engine.log"
+        ],
+        "attention_backend_log_lines": [
+          {
+            "path": "results/v2_paper/prospective/t4-shapes-1.engine.log",
+            "line": 509,
+            "text": "(EngineCore pid=3206) INFO 12-03 01:58:41 [cuda.py:549] Using TRITON_ATTN attention backend out of potential backends: ['TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "TRITON_ATTN"
+          },
+          {
+            "path": "results/v2_paper/prospective/t4-shapes-1.engine.log",
+            "line": 737,
+            "text": "(EngineCore pid=4571) INFO 12-03 02:03:32 [cuda.py:549] Using TRITON_ATTN attention backend out of potential backends: ['TRITON_ATTN', 'FLEX_ATTENTION'].",
+            "backend": "TRITON_ATTN"
+          }
+        ],
+        "distinct_backends_logged": [
+          "TRITON_ATTN"
+        ],
+        "backend_consistent_across_sessions": true,
+        "resolved_backend": "TRITON_ATTN",
+        "engine_init_lines": [
+          {
+            "path": "results/v2_paper/prospective/t4-shapes-1.engine.log",
+            "line": 503,
+            "fields": {
+              "dtype": "torch.float16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "None",
+              "seed": "0"
+            }
+          },
+          {
+            "path": "results/v2_paper/prospective/t4-shapes-1.engine.log",
+            "line": 731,
+            "fields": {
+              "dtype": "torch.float16",
+              "max_seq_len": "9216",
+              "enforce_eager": "False",
+              "enable_prefix_caching": "False",
+              "speculative_config": "SpeculativeConfig(method='draft_model'",
+              "seed": "0"
+            }
+          }
+        ],
+        "status": "logged"
+      },
+      "target": "Qwen/Qwen2.5-3B-Instruct",
+      "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+      "gamma_ar": 0,
+      "gamma_spec": 5,
+      "max_num_seqs_source": "code/paper_measure.py: _make_vllm(..., max_num_seqs=8)",
+      "A_tok_s": 32.546451171307346,
+      "S_tok_s": 67.69870068159365
+    },
+    "M1/A100": {
+      "session": "a100-shapes-1",
+      "raw_file": "results/v2_paper/prospective/a100-shapes-1-M1.jsonl",
+      "raw_sha256": "b227a18bb6bdbb2e688e9507ee996754448641ba3251ed56b5b949e4ae804089",
+      "n_request_rows": 216,
+      "n_prompt_keys": 108,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "dtype": "torch.bfloat16",
+      "dtype_policy": "torch.bfloat16",
+      "vllm": "0.34.0",
+      "torch": "2.14.0+cu130",
+      "cuda": "13.0",
+      "driver": "580.82.07, 40960 MiB",
+      "cuda_graph_mode": "FULL_AND_PIECEWISE",
+      "async_scheduling": false,
+      "prefix_caching": false,
+      "max_model_len": 9216,
+      "max_num_seqs": 8,
+      "attention_backend": {
+        "recorded_field": null,
+        "note": "paper_measure.runtime_metadata() records dtype, vLLM/torch/CUDA versions, cuda_graph mode, async_scheduling, prefix caching and max_model_len, but not the resolved V1 attention backend. The committed engine logs are the only artifacts that name it; they are grepped read-only below.",
+        "engine_logs_examined": [],
+        "attention_backend_log_lines": [],
+        "distinct_backends_logged": [],
+        "backend_consistent_across_sessions": null,
+        "resolved_backend": null,
+        "engine_init_lines": [],
+        "status": "not logged in any committed engine log"
+      },
+      "target": "Qwen/Qwen2.5-1.5B-Instruct",
+      "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+      "gamma_ar": 0,
+      "gamma_spec": 3,
+      "max_num_seqs_source": "code/paper_measure.py: _make_vllm(..., max_num_seqs=8)",
+      "A_tok_s": 173.33637408667482,
+      "S_tok_s": 335.3511275313709
+    },
+    "M2/A100": {
+      "session": "a100-shapes-1",
+      "raw_file": "results/v2_paper/prospective/a100-shapes-1-M2.jsonl",
+      "raw_sha256": "cca15b5d0797bbeae0f07936d61267b650766f1ee70f27bb5c31d9ba7bdc7226",
+      "n_request_rows": 216,
+      "n_prompt_keys": 108,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "dtype": "torch.bfloat16",
+      "dtype_policy": "torch.bfloat16",
+      "vllm": "0.34.0",
+      "torch": "2.14.0+cu130",
+      "cuda": "13.0",
+      "driver": "580.82.07, 40960 MiB",
+      "cuda_graph_mode": "FULL_AND_PIECEWISE",
+      "async_scheduling": false,
+      "prefix_caching": false,
+      "max_model_len": 9216,
+      "max_num_seqs": 8,
+      "attention_backend": {
+        "recorded_field": null,
+        "note": "paper_measure.runtime_metadata() records dtype, vLLM/torch/CUDA versions, cuda_graph mode, async_scheduling, prefix caching and max_model_len, but not the resolved V1 attention backend. The committed engine logs are the only artifacts that name it; they are grepped read-only below.",
+        "engine_logs_examined": [],
+        "attention_backend_log_lines": [],
+        "distinct_backends_logged": [],
+        "backend_consistent_across_sessions": null,
+        "resolved_backend": null,
+        "engine_init_lines": [],
+        "status": "not logged in any committed engine log"
+      },
+      "target": "Qwen/Qwen2.5-3B-Instruct",
+      "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+      "gamma_ar": 0,
+      "gamma_spec": 5,
+      "max_num_seqs_source": "code/paper_measure.py: _make_vllm(..., max_num_seqs=8)",
+      "A_tok_s": 117.20978825651716,
+      "S_tok_s": 197.42456226727415
+    }
+  },
+  "bandwidth_methodology": {
+    "A100": {
+      "profile_file": "results/v2_paper/hardware_profile_a100.json",
+      "profile_sha256": "53a9a764e74c81868c1802bf5cb8cd7be6c791a9a566452902027cac3ef5e20b",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "bw_eff_GB_s": 1364.149,
+      "read_write_GB_s": 1364.149,
+      "copy_read_only_GB_s": 682.075,
+      "method": "torch.copy_ of a contiguous buffer, timed best-of-N, reported as 2*bytes/seconds (read+write, i.e. the 'copy' convention). read_only_GB_s is a separate reduction-based unidirectional figure and is NOT the denominator used by the roofline model.",
+      "procedure": "code/profile_hardware.py measure_streaming_bandwidth: for each buffer size in knobs.buffer_mib, source=torch.ones, target=torch.empty_like, copy_fn=target.copy_(source); _bench() takes best-of-knobs.trials with knobs.inner inner iterations; copy_rw_GB_s = 2*payload/copy_s; bw_eff_GB_s = max over buffer sizes.",
+      "buffer_mib": [
+        64,
+        256
+      ],
+      "trials": 5,
+      "inner": 3,
+      "dtype": "torch.float16",
+      "largest_buffer_sample": {
+        "buffer_mib": 256,
+        "elements": 134217728,
+        "payload_mib": 256.0,
+        "copy_rw_GB_s": 1364.149,
+        "copy_read_only_GB_s": 682.075,
+        "read_only_GB_s": 1302.04,
+        "write_only_GB_s": 1492.281
+      },
+      "read_only_GB_s": 1302.04,
+      "write_only_GB_s": 1492.281,
+      "caveat": "Use copy_read_only_GB_s when a single-direction figure is needed.",
+      "bw_eff_convention": "read_write (2*bytes/seconds), equal to read_write_GB_s",
+      "cross_gpu_caveat": "bw_eff_GB_s is a measured copy bandwidth, not a vendor spec sheet figure: the T4 profile (240.179 GB/s, read_write) sits slightly ABOVE the L4 profile (230.49 GB/s, read_write) even though the L4's spec bandwidth is the higher one. That ordering is a property of these two profiles and must not be read as 'T4 has more memory bandwidth than L4'.",
+      "bf16_gemm_F_eff_tflops_M4": 4.413,
+      "launch_plus_sync_us": 20.42
+    },
+    "L4": {
+      "profile_file": "results/v2_paper/hardware_profile_l4.json",
+      "profile_sha256": "affdaef10cc768914087f334bb42f7c8650f18af3ebcabe425d6a0380855525a",
+      "gpu_name": "NVIDIA L4",
+      "bw_eff_GB_s": 230.49,
+      "read_write_GB_s": 230.49,
+      "copy_read_only_GB_s": 115.245,
+      "method": "torch.copy_ of a contiguous buffer, timed best-of-N, reported as 2*bytes/seconds (read+write, i.e. the 'copy' convention). read_only_GB_s is a separate reduction-based unidirectional figure and is NOT the denominator used by the roofline model.",
+      "procedure": "code/profile_hardware.py measure_streaming_bandwidth: for each buffer size in knobs.buffer_mib, source=torch.ones, target=torch.empty_like, copy_fn=target.copy_(source); _bench() takes best-of-knobs.trials with knobs.inner inner iterations; copy_rw_GB_s = 2*payload/copy_s; bw_eff_GB_s = max over buffer sizes.",
+      "buffer_mib": [
+        64,
+        256
+      ],
+      "trials": 5,
+      "inner": 3,
+      "dtype": "torch.float16",
+      "largest_buffer_sample": {
+        "buffer_mib": 256,
+        "elements": 134217728,
+        "payload_mib": 256.0,
+        "copy_rw_GB_s": 230.49,
+        "copy_read_only_GB_s": 115.245,
+        "read_only_GB_s": 257.509,
+        "write_only_GB_s": 258.525
+      },
+      "read_only_GB_s": 257.509,
+      "write_only_GB_s": 258.525,
+      "caveat": "Use copy_read_only_GB_s when a single-direction figure is needed.",
+      "bw_eff_convention": "read_write (2*bytes/seconds), equal to read_write_GB_s",
+      "cross_gpu_caveat": "bw_eff_GB_s is a measured copy bandwidth, not a vendor spec sheet figure: the T4 profile (240.179 GB/s, read_write) sits slightly ABOVE the L4 profile (230.49 GB/s, read_write) even though the L4's spec bandwidth is the higher one. That ordering is a property of these two profiles and must not be read as 'T4 has more memory bandwidth than L4'.",
+      "bf16_gemm_F_eff_tflops_M4": 0.978,
+      "launch_plus_sync_us": 19.5
+    },
+    "T4": {
+      "profile_file": "results/v2_paper/hardware_profile_t4.json",
+      "profile_sha256": "b04d35b64b664289a49eb7288b6352571355d333fdc63176882639ce99af67cc",
+      "gpu_name": "Tesla T4",
+      "bw_eff_GB_s": 240.179,
+      "read_write_GB_s": 240.179,
+      "copy_read_only_GB_s": 120.089,
+      "method": "torch.copy_ of a contiguous buffer, timed best-of-N, reported as 2*bytes/seconds (read+write, i.e. the 'copy' convention). read_only_GB_s is a separate reduction-based unidirectional figure and is NOT the denominator used by the roofline model.",
+      "procedure": "code/profile_hardware.py measure_streaming_bandwidth: for each buffer size in knobs.buffer_mib, source=torch.ones, target=torch.empty_like, copy_fn=target.copy_(source); _bench() takes best-of-knobs.trials with knobs.inner inner iterations; copy_rw_GB_s = 2*payload/copy_s; bw_eff_GB_s = max over buffer sizes.",
+      "buffer_mib": [
+        64,
+        256
+      ],
+      "trials": 5,
+      "inner": 3,
+      "dtype": "torch.float16",
+      "largest_buffer_sample": {
+        "buffer_mib": 256,
+        "elements": 134217728,
+        "payload_mib": 256.0,
+        "copy_rw_GB_s": 240.179,
+        "copy_read_only_GB_s": 120.089,
+        "read_only_GB_s": 269.895,
+        "write_only_GB_s": 230.682
+      },
+      "read_only_GB_s": 269.895,
+      "write_only_GB_s": 230.682,
+      "caveat": "Use copy_read_only_GB_s when a single-direction figure is needed.",
+      "bw_eff_convention": "read_write (2*bytes/seconds), equal to read_write_GB_s",
+      "cross_gpu_caveat": "bw_eff_GB_s is a measured copy bandwidth, not a vendor spec sheet figure: the T4 profile (240.179 GB/s, read_write) sits slightly ABOVE the L4 profile (230.49 GB/s, read_write) even though the L4's spec bandwidth is the higher one. That ordering is a property of these two profiles and must not be read as 'T4 has more memory bandwidth than L4'.",
+      "bf16_gemm_F_eff_tflops_M4": 0.362,
+      "launch_plus_sync_us": 17.8
+    }
+  },
+  "reproduction": {
+    "audit_commands": [
+      "python code/paper_cross_gpu_audit.py --check",
+      "python code/paper_cross_gpu_audit.py --format markdown"
+    ],
+    "raw_measurement_commands": {
+      "A100": {
+        "M1": {
+          "ar": "python code/paper_measure.py --model M1 --arm ar --gpu A100 --suites fixed context --session a100-shapes-1-M1 --output results/v2_paper/prospective/a100-shapes-1-M1.jsonl",
+          "spec": "python code/paper_measure.py --model M1 --arm spec --gpu A100 --suites fixed context --session a100-shapes-1-M1 --output results/v2_paper/prospective/a100-shapes-1-M1.jsonl"
+        },
+        "M2": {
+          "ar": "python code/paper_measure.py --model M2 --arm ar --gpu A100 --suites fixed context --session a100-shapes-1-M2 --output results/v2_paper/prospective/a100-shapes-1-M2.jsonl",
+          "spec": "python code/paper_measure.py --model M2 --arm spec --gpu A100 --suites fixed context --session a100-shapes-1-M2 --output results/v2_paper/prospective/a100-shapes-1-M2.jsonl"
+        }
+      },
+      "L4": {
+        "M1": {
+          "ar": "python code/paper_measure.py --model M1 --arm ar --gpu L4 --suites fixed context --session l4-shapes-1-M1 --output results/v2_paper/prospective/l4-shapes-1-M1.jsonl",
+          "spec": "python code/paper_measure.py --model M1 --arm spec --gpu L4 --suites fixed context --session l4-shapes-1-M1 --output results/v2_paper/prospective/l4-shapes-1-M1.jsonl"
+        },
+        "M2": {
+          "ar": "python code/paper_measure.py --model M2 --arm ar --gpu L4 --suites fixed context --session l4-shapes-1-M2 --output results/v2_paper/prospective/l4-shapes-1-M2.jsonl",
+          "spec": "python code/paper_measure.py --model M2 --arm spec --gpu L4 --suites fixed context --session l4-shapes-1-M2 --output results/v2_paper/prospective/l4-shapes-1-M2.jsonl"
+        }
+      },
+      "T4": {
+        "M1": {
+          "ar": "python code/paper_measure.py --model M1 --arm ar --gpu T4 --suites fixed context --session t4-shapes-1 --output results/v2_paper/prospective/t4-shapes-1.jsonl",
+          "spec": "python code/paper_measure.py --model M1 --arm spec --gpu T4 --suites fixed context --session t4-shapes-1 --output results/v2_paper/prospective/t4-shapes-1.jsonl"
+        },
+        "M2": {
+          "ar": "python code/paper_measure.py --model M2 --arm ar --gpu T4 --suites fixed context --session t4-shapes-1-M2 --output results/v2_paper/prospective/t4-shapes-1-M2.jsonl",
+          "spec": "python code/paper_measure.py --model M2 --arm spec --gpu T4 --suites fixed context --session t4-shapes-1-M2 --output results/v2_paper/prospective/t4-shapes-1-M2.jsonl"
+        }
+      }
+    },
+    "summary_commands": {
+      "M1/L4": "python code/paper_paired_summary.py results/v2_paper/prospective/l4-shapes-1-M1.jsonl --out results/v2_paper/prospective/l4-shapes-1-M1.summary.json",
+      "M1/T4": "python code/paper_paired_summary.py results/v2_paper/prospective/t4-shapes-1.jsonl --out results/v2_paper/prospective/t4-shapes-1.summary.json",
+      "M2/L4": "python code/paper_paired_summary.py results/v2_paper/prospective/l4-shapes-1-M2.jsonl --out results/v2_paper/prospective/l4-shapes-1-M2.summary.json",
+      "M2/T4": "python code/paper_paired_summary.py results/v2_paper/prospective/t4-shapes-1-M2.jsonl --out results/v2_paper/prospective/t4-shapes-1-M2.summary.json",
+      "M1/A100": "python code/paper_paired_summary.py results/v2_paper/prospective/a100-shapes-1-M1.jsonl --out results/v2_paper/prospective/a100-shapes-1-M1.summary.json",
+      "M2/A100": "python code/paper_paired_summary.py results/v2_paper/prospective/a100-shapes-1-M2.jsonl --out results/v2_paper/prospective/a100-shapes-1-M2.summary.json"
+    }
+  },
+  "limitations": [
+    "One independent session per cell; the paired prompt bootstrap is not a run-to-run or seed-to-seed uncertainty estimate.",
+    "A and S share a session, so their ratio is paired; H is a different GPU, a different day and a different session, so S/H and gap closure are cross-session comparisons of speedup-carrying absolute rates.",
+    "Four base prompts per point; the prompt-clustered interval is coarse.",
+    "T4 runs float16 while A100/L4 run bfloat16; that is a platform constraint, and the gap-closure table therefore compares measured cells, not a precision ablation."
+  ]
+}

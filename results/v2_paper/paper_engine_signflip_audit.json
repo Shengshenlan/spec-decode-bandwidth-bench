@@ -1,0 +1,1501 @@
+{
+  "schema": "paper-engine-signflip-audit/v1",
+  "generated_by": "code/paper_engine_signflip_audit.py",
+  "issue": "#20",
+  "command": "python code/paper_engine_signflip_audit.py --output results/v2_paper/paper_engine_signflip_audit.json",
+  "python": "3.9+ (stdlib only)",
+  "sources": {
+    "gpu_required": false,
+    "network_required": false,
+    "archive": {
+      "path": "results/v2_paper/stage1_l4_results.json",
+      "sha256": "dc73828bb9a15bf4b085f7b2f149258db06c8d9c7597991778532678e7a54c77"
+    },
+    "stage1_source": {
+      "path": "code/stage1_l4_experiment.py",
+      "sha256": "b9a840c402a6ac2cd86745b48e4fc613cbd03af2a4ccdc890126207873cd6239"
+    }
+  },
+  "protocol": {
+    "estimand": "visible-token goodput ratio gamma=3 / gamma=0, pooled as a ratio of sums",
+    "goodput_tokens": "post-stop, re-tokenised visible answer length",
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 1,
+      "unit": "prompt_id",
+      "interval": "percentile",
+      "implementation": "random.Random(1).choices(range(n), k=n) over sorted prompt ids"
+    },
+    "leave_one_out": "delete one prompt_id, recompute the pooled ratio",
+    "cross_engine": "same prompt resamples for every engine",
+    "one_run_per_condition": true
+  },
+  "prompts": {
+    "path": "results/v2_paper/stage1_prompts.jsonl",
+    "sha256": "080b73834891729b44ed3eaa30fb565d1d87f2b9ed1ea071c8a701589d6772da",
+    "n_prompts": 16,
+    "by_task": {
+      "gsm8k": [
+        "gsm8k-1212",
+        "gsm8k-132",
+        "gsm8k-201",
+        "gsm8k-300",
+        "gsm8k-362",
+        "gsm8k-629",
+        "gsm8k-696",
+        "gsm8k-731"
+      ],
+      "nq_open": [
+        "nq_open-1226",
+        "nq_open-1361",
+        "nq_open-1430",
+        "nq_open-233",
+        "nq_open-2392",
+        "nq_open-3116",
+        "nq_open-3596",
+        "nq_open-569"
+      ]
+    },
+    "prompt_text_sha256": {
+      "gsm8k-132": "e6b6d62d6c94e9f1d21891488529bba4f738f3ab106182b5b9dd78a4779aeeae",
+      "gsm8k-201": "1304891acd722b8f37c7c61c177bbdf28ff9328eac92f9f27514fbd2c9e3ab22",
+      "gsm8k-300": "69f991553e82f772149202d010cfcd8604ae8dcd4f09f28d915e0385dae7fec0",
+      "gsm8k-362": "ff992ad022b407a3f6d83ffc9473e2251377e682aa878f55a25fbbc009a96ba6",
+      "gsm8k-629": "036fdbe297b4388de2099d5abbb8f65f8c457df7e24234d982492759a1f8dfde",
+      "gsm8k-696": "ee893d0e94a464a25fb90fca138c652dafca3b610488022db0c46d517e49425d",
+      "gsm8k-731": "aa9b5d26eab45342092ac8db9c58dcf0032462b33c97a816ae6fac267c7876c1",
+      "gsm8k-1212": "3392abc0a3336abb22ff6f51a84948364cd5386f66a1aaf58ebe624ea1a34f72",
+      "nq_open-233": "d98462eb17158b4e6bcb552275e5b38ecf56a2e84b9733d61c50a4af8d46f7f9",
+      "nq_open-569": "1f3ddda29f761c06ee16c4c325b97b5a417cba3cc960c8870dc7ad4b37b753cc",
+      "nq_open-1226": "0cca7005a33a49fa06c147b324a15ce1a0b4877106b6868400d3c2b692ba9406",
+      "nq_open-1361": "301ee9325e1b58a617647a5cb802a5f045e59496a89714c46ee767cc2458a4e0",
+      "nq_open-1430": "6d4530f2a894834bd0d8645bf139bcf370a3815db6625287780ddb4f8599645a",
+      "nq_open-2392": "13e5662651911d40bd99afdef9ad6fe9ffa4eea24049b6399d1a21028ae4a2d7",
+      "nq_open-3116": "1dc01af9f223c06d4d21d230edf555009ebd0e69d1c8d207f7f0fd55706c07ee",
+      "nq_open-3596": "b4594bf11648c435b13add7fef50d7b47d68f84cfee243462cc0236dfc1260e6"
+    }
+  },
+  "engines": {
+    "hf_sdpa": {
+      "label": "HF SDPA (transformers generate)",
+      "section": "hf_matched_m1",
+      "cudagraph_mode": "NONE",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+      "gamma_ar": 0,
+      "gamma_spec": 3,
+      "prompt_tokens_by_task": {
+        "gsm8k": [
+          802,
+          859,
+          924,
+          999,
+          1032,
+          1034,
+          1068,
+          1083
+        ],
+        "nq_open": [
+          107,
+          116,
+          118,
+          122,
+          124,
+          125,
+          126,
+          128
+        ]
+      },
+      "tasks": {
+        "gsm8k": {
+          "task": "gsm8k",
+          "n_prompts": 8,
+          "point_estimate": 0.8054477892243574,
+          "ci95": [
+            0.7580809626362447,
+            0.8500182903803684
+          ],
+          "pooled": {
+            "n_prompts": 8,
+            "baseline_goodput_tokens": 1081.0,
+            "baseline_seconds": 34.69739206899996,
+            "baseline_goodput_tok_s": 31.1550792592798,
+            "experiment_goodput_tokens": 1191.0,
+            "experiment_seconds": 47.46194232299993,
+            "experiment_goodput_tok_s": 25.093789712496545,
+            "ratio": 0.8054477892243574
+          },
+          "leave_one_out": {
+            "definition": "point estimate after deleting one prompt_id (and recomputing the pooled ratio)",
+            "n_leave_one_out": 8,
+            "min": 0.7959529910136931,
+            "max": 0.8333302840390446,
+            "range": [
+              0.7959529910136931,
+              0.8333302840390446
+            ],
+            "influence_order": [
+              "gsm8k-362",
+              "gsm8k-1212",
+              "gsm8k-731",
+              "gsm8k-696",
+              "gsm8k-201",
+              "gsm8k-300",
+              "gsm8k-629",
+              "gsm8k-132"
+            ],
+            "most_influential_prompt": "gsm8k-362",
+            "most_influential_effect": 0.027882494814687186,
+            "per_prompt_removed": {
+              "gsm8k-1212": 0.7959529910136931,
+              "gsm8k-132": 0.8072384795681323,
+              "gsm8k-201": 0.8098334594467761,
+              "gsm8k-300": 0.8021438133259926,
+              "gsm8k-362": 0.8333302840390446,
+              "gsm8k-629": 0.8021965370003573,
+              "gsm8k-696": 0.7994211800558386,
+              "gsm8k-731": 0.79666294921091
+            }
+          },
+          "bootstrap": {
+            "draws": 10000,
+            "seed": 1,
+            "unit": "prompt_id",
+            "interval": "percentile"
+          },
+          "per_prompt": [
+            {
+              "prompt_id": "gsm8k-1212",
+              "baseline_goodput_tokens": 150.0,
+              "baseline_seconds": 4.846306016999989,
+              "baseline_goodput_tok_s": 30.951409067819156,
+              "experiment_goodput_tokens": 256.0,
+              "experiment_seconds": 9.797230649000028,
+              "experiment_goodput_tok_s": 26.129832926422846,
+              "tokens_ratio": 1.7066666666666668,
+              "seconds_ratio": 2.0215872903265013
+            },
+            {
+              "prompt_id": "gsm8k-132",
+              "baseline_goodput_tokens": 95.0,
+              "baseline_seconds": 3.053300701000012,
+              "baseline_goodput_tok_s": 31.11386964568729,
+              "experiment_goodput_tokens": 95.0,
+              "experiment_seconds": 3.888244905000022,
+              "experiment_goodput_tok_s": 24.43261736878672,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.2734562644702994
+            },
+            {
+              "prompt_id": "gsm8k-201",
+              "baseline_goodput_tokens": 108.0,
+              "baseline_seconds": 3.522736858000002,
+              "baseline_goodput_tok_s": 30.657981096355833,
+              "experiment_goodput_tokens": 108.0,
+              "experiment_seconds": 4.614829905999983,
+              "experiment_goodput_tok_s": 23.402812714631914,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.3100126668615282
+            },
+            {
+              "prompt_id": "gsm8k-300",
+              "baseline_goodput_tokens": 69.0,
+              "baseline_seconds": 2.218130752999997,
+              "baseline_goodput_tok_s": 31.107273503457034,
+              "experiment_goodput_tokens": 69.0,
+              "experiment_seconds": 2.5702218999999786,
+              "experiment_goodput_tok_s": 26.845931084783214,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.158733269679338
+            },
+            {
+              "prompt_id": "gsm8k-362",
+              "baseline_goodput_tokens": 256.0,
+              "baseline_seconds": 8.062686445999987,
+              "baseline_goodput_tok_s": 31.751203735202335,
+              "experiment_goodput_tokens": 256.0,
+              "experiment_seconds": 11.238610128999994,
+              "experiment_goodput_tok_s": 22.778617378978225,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.3939039058843257
+            },
+            {
+              "prompt_id": "gsm8k-629",
+              "baseline_goodput_tokens": 111.0,
+              "baseline_seconds": 3.582845983999988,
+              "baseline_goodput_tok_s": 30.980957734632103,
+              "experiment_goodput_tokens": 116.0,
+              "experiment_seconds": 4.476696293999964,
+              "experiment_goodput_tok_s": 25.911965516953366,
+              "tokens_ratio": 1.045045045045045,
+              "seconds_ratio": 1.249480528605379
+            },
+            {
+              "prompt_id": "gsm8k-696",
+              "baseline_goodput_tokens": 153.0,
+              "baseline_seconds": 4.93846314999999,
+              "baseline_goodput_tok_s": 30.981298301274215,
+              "experiment_goodput_tokens": 155.0,
+              "experiment_seconds": 5.904058478999957,
+              "experiment_goodput_tok_s": 26.25312749718127,
+              "tokens_ratio": 1.0130718954248366,
+              "seconds_ratio": 1.195525470105
+            },
+            {
+              "prompt_id": "gsm8k-731",
+              "baseline_goodput_tokens": 139.0,
+              "baseline_seconds": 4.472922159999996,
+              "baseline_goodput_tok_s": 31.075881722922745,
+              "experiment_goodput_tokens": 136.0,
+              "experiment_seconds": 4.9720500610000045,
+              "experiment_goodput_tok_s": 27.352902390658347,
+              "tokens_ratio": 0.9784172661870504,
+              "seconds_ratio": 1.111588774216453
+            }
+          ],
+          "direction": "speculation slower (interval below 1)"
+        },
+        "nq_open": {
+          "task": "nq_open",
+          "n_prompts": 8,
+          "point_estimate": 0.49867023015547823,
+          "ci95": [
+            0.383561996926831,
+            0.5929522450584263
+          ],
+          "pooled": {
+            "n_prompts": 8,
+            "baseline_goodput_tokens": 44.0,
+            "baseline_seconds": 1.6414627100000132,
+            "baseline_goodput_tok_s": 26.805360689552092,
+            "experiment_goodput_tokens": 44.0,
+            "experiment_seconds": 3.2916797729999416,
+            "experiment_goodput_tok_s": 13.36703538445955,
+            "ratio": 0.49867023015547823
+          },
+          "leave_one_out": {
+            "definition": "point estimate after deleting one prompt_id (and recomputing the pooled ratio)",
+            "n_leave_one_out": 8,
+            "min": 0.45983349238127696,
+            "max": 0.5270703507937359,
+            "range": [
+              0.45983349238127696,
+              0.5270703507937359
+            ],
+            "influence_order": [
+              "nq_open-1430",
+              "nq_open-3116",
+              "nq_open-1226",
+              "nq_open-1361",
+              "nq_open-3596",
+              "nq_open-569",
+              "nq_open-233",
+              "nq_open-2392"
+            ],
+            "most_influential_prompt": "nq_open-1430",
+            "most_influential_effect": -0.03883673777420127,
+            "per_prompt_removed": {
+              "nq_open-1226": 0.48010992691310533,
+              "nq_open-1361": 0.516359272121082,
+              "nq_open-1430": 0.45983349238127696,
+              "nq_open-233": 0.5060987023081908,
+              "nq_open-2392": 0.49420482865819526,
+              "nq_open-3116": 0.5270703507937359,
+              "nq_open-3596": 0.515522878325539,
+              "nq_open-569": 0.4856981141525935
+            }
+          },
+          "bootstrap": {
+            "draws": 10000,
+            "seed": 1,
+            "unit": "prompt_id",
+            "interval": "percentile"
+          },
+          "per_prompt": [
+            {
+              "prompt_id": "nq_open-1226",
+              "baseline_goodput_tokens": 12.0,
+              "baseline_seconds": 0.4201044030000105,
+              "baseline_goodput_tok_s": 28.56432809155704,
+              "experiment_goodput_tokens": 12.0,
+              "experiment_seconds": 0.7477658930000075,
+              "experiment_goodput_tok_s": 16.047803346387557,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.7799525252773625
+            },
+            {
+              "prompt_id": "nq_open-1361",
+              "baseline_goodput_tokens": 1.0,
+              "baseline_seconds": 0.06610935000000495,
+              "baseline_goodput_tok_s": 15.126453368546583,
+              "experiment_goodput_tokens": 1.0,
+              "experiment_seconds": 0.24079360700000052,
+              "experiment_goodput_tok_s": 4.152934176529022,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 3.64235326772964
+            },
+            {
+              "prompt_id": "nq_open-1430",
+              "baseline_goodput_tokens": 10.0,
+              "baseline_seconds": 0.3506249440000033,
+              "baseline_goodput_tok_s": 28.52050366388053,
+              "experiment_goodput_tokens": 10.0,
+              "experiment_seconds": 0.4844945909999865,
+              "experiment_goodput_tok_s": 20.640065308799866,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.3818029757745414
+            },
+            {
+              "prompt_id": "nq_open-233",
+              "baseline_goodput_tokens": 4.0,
+              "baseline_seconds": 0.16086777000001007,
+              "baseline_goodput_tok_s": 24.865142346411275,
+              "experiment_goodput_tokens": 4.0,
+              "experiment_seconds": 0.366173477000018,
+              "experiment_goodput_tok_s": 10.923784083902405,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 2.276238907271451
+            },
+            {
+              "prompt_id": "nq_open-2392",
+              "baseline_goodput_tokens": 7.0,
+              "baseline_seconds": 0.2555393350000088,
+              "baseline_goodput_tok_s": 27.393043031906455,
+              "experiment_goodput_tokens": 7.0,
+              "experiment_seconds": 0.487329643999999,
+              "experiment_goodput_tok_s": 14.363993830837046,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.9070631298308036
+            },
+            {
+              "prompt_id": "nq_open-3116",
+              "baseline_goodput_tokens": 2.0,
+              "baseline_seconds": 0.0971567910000033,
+              "baseline_goodput_tok_s": 20.58528260777913,
+              "experiment_goodput_tokens": 2.0,
+              "experiment_seconds": 0.36169914199996356,
+              "experiment_goodput_tok_s": 5.5294574074499785,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 3.7228395285302422
+            },
+            {
+              "prompt_id": "nq_open-3596",
+              "baseline_goodput_tokens": 3.0,
+              "baseline_seconds": 0.1303749329999846,
+              "baseline_goodput_tok_s": 23.01055832565877,
+              "experiment_goodput_tokens": 3.0,
+              "experiment_seconds": 0.3605047649999733,
+              "experiment_goodput_tok_s": 8.32166531834946,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 2.7651386405699316
+            },
+            {
+              "prompt_id": "nq_open-569",
+              "baseline_goodput_tokens": 5.0,
+              "baseline_seconds": 0.16068518399998766,
+              "baseline_goodput_tok_s": 31.116745648437533,
+              "experiment_goodput_tokens": 5.0,
+              "experiment_seconds": 0.24291865399999324,
+              "experiment_goodput_tok_s": 20.58302200209021,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.5117675939557185
+            }
+          ],
+          "direction": "speculation slower (interval below 1)"
+        }
+      }
+    },
+    "vllm_eager": {
+      "label": "vLLM eager (enforce_eager=True)",
+      "section": "engine_axis_m1",
+      "cudagraph_mode": "NONE",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+      "gamma_ar": 0,
+      "gamma_spec": 3,
+      "prompt_tokens_by_task": {
+        "gsm8k": [
+          802,
+          859,
+          924,
+          999,
+          1032,
+          1034,
+          1068,
+          1083
+        ],
+        "nq_open": [
+          107,
+          116,
+          118,
+          122,
+          124,
+          125,
+          126,
+          128
+        ]
+      },
+      "tasks": {
+        "gsm8k": {
+          "task": "gsm8k",
+          "n_prompts": 8,
+          "point_estimate": 1.0201055121114984,
+          "ci95": [
+            0.9353032957578894,
+            1.1026390863108246
+          ],
+          "pooled": {
+            "n_prompts": 8,
+            "baseline_goodput_tokens": 955.0,
+            "baseline_seconds": 24.35767123499994,
+            "baseline_goodput_tok_s": 39.20736062106564,
+            "experiment_goodput_tokens": 885.0,
+            "experiment_seconds": 22.127409295999996,
+            "experiment_goodput_tok_s": 39.995644684892355,
+            "ratio": 1.0201055121114984
+          },
+          "leave_one_out": {
+            "definition": "point estimate after deleting one prompt_id (and recomputing the pooled ratio)",
+            "n_leave_one_out": 8,
+            "min": 0.984900061094913,
+            "max": 1.0372043107398867,
+            "range": [
+              0.984900061094913,
+              1.0372043107398867
+            ],
+            "influence_order": [
+              "gsm8k-731",
+              "gsm8k-132",
+              "gsm8k-201",
+              "gsm8k-362",
+              "gsm8k-696",
+              "gsm8k-300",
+              "gsm8k-1212",
+              "gsm8k-629"
+            ],
+            "most_influential_prompt": "gsm8k-731",
+            "most_influential_effect": -0.03520545101658534,
+            "per_prompt_removed": {
+              "gsm8k-1212": 1.0175893809967997,
+              "gsm8k-132": 1.0008738120737348,
+              "gsm8k-201": 1.0372043107398867,
+              "gsm8k-300": 1.0300076331610573,
+              "gsm8k-362": 1.0368619963263164,
+              "gsm8k-629": 1.0206789810677235,
+              "gsm8k-696": 1.0304639510602518,
+              "gsm8k-731": 0.984900061094913
+            }
+          },
+          "bootstrap": {
+            "draws": 10000,
+            "seed": 1,
+            "unit": "prompt_id",
+            "interval": "percentile"
+          },
+          "per_prompt": [
+            {
+              "prompt_id": "gsm8k-1212",
+              "baseline_goodput_tokens": 62.0,
+              "baseline_seconds": 1.6619508790000168,
+              "baseline_goodput_tok_s": 37.30555504582959,
+              "experiment_goodput_tokens": 62.0,
+              "experiment_seconds": 1.5723004079999896,
+              "experiment_goodput_tok_s": 39.43266800958587,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 0.9460570874068377
+            },
+            {
+              "prompt_id": "gsm8k-132",
+              "baseline_goodput_tokens": 136.0,
+              "baseline_seconds": 3.4910373829999912,
+              "baseline_goodput_tok_s": 38.956901654009116,
+              "experiment_goodput_tokens": 136.0,
+              "experiment_seconds": 3.0609089610000524,
+              "experiment_goodput_tok_s": 44.431246316965414,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 0.8767906570996636
+            },
+            {
+              "prompt_id": "gsm8k-201",
+              "baseline_goodput_tokens": 144.0,
+              "baseline_seconds": 3.6377244529999757,
+              "baseline_goodput_tok_s": 39.585186250499376,
+              "experiment_goodput_tokens": 103.0,
+              "experiment_seconds": 2.8650170899999807,
+              "experiment_goodput_tok_s": 35.950919929765824,
+              "tokens_ratio": 0.7152777777777778,
+              "seconds_ratio": 0.7875849661007845
+            },
+            {
+              "prompt_id": "gsm8k-300",
+              "baseline_goodput_tokens": 51.0,
+              "baseline_seconds": 1.3359959919999937,
+              "baseline_goodput_tok_s": 38.173767215912605,
+              "experiment_goodput_tokens": 71.0,
+              "experiment_seconds": 2.001641647999975,
+              "experiment_goodput_tok_s": 35.470884646581304,
+              "tokens_ratio": 1.392156862745098,
+              "seconds_ratio": 1.4982392611848376
+            },
+            {
+              "prompt_id": "gsm8k-362",
+              "baseline_goodput_tokens": 48.0,
+              "baseline_seconds": 1.2627074910000147,
+              "baseline_goodput_tok_s": 38.013554478865004,
+              "experiment_goodput_tokens": 48.0,
+              "experiment_seconds": 1.572550438999997,
+              "experiment_goodput_tok_s": 30.523663222226283,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.2453798288268638
+            },
+            {
+              "prompt_id": "gsm8k-629",
+              "baseline_goodput_tokens": 176.0,
+              "baseline_seconds": 4.438762485999973,
+              "baseline_goodput_tok_s": 39.65069105524586,
+              "experiment_goodput_tokens": 151.0,
+              "experiment_seconds": 3.7393890650000117,
+              "experiment_goodput_tok_s": 40.38092784014694,
+              "tokens_ratio": 0.8579545454545454,
+              "seconds_ratio": 0.8424395485890916
+            },
+            {
+              "prompt_id": "gsm8k-696",
+              "baseline_goodput_tokens": 191.0,
+              "baseline_seconds": 4.788270012999988,
+              "baseline_goodput_tok_s": 39.889145658336226,
+              "experiment_goodput_tokens": 141.0,
+              "experiment_seconds": 3.633687887999997,
+              "experiment_goodput_tok_s": 38.803552849336,
+              "tokens_ratio": 0.7382198952879581,
+              "seconds_ratio": 0.7588728033579268
+            },
+            {
+              "prompt_id": "gsm8k-731",
+              "baseline_goodput_tokens": 147.0,
+              "baseline_seconds": 3.741222537999988,
+              "baseline_goodput_tok_s": 39.291969003956766,
+              "experiment_goodput_tokens": 173.0,
+              "experiment_seconds": 3.681913796999993,
+              "experiment_goodput_tok_s": 46.98643410417692,
+              "tokens_ratio": 1.1768707482993197,
+              "seconds_ratio": 0.9841472298432958
+            }
+          ],
+          "direction": "interval contains 1 (no confirmed direction)"
+        },
+        "nq_open": {
+          "task": "nq_open",
+          "n_prompts": 8,
+          "point_estimate": 0.4118518325913565,
+          "ci95": [
+            0.34014025019165167,
+            0.49683001128910764
+          ],
+          "pooled": {
+            "n_prompts": 8,
+            "baseline_goodput_tokens": 38.0,
+            "baseline_seconds": 1.2872070349999944,
+            "baseline_goodput_tok_s": 29.521280545207837,
+            "experiment_goodput_tokens": 38.0,
+            "experiment_seconds": 3.1254129109998985,
+            "experiment_goodput_tok_s": 12.158393492987408,
+            "ratio": 0.4118518325913565
+          },
+          "leave_one_out": {
+            "definition": "point estimate after deleting one prompt_id (and recomputing the pooled ratio)",
+            "n_leave_one_out": 8,
+            "min": 0.372866543745942,
+            "max": 0.42439320467439073,
+            "range": [
+              0.372866543745942,
+              0.42439320467439073
+            ],
+            "influence_order": [
+              "nq_open-1226",
+              "nq_open-569",
+              "nq_open-2392",
+              "nq_open-1430",
+              "nq_open-3116",
+              "nq_open-1361",
+              "nq_open-233",
+              "nq_open-3596"
+            ],
+            "most_influential_prompt": "nq_open-1226",
+            "most_influential_effect": -0.03898528884541447,
+            "per_prompt_removed": {
+              "nq_open-1226": 0.372866543745942,
+              "nq_open-1361": 0.4217979166421975,
+              "nq_open-1430": 0.4011874151582751,
+              "nq_open-233": 0.421676326003096,
+              "nq_open-2392": 0.4229939549636757,
+              "nq_open-3116": 0.42181316453036793,
+              "nq_open-3596": 0.40713661034667725,
+              "nq_open-569": 0.42439320467439073
+            }
+          },
+          "bootstrap": {
+            "draws": 10000,
+            "seed": 1,
+            "unit": "prompt_id",
+            "interval": "percentile"
+          },
+          "per_prompt": [
+            {
+              "prompt_id": "nq_open-1226",
+              "baseline_goodput_tokens": 10.0,
+              "baseline_seconds": 0.29675481399999626,
+              "baseline_goodput_tok_s": 33.697852665669394,
+              "experiment_goodput_tokens": 10.0,
+              "experiment_seconds": 0.46909461799998553,
+              "experiment_goodput_tok_s": 21.317660907378624,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.580748132362198
+            },
+            {
+              "prompt_id": "nq_open-1361",
+              "baseline_goodput_tokens": 1.0,
+              "baseline_seconds": 0.06798139200003561,
+              "baseline_goodput_tok_s": 14.70990767590455,
+              "experiment_goodput_tokens": 1.0,
+              "experiment_seconds": 0.23486842299996624,
+              "experiment_goodput_tok_s": 4.257703045931141,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 3.4548928183148
+            },
+            {
+              "prompt_id": "nq_open-1430",
+              "baseline_goodput_tokens": 6.0,
+              "baseline_seconds": 0.19154318800002557,
+              "baseline_goodput_tok_s": 31.32452823119556,
+              "experiment_goodput_tokens": 6.0,
+              "experiment_seconds": 0.3943605259999572,
+              "experiment_goodput_tok_s": 15.21450450646942,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 2.0588595716591316
+            },
+            {
+              "prompt_id": "nq_open-233",
+              "baseline_goodput_tokens": 4.0,
+              "baseline_seconds": 0.15075033599998733,
+              "baseline_goodput_tok_s": 26.53393754293414,
+              "experiment_goodput_tokens": 4.0,
+              "experiment_seconds": 0.4303204220000225,
+              "experiment_goodput_tok_s": 9.295398952736178,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 2.854523800199415
+            },
+            {
+              "prompt_id": "nq_open-2392",
+              "baseline_goodput_tokens": 8.0,
+              "baseline_seconds": 0.24528920199998083,
+              "baseline_goodput_tok_s": 32.614562462478986,
+              "experiment_goodput_tokens": 8.0,
+              "experiment_seconds": 0.662214984000002,
+              "experiment_goodput_tok_s": 12.080668956895689,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 2.699731494907198
+            },
+            {
+              "prompt_id": "nq_open-3116",
+              "baseline_goodput_tokens": 2.0,
+              "baseline_seconds": 0.10089956199999506,
+              "baseline_goodput_tok_s": 19.82169159465824,
+              "experiment_goodput_tokens": 2.0,
+              "experiment_seconds": 0.31301260499998307,
+              "experiment_goodput_tok_s": 6.3895190418932435,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 3.102219660775122
+            },
+            {
+              "prompt_id": "nq_open-3596",
+              "baseline_goodput_tokens": 4.0,
+              "baseline_seconds": 0.14047474699998475,
+              "baseline_goodput_tok_s": 28.474868867359017,
+              "experiment_goodput_tokens": 4.0,
+              "experiment_seconds": 0.3088342519999969,
+              "experiment_goodput_tok_s": 12.951931251459893,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 2.1985037068622053
+            },
+            {
+              "prompt_id": "nq_open-569",
+              "baseline_goodput_tokens": 3.0,
+              "baseline_seconds": 0.09351379399998905,
+              "baseline_goodput_tok_s": 32.080828631553025,
+              "experiment_goodput_tokens": 3.0,
+              "experiment_seconds": 0.312707080999985,
+              "experiment_goodput_tok_s": 9.593642684414121,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 3.34396742581123
+            }
+          ],
+          "direction": "speculation slower (interval below 1)"
+        }
+      }
+    },
+    "vllm_cuda_graph": {
+      "label": "vLLM DEFAULT (CUDA Graph FULL_AND_PIECEWISE)",
+      "section": "engine_axis_m1",
+      "cudagraph_mode": "DEFAULT",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+      "gamma_ar": 0,
+      "gamma_spec": 3,
+      "prompt_tokens_by_task": {
+        "gsm8k": [
+          802,
+          859,
+          924,
+          999,
+          1032,
+          1034,
+          1068,
+          1083
+        ],
+        "nq_open": [
+          107,
+          116,
+          118,
+          122,
+          124,
+          125,
+          126,
+          128
+        ]
+      },
+      "tasks": {
+        "gsm8k": {
+          "task": "gsm8k",
+          "n_prompts": 8,
+          "point_estimate": 1.577231558632516,
+          "ci95": [
+            1.4552364104133613,
+            1.7017309155425766
+          ],
+          "pooled": {
+            "n_prompts": 8,
+            "baseline_goodput_tokens": 1045.0,
+            "baseline_seconds": 15.586472689000061,
+            "baseline_goodput_tok_s": 67.0453168494944,
+            "experiment_goodput_tokens": 957.0,
+            "experiment_seconds": 9.049988596999924,
+            "experiment_goodput_tok_s": 105.74598959353894,
+            "ratio": 1.577231558632516
+          },
+          "leave_one_out": {
+            "definition": "point estimate after deleting one prompt_id (and recomputing the pooled ratio)",
+            "n_leave_one_out": 8,
+            "min": 1.532060135565644,
+            "max": 1.61173546823711,
+            "range": [
+              1.532060135565644,
+              1.61173546823711
+            ],
+            "influence_order": [
+              "gsm8k-731",
+              "gsm8k-201",
+              "gsm8k-132",
+              "gsm8k-362",
+              "gsm8k-300",
+              "gsm8k-1212",
+              "gsm8k-629",
+              "gsm8k-696"
+            ],
+            "most_influential_prompt": "gsm8k-731",
+            "most_influential_effect": -0.04517142306687205,
+            "per_prompt_removed": {
+              "gsm8k-1212": 1.5729897049944952,
+              "gsm8k-132": 1.5493238541200742,
+              "gsm8k-201": 1.61173546823711,
+              "gsm8k-300": 1.5927610659884062,
+              "gsm8k-362": 1.6016119961914372,
+              "gsm8k-629": 1.5792961273596533,
+              "gsm8k-696": 1.5780794569932357,
+              "gsm8k-731": 1.532060135565644
+            }
+          },
+          "bootstrap": {
+            "draws": 10000,
+            "seed": 1,
+            "unit": "prompt_id",
+            "interval": "percentile"
+          },
+          "per_prompt": [
+            {
+              "prompt_id": "gsm8k-1212",
+              "baseline_goodput_tokens": 62.0,
+              "baseline_seconds": 0.9720852000000377,
+              "baseline_goodput_tok_s": 63.78041760125305,
+              "experiment_goodput_tokens": 120.0,
+              "experiment_seconds": 1.1390743279999924,
+              "experiment_goodput_tok_s": 105.34870030009209,
+              "tokens_ratio": 1.935483870967742,
+              "seconds_ratio": 1.171784456753326
+            },
+            {
+              "prompt_id": "gsm8k-132",
+              "baseline_goodput_tokens": 136.0,
+              "baseline_seconds": 2.022719919999986,
+              "baseline_goodput_tok_s": 67.2361994635426,
+              "experiment_goodput_tokens": 136.0,
+              "experiment_seconds": 1.1428940550000561,
+              "experiment_goodput_tok_s": 118.99615664725223,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 0.5650283282917706
+            },
+            {
+              "prompt_id": "gsm8k-201",
+              "baseline_goodput_tokens": 256.0,
+              "baseline_seconds": 3.747250869000027,
+              "baseline_goodput_tok_s": 68.31674978524053,
+              "experiment_goodput_tokens": 127.0,
+              "experiment_seconds": 1.3226403749999918,
+              "experiment_goodput_tok_s": 96.02005382604534,
+              "tokens_ratio": 0.49609375,
+              "seconds_ratio": 0.35296285763566854
+            },
+            {
+              "prompt_id": "gsm8k-300",
+              "baseline_goodput_tokens": 71.0,
+              "baseline_seconds": 1.096845892000033,
+              "baseline_goodput_tok_s": 64.73106251101122,
+              "experiment_goodput_tokens": 71.0,
+              "experiment_seconds": 0.774734583000054,
+              "experiment_goodput_tok_s": 91.64428897063324,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 0.7063294749523762
+            },
+            {
+              "prompt_id": "gsm8k-362",
+              "baseline_goodput_tokens": 48.0,
+              "baseline_seconds": 0.7611359189999121,
+              "baseline_goodput_tok_s": 63.06363791511664,
+              "experiment_goodput_tokens": 48.0,
+              "experiment_seconds": 0.6105029409999361,
+              "experiment_goodput_tok_s": 78.62369986519856,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 0.8020945086944539
+            },
+            {
+              "prompt_id": "gsm8k-629",
+              "baseline_goodput_tokens": 171.0,
+              "baseline_seconds": 2.5301191350000636,
+              "baseline_goodput_tok_s": 67.5857502654695,
+              "experiment_goodput_tokens": 149.0,
+              "experiment_seconds": 1.407087148999949,
+              "experiment_goodput_tok_s": 105.89251710947535,
+              "tokens_ratio": 0.8713450292397661,
+              "seconds_ratio": 0.5561347406670294
+            },
+            {
+              "prompt_id": "gsm8k-696",
+              "baseline_goodput_tokens": 154.0,
+              "baseline_seconds": 2.2660400710000204,
+              "baseline_goodput_tok_s": 67.95996327286421,
+              "experiment_goodput_tokens": 159.0,
+              "experiment_seconds": 1.4901129649999802,
+              "experiment_goodput_tok_s": 106.70331963724784,
+              "tokens_ratio": 1.0324675324675325,
+              "seconds_ratio": 0.6575845608689446
+            },
+            {
+              "prompt_id": "gsm8k-731",
+              "baseline_goodput_tokens": 147.0,
+              "baseline_seconds": 2.1902756829999817,
+              "baseline_goodput_tok_s": 67.1148390775433,
+              "experiment_goodput_tokens": 147.0,
+              "experiment_seconds": 1.1629422009999644,
+              "experiment_goodput_tok_s": 126.403530522498,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 0.530956997799977
+            }
+          ],
+          "direction": "speculation faster (interval above 1)"
+        },
+        "nq_open": {
+          "task": "nq_open",
+          "n_prompts": 8,
+          "point_estimate": 0.6447253794975932,
+          "ci95": [
+            0.5000781659980573,
+            0.8273399217000295
+          ],
+          "pooled": {
+            "n_prompts": 8,
+            "baseline_goodput_tokens": 40.0,
+            "baseline_seconds": 0.7848672559997567,
+            "baseline_goodput_tok_s": 50.96403206303768,
+            "experiment_goodput_tokens": 40.0,
+            "experiment_seconds": 1.2173667750001869,
+            "experiment_goodput_tok_s": 32.85780491256948,
+            "ratio": 0.6447253794975932
+          },
+          "leave_one_out": {
+            "definition": "point estimate after deleting one prompt_id (and recomputing the pooled ratio)",
+            "n_leave_one_out": 8,
+            "min": 0.567862476802801,
+            "max": 0.6901602796319734,
+            "range": [
+              0.567862476802801,
+              0.6901602796319734
+            ],
+            "influence_order": [
+              "nq_open-1226",
+              "nq_open-233",
+              "nq_open-2392",
+              "nq_open-1430",
+              "nq_open-3596",
+              "nq_open-3116",
+              "nq_open-569",
+              "nq_open-1361"
+            ],
+            "most_influential_prompt": "nq_open-1226",
+            "most_influential_effect": -0.07686290269479223,
+            "per_prompt_removed": {
+              "nq_open-1226": 0.567862476802801,
+              "nq_open-1361": 0.6536472053076554,
+              "nq_open-1430": 0.6205843529683027,
+              "nq_open-233": 0.6901602796319734,
+              "nq_open-2392": 0.6864974990134617,
+              "nq_open-3116": 0.6566842361131254,
+              "nq_open-3596": 0.6304023266640084,
+              "nq_open-569": 0.6559170234338096
+            }
+          },
+          "bootstrap": {
+            "draws": 10000,
+            "seed": 1,
+            "unit": "prompt_id",
+            "interval": "percentile"
+          },
+          "per_prompt": [
+            {
+              "prompt_id": "nq_open-1226",
+              "baseline_goodput_tokens": 12.0,
+              "baseline_seconds": 0.20153541599995606,
+              "baseline_goodput_tok_s": 59.5428845121823,
+              "experiment_goodput_tokens": 12.0,
+              "experiment_seconds": 0.19012538500010123,
+              "experiment_goodput_tok_s": 63.116242999290236,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 0.943384486824602
+            },
+            {
+              "prompt_id": "nq_open-1361",
+              "baseline_goodput_tokens": 1.0,
+              "baseline_seconds": 0.04154397800004972,
+              "baseline_goodput_tok_s": 24.070877372378813,
+              "experiment_goodput_tokens": 1.0,
+              "experiment_seconds": 0.08017339000002721,
+              "experiment_goodput_tok_s": 12.472966404434946,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.9298438392185568
+            },
+            {
+              "prompt_id": "nq_open-1430",
+              "baseline_goodput_tokens": 6.0,
+              "baseline_seconds": 0.11404844899993805,
+              "baseline_goodput_tok_s": 52.60922049017308,
+              "experiment_goodput_tokens": 6.0,
+              "experiment_seconds": 0.1364197550000199,
+              "experiment_goodput_tok_s": 43.9818998355416,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.196156161668573
+            },
+            {
+              "prompt_id": "nq_open-233",
+              "baseline_goodput_tokens": 4.0,
+              "baseline_seconds": 0.08590694899999107,
+              "baseline_goodput_tok_s": 46.56200745763204,
+              "experiment_goodput_tokens": 4.0,
+              "experiment_seconds": 0.20461607400000048,
+              "experiment_goodput_tok_s": 19.548806317141977,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 2.381833790884853
+            },
+            {
+              "prompt_id": "nq_open-2392",
+              "baseline_goodput_tokens": 8.0,
+              "baseline_seconds": 0.142531780000013,
+              "baseline_goodput_tok_s": 56.12783338564404,
+              "experiment_goodput_tokens": 8.0,
+              "experiment_seconds": 0.28169624899999235,
+              "experiment_goodput_tok_s": 28.399384189173983,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.9763750161540583
+            },
+            {
+              "prompt_id": "nq_open-3116",
+              "baseline_goodput_tokens": 2.0,
+              "baseline_seconds": 0.05609523599991917,
+              "baseline_goodput_tok_s": 35.65365158643564,
+              "experiment_goodput_tokens": 2.0,
+              "experiment_seconds": 0.10759136100000433,
+              "experiment_goodput_tok_s": 18.588853058564055,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.9180124494022872
+            },
+            {
+              "prompt_id": "nq_open-3596",
+              "baseline_goodput_tokens": 4.0,
+              "baseline_seconds": 0.08595187399998849,
+              "baseline_goodput_tok_s": 46.5376706039072,
+              "experiment_goodput_tokens": 4.0,
+              "experiment_seconds": 0.10868529900005797,
+              "experiment_goodput_tok_s": 36.80350550443686,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.2644901610879655
+            },
+            {
+              "prompt_id": "nq_open-569",
+              "baseline_goodput_tokens": 3.0,
+              "baseline_seconds": 0.057253573999901164,
+              "baseline_goodput_tok_s": 52.398475595692574,
+              "experiment_goodput_tokens": 3.0,
+              "experiment_seconds": 0.10805926199998339,
+              "experiment_goodput_tok_s": 27.762543853024475,
+              "tokens_ratio": 1.0,
+              "seconds_ratio": 1.88738020093156
+            }
+          ],
+          "direction": "speculation slower (interval below 1)"
+        }
+      }
+    }
+  },
+  "sign_flip": {
+    "gsm8k": {
+      "hf_sdpa": {
+        "point_estimate": 0.8054477892243574,
+        "ci95": [
+          0.7580809626362447,
+          0.8500182903803684
+        ],
+        "direction": "speculation slower (interval below 1)"
+      },
+      "vllm_eager": {
+        "point_estimate": 1.0201055121114984,
+        "ci95": [
+          0.9353032957578894,
+          1.1026390863108246
+        ],
+        "direction": "interval contains 1 (no confirmed direction)"
+      },
+      "vllm_cuda_graph": {
+        "point_estimate": 1.577231558632516,
+        "ci95": [
+          1.4552364104133613,
+          1.7017309155425766
+        ],
+        "direction": "speculation faster (interval above 1)"
+      }
+    },
+    "nq_open": {
+      "hf_sdpa": {
+        "point_estimate": 0.49867023015547823,
+        "ci95": [
+          0.383561996926831,
+          0.5929522450584263
+        ],
+        "direction": "speculation slower (interval below 1)"
+      },
+      "vllm_eager": {
+        "point_estimate": 0.4118518325913565,
+        "ci95": [
+          0.34014025019165167,
+          0.49683001128910764
+        ],
+        "direction": "speculation slower (interval below 1)"
+      },
+      "vllm_cuda_graph": {
+        "point_estimate": 0.6447253794975932,
+        "ci95": [
+          0.5000781659980573,
+          0.8273399217000295
+        ],
+        "direction": "speculation slower (interval below 1)"
+      }
+    },
+    "statement": "On GSM8K the same speculative algorithm flips sign between engines: HF SDPA is slower with gamma=3 (interval below 1), vLLM eager is a tie (interval contains 1), and vLLM DEFAULT is clearly faster (interval above 1). NQ-Open is slower than 1 for every engine, so the flip is not a task effect."
+  },
+  "cross_engine_differences": {
+    "gsm8k": {
+      "task": "gsm8k",
+      "prompts": [
+        "gsm8k-1212",
+        "gsm8k-132",
+        "gsm8k-201",
+        "gsm8k-300",
+        "gsm8k-362",
+        "gsm8k-629",
+        "gsm8k-696",
+        "gsm8k-731"
+      ],
+      "draws": 10000,
+      "seed": 1,
+      "shared_resamples": true,
+      "note": "Both engines see the identical prompt resample in every replicate, so the pair difference removes prompt-mix variance. The interval still reflects only prompt variance: each engine ran once, so it is not a run-to-run or hardware uncertainty.",
+      "pairs": [
+        {
+          "left": "hf_sdpa",
+          "right": "vllm_eager",
+          "difference": -0.2146577228871409,
+          "ci95": [
+            -0.28552764967897515,
+            -0.14232528912310327
+          ],
+          "interval_excludes_zero": true,
+          "ratio_of_engines": 0.7895730193214772
+        },
+        {
+          "left": "hf_sdpa",
+          "right": "vllm_cuda_graph",
+          "difference": -0.7717837694081586,
+          "ci95": [
+            -0.878205304123198,
+            -0.670645089201688
+          ],
+          "interval_excludes_zero": true,
+          "ratio_of_engines": 0.5106718698443322
+        },
+        {
+          "left": "vllm_eager",
+          "right": "vllm_cuda_graph",
+          "difference": -0.5571260465210177,
+          "ci95": [
+            -0.6032684557259529,
+            -0.5136335671394223
+          ],
+          "interval_excludes_zero": true,
+          "ratio_of_engines": 0.6467696556845118
+        }
+      ]
+    },
+    "nq_open": {
+      "task": "nq_open",
+      "prompts": [
+        "nq_open-1226",
+        "nq_open-1361",
+        "nq_open-1430",
+        "nq_open-233",
+        "nq_open-2392",
+        "nq_open-3116",
+        "nq_open-3596",
+        "nq_open-569"
+      ],
+      "draws": 10000,
+      "seed": 1,
+      "shared_resamples": true,
+      "note": "Both engines see the identical prompt resample in every replicate, so the pair difference removes prompt-mix variance. The interval still reflects only prompt variance: each engine ran once, so it is not a run-to-run or hardware uncertainty.",
+      "pairs": [
+        {
+          "left": "hf_sdpa",
+          "right": "vllm_eager",
+          "difference": 0.08681839756412174,
+          "ci95": [
+            -0.007091177092445722,
+            0.18509924748374976
+          ],
+          "interval_excludes_zero": false,
+          "ratio_of_engines": 1.2108000758861837
+        },
+        {
+          "left": "hf_sdpa",
+          "right": "vllm_cuda_graph",
+          "difference": -0.146055149342115,
+          "ci95": [
+            -0.3188579008567137,
+            -0.006427056220786986
+          ],
+          "interval_excludes_zero": true,
+          "ratio_of_engines": 0.7734614550835125
+        },
+        {
+          "left": "vllm_eager",
+          "right": "vllm_cuda_graph",
+          "difference": -0.23287354690623674,
+          "ci95": [
+            -0.3415679803094898,
+            -0.1460820885801961
+          ],
+          "interval_excludes_zero": true,
+          "ratio_of_engines": 0.6388019545814916
+        }
+      ]
+    }
+  },
+  "reproduces_expected": {
+    "checks": {
+      "hf_sdpa_estimate": true,
+      "hf_sdpa_ci95": true,
+      "vllm_eager_estimate": true,
+      "vllm_eager_ci95": true,
+      "vllm_eager_loo_range": true,
+      "vllm_cuda_graph_estimate": true,
+      "vllm_cuda_graph_ci95": true
+    },
+    "all_pass": true
+  },
+  "expected": {
+    "gsm8k": {
+      "hf_sdpa": {
+        "estimate": 0.805,
+        "ci95": [
+          0.758,
+          0.85
+        ],
+        "loo": [
+          0.985,
+          1.037
+        ]
+      },
+      "vllm_eager": {
+        "estimate": 1.02,
+        "ci95": [
+          0.935,
+          1.103
+        ],
+        "loo": [
+          0.985,
+          1.037
+        ]
+      },
+      "vllm_cuda_graph": {
+        "estimate": 1.577,
+        "ci95": [
+          1.455,
+          1.702
+        ],
+        "loo": null
+      }
+    },
+    "loo_range_engine": "vllm_eager"
+  },
+  "source_audit": {
+    "file": "code/stage1_l4_experiment.py",
+    "sha256": "b9a840c402a6ac2cd86745b48e4fc613cbd03af2a4ccdc890126207873cd6239",
+    "read_only": true,
+    "hf_matched": {
+      "timing_boundaries": {
+        "start": "torch.cuda.synchronize(); t0 = time.perf_counter(); then target.generate(...)",
+        "stop": "torch.cuda.synchronize(); elapsed = time.perf_counter() - t0",
+        "interval": "synchronous, single-request, single-batch: one generate() call includes tokenizer-free prefill, every decode round and the stopping-criteria checks",
+        "expects_synchronised_start": true,
+        "sequence_in_source": [
+          "    torch.cuda.synchronize()",
+          "            torch.cuda.synchronize()",
+          "            t0 = time.perf_counter()",
+          "                        out = target.generate(**enc, assistant_model=draft, **gen_kwargs)",
+          "                    out = target.generate(**enc, **gen_kwargs)",
+          "            torch.cuda.synchronize()",
+          "            elapsed = time.perf_counter() - t0"
+        ]
+      },
+      "counts_only_spec_arm": {
+        "flag": "spec = gamma > 0",
+        "hook": "unittest.mock.patch.object(AssistedCandidateGenerator, 'update_candidate_strategy', _record)",
+        "applied_only_when": "gamma > 0",
+        "greedy_arm_counter": "rounds = len(gen_ids) (one round per token, no patch)",
+        "drafted": "sum of drafted candidates reported to update_candidate_strategy",
+        "accepted": "sum of matches reported to update_candidate_strategy",
+        "means_ar_and_spec_are_not_instrumented_identically": true,
+        "source_lines": [
+          "orig_update = AssistedCandidateGenerator.update_candidate_strategy",
+          "counts.append((int(scores.shape[1] - 1), int(matches)))",
+          "AssistedCandidateGenerator, \"update_candidate_strategy\", _record"
+        ]
+      },
+      "stop_checking": {
+        "class": "_StatelessStopStrings(StoppingCriteria)",
+        "checked_on": "__call__(input_ids, scores): decodes input_ids[0, prompt_len:] with skip_special_tokens=True and returns True if any stop string occurs in the decoded tail",
+        "state": "stateless - no done_tracker, so no candidate-vs-committed mutation",
+        "applied_to": "both arms (stopping_criteria is set whenever row.stop_strings is non-empty, independent of gamma)",
+        "note": "The class is stateless by construction, which sidesteps the transformers 4.57.6 assisted-decoding defect that code/holdout_stop_control.py patches: candidate tokens can permanently set lm_eval's mutable done flags. Stage 1 never uses lm_eval, so that particular control is not needed here - but the archived GSM8K prompts carry no stop strings, so stop_hit is null in every Stage 1 record.",
+        "stop_hit_all_null": true
+      },
+      "warmup": {
+        "hf": "one 8-token generate() on a fixed 'Question: What is 2+2?' prompt for target and draft, before any timed request",
+        "in_timed_window": false,
+        "same_across_arms": true
+      },
+      "input_token_identity": {
+        "available_evidence": [
+          "prompt_id (task, dataset row) in every request row",
+          "prompt_tokens = int(enc['input_ids'].shape[1]) for the HF arm"
+        ],
+        "not_recorded": [
+          "no token ids, no prompt_sha256 and no prompt text in hf_matched_m1",
+          "the HF tokenizer artefact is not hashed",
+          "row.max_tokens (the generation cap) is not echoed per request"
+        ],
+        "conclusion": "Input identity is asserted by prompt_id and prompt_tokens only. The prompt file results/v2_paper/stage1_prompts.jsonl is the shared source and the prospective runner records prompt_sha256, but Stage 1 cannot be re-hashed."
+      }
+    },
+    "vllm": {
+      "timing_boundaries": {
+        "start": "t_start = time.perf_counter() before any add_request",
+        "per_request_stop": "req_s = times[-1] - issued[rid] where issued[rid] is the perf_counter at add_request and times[-1] is the step that reported the request finished",
+        "ttft": "times[0] - issued[rid] (first step that returned any token)",
+        "batch_wall": "wall = time.perf_counter() - t_start",
+        "not_in_timed_window": "no torch.cuda.synchronize(); engine.step() is asynchronous host-side but the deltas are only read after the step returns"
+      },
+      "counters": {
+        "drafted": "vllm get_metrics() num_draft_tokens delta around the batch",
+        "accepted": "vllm get_metrics() num_accepted_tokens delta around the batch",
+        "applies_to": "the vLLM arm only; the HF arm uses the candidate-generator hook",
+        "per_request_commits": "len(new tokens) reported per engine step (commits_per_round)"
+      },
+      "input_token_identity": {
+        "available_evidence": [
+          "prompt_tokens = len(tokenizer.encode(row['prompt'], add_special_tokens=False))",
+          "prompt_id per request"
+        ],
+        "not_recorded": [
+          "no prompt_sha256 / token ids in Stage 1 vLLM rows"
+        ]
+      },
+      "warmup": {
+        "before_timed_requests": "_vllm_step_batch(llm, tok, [prompts[0]], ignore_eos=True, fixed_max_tokens=16) - one forced 16-token run on the first prompt",
+        "captures_cuda_graphs_first": true,
+        "in_timed_window": false,
+        "engine_build_in_timed_window": false,
+        "note": "The engine (and its CUDA graph capture) is built once per isolated worker process, outside every per-request timing, and its cost is excluded from all goodput numbers. That exclusion is shared by both vLLM arms, so it cannot explain the eager-vs-graph difference, but it does mean Stage 1 goodput is steady-state, not cold-start."
+      },
+      "warmup_asymmetry_vs_hf": "HF warms only 8 tokens on one synthetic prompt through the eager SDPA path; vLLM warms 16 tokens through its own compiled+graph path. Both warmups sit outside the timed window, so the asymmetry cannot deflate either arm's steady state, but it also means 'warmup' is not the same experiment across engines."
+    },
+    "engine_construction": {
+      "function": "_make_vllm",
+      "kwargs": {
+        "dtype": "dtype_name",
+        "max_model_len": 2048,
+        "max_num_seqs": "64 if run_batch_knee else 16 (see run_single_vllm_worker)",
+        "gpu_memory_utilization": 0.88,
+        "enable_prefix_caching": false,
+        "disable_log_stats": false,
+        "seed": 0,
+        "enforce_eager": "True only when cudagraph_mode.upper() == 'NONE'",
+        "async_scheduling": false
+      },
+      "detects_enforce_eager": true,
+      "worker_max_num_seqs_branch": "max_num_seqs = 64 if run_batch_knee else 16",
+      "worker_uses_batch_knee": false,
+      "defaults_are_elided": "Anything not passed explicitly keeps the vLLM 0.34.0 default: the attention backend is auto-selected and the scheduler budget / chunked-prefill / compilation settings are not pinned by Stage 1."
+    },
+    "node_counts": {
+      "run_hf_matched_lines": 115,
+      "vllm_step_batch_lines": 121,
+      "make_vllm_lines": 38,
+      "run_single_vllm_worker_lines": 79
+    },
+    "vllm_timing_source_lines": [
+      "t_start = time.perf_counter()",
+      "issued[req_id] = time.perf_counter()",
+      "while engine.has_unfinished_requests():",
+      "now = time.perf_counter()",
+      "wall = time.perf_counter() - t_start"
+    ],
+    "hf_has_synchronize_before_t0": true,
+    "hf_counts_only_in_spec_arm": true,
+    "vllm_nodes_present": true
+  },
+  "runtime_config_audit": {
+    "stage1": {
+      "file": "code/stage1_l4_experiment.py",
+      "sha256": "b9a840c402a6ac2cd86745b48e4fc613cbd03af2a4ccdc890126207873cd6239",
+      "max_model_len": 2048,
+      "max_num_seqs": {
+        "engine_axis": 16,
+        "batch_knee": 64
+      },
+      "gpu_memory_utilization": 0.88,
+      "enable_prefix_caching": false,
+      "async_scheduling": false,
+      "seed": 0,
+      "dtype": "bfloat16",
+      "enforce_eager": {
+        "NONE": true,
+        "DEFAULT": false
+      },
+      "cudagraph_mode": {
+        "NONE": "eager (enforce_eager=True)",
+        "DEFAULT": "vLLM default FULL_AND_PIECEWISE"
+      },
+      "warmup": "1 forced 16-token request per engine",
+      "evidence": {
+        "_make_vllm signature": [
+          "def _make_vllm("
+        ],
+        "max_model_len": [
+          "max_model_len=2048, max_num_seqs=max_num_seqs,"
+        ],
+        "max_num_seqs": [],
+        "enforce_eager": [
+          "kwargs[\"enforce_eager\"] = True"
+        ],
+        "worker_call": [
+          "max_model_len=2048, max_num_seqs=max_num_seqs,"
+        ]
+      }
+    },
+    "prospective_l4": {
+      "file": "code/paper_measure.py",
+      "sha256": "b07fea108e3f65406881e2ffd65ab1ae496873d695b323d53422b43a86a4da56",
+      "max_model_len": 9216,
+      "max_num_seqs": 8,
+      "gpu_memory_utilization": "not passed (vLLM default 0.9)",
+      "enable_prefix_caching": "not passed to _make_vllm (default False)",
+      "async_scheduling": "set to False when the kwarg exists",
+      "seed": 0,
+      "dtype": "float16 on T4, bfloat16 elsewhere",
+      "enforce_eager": false,
+      "cudagraph_mode": "DEFAULT (FULL_AND_PIECEWISE)",
+      "warmup": "3 forced 16-token requests on a synthetic prompt",
+      "evidence": {
+        "_make_vllm call": [
+          "llm = _make_vllm(preset.target, preset.draft_model, gamma, 'float16' if a.gpu=='T4' else 'bfloat16',"
+        ],
+        "MAX_CONTEXT": [
+          "MAX_CONTEXT = 9216"
+        ]
+      }
+    },
+    "differences": [
+      "async_scheduling",
+      "cudagraph_mode",
+      "dtype",
+      "enable_prefix_caching",
+      "enforce_eager",
+      "gpu_memory_utilization",
+      "max_model_len",
+      "max_num_seqs",
+      "warmup"
+    ],
+    "same_config_comparison": "Stage 1 eager vs DEFAULT is a genuine full-engine comparison at identical max_model_len (2048), max_num_seqs (16), gpu_memory_utilization (0.88), prefix caching (off), dtype and seed; the only intended change is enforce_eager / CUDA graph mode. It is still not an isolated CUDA Graph ablation: vLLM's DEFAULT path also enables torch.compile/inductor and graph replay sizing, and both were captured outside the timed window.",
+    "attribution_boundary": {
+      "full_engine_comparison_licensed": [
+        "'swapping HF SDPA for vLLM DEFAULT changes gamma=3 goodput from ~0.805x to ~1.577x on the same L4, prompts and models'",
+        "'vLLM eager and vLLM DEFAULT differ only in enforce_eager within the recorded argument set'"
+      ],
+      "requires_a_same_config_gpu_ablation": [
+        "isolating CUDA Graph capture as the cause of the eager -> DEFAULT jump: this is a same-config ablation (enforce_eager=True vs False with compilation settings otherwise pinned, or a per-kernel profile) that no committed run provides",
+        "attributing the L4 -> A100 difference to any single hardware property: the prospective campaign uses max_model_len=9216 / max_num_seqs=8 while Stage 1 uses 2048 / 16",
+        "comparing Stage 1 goodput to prospective goodput as if they were one engine configuration: they are not (different max_model_len, max_num_seqs, warmup, dtype policy on T4, and per-prompt vs session loops)"
+      ]
+    }
+  },
+  "reproduction": {
+    "audit_commands": [
+      "python code/paper_engine_signflip_audit.py --check",
+      "python code/paper_engine_signflip_audit.py --format markdown"
+    ],
+    "raw_measurement_command": "python code/stage1_l4_experiment.py --prompts results/v2_paper/stage1_prompts.jsonl --out results/v2_paper/stage1_l4_results.json --dtype bfloat16"
+  },
+  "limitations": [
+    "8 prompts per task; the bootstrap is over prompts, not outputs or runs.",
+    "Each engine ran once, so no run-to-run variance is measured anywhere here.",
+    "NQ-Open answers are 1-3 visible tokens, so that cell is a near-zero-length decode.",
+    "Stage 1 stop strings are empty for GSM8K, so no natural stop was exercised.",
+    "vLLM DEFAULT changes compilation and graph replay together; the CUDA Graph attribution needs the same-config ablation listed in runtime_config_audit."
+  ]
+}
