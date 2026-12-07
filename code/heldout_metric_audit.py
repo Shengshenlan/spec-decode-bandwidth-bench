@@ -534,7 +534,7 @@ def budget_baselines(results: "cs.Stage1Results",
         }
     affine = None
     if BATCH_AFFINE_PATH.exists():
-        payload = json.loads(BATCH_AFFINE_PATH.read_text())
+        payload = json.loads(BATCH_AFFINE_PATH.read_text(encoding='utf-8'))
         affine = {
             "source": cs._display_path(BATCH_AFFINE_PATH),
             "train_batches": payload.get("train_batches"),

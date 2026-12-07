@@ -36,7 +36,7 @@ def main():
     p.add_argument('--out',type=Path,default=PAPER/'paper.pdf')
     p.add_argument('--keep',type=Path,help='copy the TeX intermediates here for inspection')
     args=p.parse_args(); source=PAPER/'manuscript.md'
-    text=source.read_text(); common=['pandoc','--from','markdown','--standalone','--number-sections']
+    text=source.read_text(encoding='utf-8'); common=['pandoc','--from','markdown','--standalone','--number-sections']
     refs=PAPER/'references.bib'
     if refs.exists():
         common += ['--natbib' if args.engine=='mlsys' else '--citeproc','--bibliography','references.bib']
@@ -50,13 +50,13 @@ def main():
             if ext=='.svg' and args.engine=='mlsys':
                 import typst
                 shutil.copy(path,work/dest)
-                stub=work/f'figure{i}.typ'; stub.write_text(f'#set page(width: 440pt, height: auto, margin: 0pt)\n#image("{dest}", width: 440pt)')
+                stub=work/f'figure{i}.typ'; stub.write_text(f'#set page(width: 440pt, height: auto, margin: 0pt)\n#image("{dest}", width: 440pt)',encoding='utf-8')
                 dest=f'figure{i}.pdf';typst.compile(str(stub),output=str(work/dest),timestamp=0)
             else: shutil.copy(path,work/dest)
             imgs[name]=dest
             return f'![{alt}]({dest}){{width=100%}}'
         text=re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)',local_image,text)
-        md=work/'manuscript.md';md.write_text(text)
+        md=work/'manuscript.md';md.write_text(text,encoding='utf-8')
         if args.engine=='mlsys':
             with zipfile.ZipFile(style_archive(args.style_zip)) as bundle:
                 for filename in ('mlsys2025.sty','mlsys2025.bst'):

@@ -41,8 +41,8 @@
     <text x="212.00" y="210.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#0b1220" text-anchor="middle" dominant-baseline="middle">Forced output length (tokens)</text>
     <text x="11.00" y="106.00" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" font-weight="normal" fill="#0b1220" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.00 11.00 106.00)">Request speedup</text>
     <line x1="63.00" y1="123.25" x2="361.00" y2="123.25" stroke="#0b1220" stroke-width="1.20" stroke-dasharray="5 4"/>
-    <polyline points="63.00,166.55 87.90,135.06 105.57,106.24 119.28,82.00 130.47,61.03 148.14,58.23 173.05,29.47 190.71,21.18 233.29,0.63 275.86,-10.29 318.43,-16.04 361.00,-18.96" fill="none" stroke="#b45309" stroke-width="1.80" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
-    <polyline points="63.00,165.73 87.90,141.87 105.57,119.20 119.28,99.65 130.47,111.54 148.14,95.33 173.05,84.58 190.71,78.38 233.29,67.82 275.86,61.95 318.43,58.88 361.00,57.31" fill="none" stroke="#b45309" stroke-width="2.00" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+    <polyline points="63.00,166.33 87.90,134.73 105.57,105.82 119.28,81.49 130.47,60.44 148.14,57.60 173.05,28.71 190.71,20.37 233.29,-0.30 275.86,-11.28 318.43,-17.07 361.00,-20.00" fill="none" stroke="#b45309" stroke-width="1.80" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+    <polyline points="63.00,165.41 87.90,141.42 105.57,118.61 119.28,98.95 130.47,110.83 148.14,94.49 173.05,83.61 190.71,77.34 233.29,66.65 275.86,60.70 318.43,57.58 361.00,56.00" fill="none" stroke="#b45309" stroke-width="2.00" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
     <line x1="63.00" y1="140.86" x2="63.00" y2="130.03" stroke="#0f766e" stroke-width="1.10"/>
     <line x1="87.90" y1="142.44" x2="87.90" y2="136.36" stroke="#0f766e" stroke-width="1.10"/>
     <line x1="105.57" y1="140.00" x2="105.57" y2="130.40" stroke="#0f766e" stroke-width="1.10"/>
