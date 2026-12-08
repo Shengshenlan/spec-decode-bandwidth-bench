@@ -1,0 +1,15 @@
+{
+  "session": "v2-p1b-t4-m2-r3-20261208T100208",
+  "gpu": "T4",
+  "commands": [
+    "python3 paper_measure_v2.py --mode matrix --session p1b-t4-m2-r3 --gpu T4 --model M2 --arm ar --suites nq_open spec_bench_240 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode matrix --session p1b-t4-m2-r3 --gpu T4 --model M2 --arm spec --suites nq_open spec_bench_240 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl"
+  ],
+  "started_utc": "2026-12-08T10:03:31Z",
+  "balance_before": "159.66 compute units",
+  "state": "complete",
+  "exit_code": "0",
+  "released": true,
+  "finished_utc": "2026-12-08T10:33:03Z",
+  "balance_after": "159.08 compute units"
+}

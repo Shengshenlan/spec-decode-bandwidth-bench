@@ -138,14 +138,19 @@ def run_remote_v2(
             if cfg.exists():
                 cfg.unlink(missing_ok=True)
             t0 = time.monotonic()
-            res = _run_colab(cbin, cfg, ["new", "-s", session, "--gpu", gpu], timeout=90)
+            try:
+                res = _run_colab(cbin, cfg, ["new", "-s", session, "--gpu", gpu], timeout=120)
+                combined = ((res.stdout or "") + "\n" + (res.stderr or "")).strip()
+                rc = res.returncode
+            except subprocess.TimeoutExpired:
+                combined = "Read timed out (colab new exceeded 120s)"
+                rc = 124
             elapsed = round(time.monotonic() - t0, 1)
-            combined = ((res.stdout or "") + "\n" + (res.stderr or "")).strip()
-            if res.returncode == 0:
+            if rc == 0:
                 allocated_gpu = gpu
                 print(f"[grab-v2] ALLOCATED {gpu} as {session} in {elapsed}s", flush=True)
                 break
-            kind, detail = classify_cli_error(combined, res.returncode)
+            kind, detail = classify_cli_error(combined, rc)
             print(f"[grab-v2] round={round_num} gpu={gpu} {kind}: {detail} ({elapsed}s)", flush=True)
             if kind == "auth_error":
                 raise RuntimeError(f"Colab auth error: {detail}")
