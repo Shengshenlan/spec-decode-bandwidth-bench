@@ -668,6 +668,9 @@ def run_smoke_suite(args: argparse.Namespace) -> int:
 # ---------------------------------------------------------------------------
 
 def run_profile_worker(args: argparse.Namespace) -> int:
+    # Force vLLM v1 EngineCore in-process so torch.profiler captures all CUDA
+    # kernels and host launch calls directly instead of missing a child process.
+    os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"] = "0"
     import torch
     from torch.profiler import ProfilerActivity, profile
     from vllm import SamplingParams
@@ -736,6 +739,7 @@ def run_profile_worker(args: argparse.Namespace) -> int:
 
         # Profile decode steps only
         decode_step_walls_ms: List[float] = []
+        decode_cuda_event_ms: List[float] = []
         cuda_intervals: List[Tuple[float, float]] = []
         kernel_cat_us: Dict[str, float] = defaultdict(float)
         kernel_count = 0
@@ -748,10 +752,15 @@ def run_profile_worker(args: argparse.Namespace) -> int:
         ) as prof:
             t_prof_start = time.perf_counter()
             while engine.has_unfinished_requests():
+                ev_s = torch.cuda.Event(enable_timing=True)
+                ev_e = torch.cuda.Event(enable_timing=True)
                 ts0 = time.perf_counter()
+                ev_s.record()
                 engine.step()
+                ev_e.record()
                 torch.cuda.synchronize()
                 decode_step_walls_ms.append((time.perf_counter() - ts0) * 1000.0)
+                decode_cuda_event_ms.append(float(ev_s.elapsed_time(ev_e)))
             t_prof_wall_us = (time.perf_counter() - t_prof_start) * 1e6
 
         for evt in prof.events():
@@ -765,10 +774,19 @@ def run_profile_worker(args: argparse.Namespace) -> int:
                     kernel_cat_us[classify_cuda_kernel(name)] += dur
                     kernel_count += 1
             elif "CPU" in dev_type.upper():
-                if any(k in name.lower() for k in ("cudalaunch", "cudagraphlaunch", "cudaLaunch".lower())):
+                if any(k in name.lower() for k in ("cudalaunch", "cudagraphlaunch")):
                     cpu_launch_calls += 1
 
-        active_cuda_us = merge_intervals_us(cuda_intervals)
+        # Also extract key_averages() self_device_time_total as a Kineto cross-check
+        ka_cuda_us = 0.0
+        ka_cat_us: Dict[str, float] = defaultdict(float)
+        for row in prof.key_averages():
+            d_us = float(getattr(row, "self_device_time_total", getattr(row, "self_cuda_time_total", 0.0)) or 0.0)
+            if d_us > 0:
+                ka_cuda_us += d_us
+                ka_cat_us[classify_cuda_kernel(getattr(row, "key", ""))] += d_us
+
+        active_cuda_us = merge_intervals_us(cuda_intervals) if cuda_intervals else ka_cuda_us
         n_decode = max(1, len(decode_step_walls_ms))
         gpu_busy_frac = min(1.0, active_cuda_us / max(1.0, t_prof_wall_us))
         mean_unprof_step = sum(unprof_steps) / len(unprof_steps) if unprof_steps else None
@@ -785,16 +803,18 @@ def run_profile_worker(args: argparse.Namespace) -> int:
             "decode_steps": n_decode,
             "total_prof_wall_ms": round(t_prof_wall_us / 1000.0, 3),
             "active_cuda_ms": round(active_cuda_us / 1000.0, 3),
+            "ka_self_cuda_ms": round(ka_cuda_us / 1000.0, 3),
             "idle_bubble_ms": round(max(0.0, t_prof_wall_us - active_cuda_us) / 1000.0, 3),
             "gpu_busy_fraction": round(gpu_busy_frac, 4),
             "gpu_idle_bubble_fraction": round(1.0 - gpu_busy_frac, 4),
             "mean_prof_step_ms": round(sum(decode_step_walls_ms) / n_decode, 4),
+            "mean_cuda_event_step_ms": round(sum(decode_cuda_event_ms) / n_decode, 4),
             "active_cuda_per_step_ms": round((active_cuda_us / 1000.0) / n_decode, 4),
             "idle_bubble_per_step_ms": round((max(0.0, t_prof_wall_us - active_cuda_us) / 1000.0) / n_decode, 4),
             "cuda_kernels_per_step": round(kernel_count / n_decode, 2),
             "cpu_launch_calls_per_step": round(cpu_launch_calls / n_decode, 2),
             "kernel_category_ms_per_step": {
-                k: round((v / 1000.0) / n_decode, 4) for k, v in sorted(kernel_cat_us.items())
+                k: round((v / 1000.0) / n_decode, 4) for k, v in sorted((kernel_cat_us or ka_cat_us).items())
             },
         }
         rec["ok"] = True

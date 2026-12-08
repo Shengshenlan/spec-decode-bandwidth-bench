@@ -1,0 +1,14 @@
+{
+  "session": "v2-smoke05-20261208T073521",
+  "gpu": "L4",
+  "commands": [
+    "python3 paper_measure_v2.py --mode smoke --output /content/v2_results.jsonl"
+  ],
+  "started_utc": "2026-12-08T07:45:07Z",
+  "balance_before": "164.07 compute units",
+  "state": "engine_error",
+  "exit_code": "1",
+  "released": true,
+  "finished_utc": "2026-12-08T08:09:15Z",
+  "balance_after": "163.18 compute units"
+}
