@@ -178,12 +178,15 @@ def main(argv: list[str] | None = None) -> int:
                 zf.writestr("job.sh", job_sh.encode("utf-8"))
             up = grab._run_colab(colab_bin, cfg, ["upload", "-s", session, str(bundle), "/content/ablation.zip"], timeout=120)
             if up.returncode != 0:
+                time.sleep(3)
+                up = grab._run_colab(colab_bin, cfg, ["upload", "-s", session, str(bundle), "/content/ablation.zip"], timeout=120)
+            if up.returncode != 0:
                 raise RuntimeError(f"upload failed: {(up.stderr or up.stdout).strip()[:200]}")
 
         setup_py = (
             "import subprocess, zipfile, pathlib\n"
             "p = pathlib.Path('/content/ablation')\n"
-            "p.mkdir(exist_ok=False)\n"
+            "p.mkdir(exist_ok=True)\n"
             "with zipfile.ZipFile('/content/ablation.zip') as f:\n"
             "    f.extractall(p)\n"
             "proc = subprocess.Popen(\n"
@@ -196,6 +199,9 @@ def main(argv: list[str] | None = None) -> int:
             "print('launched', proc.pid, flush=True)\n"
         )
         launched = grab._run_colab(colab_bin, cfg, ["exec", "-s", session, "--timeout", "60"], input_text=setup_py, timeout=90)
+        if launched.returncode != 0:
+            time.sleep(4)
+            launched = grab._run_colab(colab_bin, cfg, ["exec", "-s", session, "--timeout", "60"], input_text=setup_py, timeout=90)
         if launched.returncode != 0:
             raise RuntimeError(f"remote launch failed: {(launched.stderr or launched.stdout).strip()[:200]}")
 
