@@ -1,0 +1,16 @@
+{
+  "session": "v2-p3-l4-conc-20261208T161541",
+  "gpu": "L4",
+  "commands": [
+    "python3 paper_measure_v2.py --mode concurrency --session p3-l4-conc --gpu L4 --model Q3_8B --arm ar --tag q38b_ar --batch-sizes 1 2 4 8 16 24 --rates 0.5 1.5 3.0 --mem-util 0.92 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode concurrency --session p3-l4-conc --gpu L4 --model Q3_8B --arm spec --tag q38b_draft06b --batch-sizes 1 2 4 8 16 24 --rates 0.5 1.5 3.0 --mem-util 0.92 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode concurrency --session p3-l4-conc --gpu L4 --model Q3_8B_EAGLE3 --arm spec --tag q38b_eagle3 --batch-sizes 1 2 4 8 16 24 --rates 0.5 1.5 3.0 --mem-util 0.92 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl"
+  ],
+  "started_utc": "2026-12-08T16:21:04Z",
+  "balance_before": "147.25 compute units",
+  "state": "complete",
+  "exit_code": "0",
+  "released": true,
+  "finished_utc": "2026-12-08T16:46:18Z",
+  "balance_after": "146.16 compute units"
+}
