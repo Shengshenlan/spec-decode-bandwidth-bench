@@ -1,0 +1,15 @@
+{
+  "session": "v2-p1bc-l4-20261208T091555",
+  "gpu": "L4",
+  "commands": [
+    "python3 paper_measure_v2.py --mode controls --inputs inputs.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode interleave --session p1b-l4-m1-int1 --model M1 --suites nq_open spec_bench_240 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl"
+  ],
+  "started_utc": "2026-12-08T09:16:09Z",
+  "balance_before": "161.41 compute units",
+  "state": "complete",
+  "exit_code": "0",
+  "released": true,
+  "finished_utc": "2026-12-08T09:56:41Z",
+  "balance_after": "159.66 compute units"
+}
