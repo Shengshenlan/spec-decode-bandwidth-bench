@@ -191,14 +191,17 @@ def run_remote_v2(
             make_v2_bundle(bundle, job_sh, inputs_path)
             up_ok = False
             last_up = ""
-            for k in range(1, 3):
-                up = _run_colab(cbin, cfg, ["upload", "-s", session, str(bundle), "/content/v2.zip"], timeout=150)
-                if up.returncode == 0:
-                    up_ok = True
-                    break
-                last_up = (up.stderr or up.stdout or "").strip()[:200]
-                print(f"[grab-v2] upload retry {k}/2: {last_up}", flush=True)
-                time.sleep(3)
+            for k in range(1, 4):
+                try:
+                    up = _run_colab(cbin, cfg, ["upload", "-s", session, str(bundle), "/content/v2.zip"], timeout=150)
+                    if up.returncode == 0:
+                        up_ok = True
+                        break
+                    last_up = (up.stderr or up.stdout or "").strip()[:200]
+                except subprocess.TimeoutExpired:
+                    last_up = "upload timed out after 150s"
+                print(f"[grab-v2] upload retry {k}/3: {last_up}", flush=True)
+                time.sleep(4)
             if not up_ok:
                 raise RuntimeError(f"upload failed: {last_up}")
 
@@ -220,14 +223,19 @@ def run_remote_v2(
             "print('launched', proc.pid, flush=True)\n"
         )
         launched = None
-        for k in range(1, 3):
-            launched = _run_colab(cbin, cfg, ["exec", "-s", session, "--timeout", "60"], input_text=setup_py, timeout=90)
-            if launched.returncode == 0:
-                break
-            print(f"[grab-v2] launch retry {k}/2: {(launched.stderr or launched.stdout).strip()[:160]}", flush=True)
-            time.sleep(3)
+        last_launch_err = ""
+        for k in range(1, 4):
+            try:
+                launched = _run_colab(cbin, cfg, ["exec", "-s", session, "--timeout", "90"], input_text=setup_py, timeout=120)
+                if launched.returncode == 0:
+                    break
+                last_launch_err = (launched.stderr or launched.stdout or "").strip()[:200]
+            except subprocess.TimeoutExpired:
+                last_launch_err = "launch exec timed out after 120s"
+            print(f"[grab-v2] launch retry {k}/3: {last_launch_err}", flush=True)
+            time.sleep(5)
         if launched is None or launched.returncode != 0:
-            raise RuntimeError(f"remote launch failed: {(launched.stderr or launched.stdout if launched else '')[:200]}")
+            raise RuntimeError(f"remote launch failed: {last_launch_err}")
         print(f"[grab-v2] remote launched: {(launched.stdout or '').strip()}", flush=True)
 
         status["state"] = "running"
