@@ -1,0 +1,18 @@
+{
+  "session": "v2-p2-hb-main-20261208T164749",
+  "gpu": "A100",
+  "commands": [
+    "python3 paper_measure_v2.py --mode profile --session p2-hb-main --models M1 Q3_8B Q3_8B_EAGLE3 --exec-modes eager compile_no_cg cg_default --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode matrix --session p2-hb-main --model Q3_8B --arm ar --suites fixed_v2 nq_open spec_bench_240 temp_v2 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode matrix --session p2-hb-main --model Q3_8B --arm spec --suites fixed_v2 nq_open spec_bench_240 temp_v2 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode matrix --session p2-hb-main --model Q3_8B_EAGLE3 --arm spec --suites fixed_v2 nq_open spec_bench_240 temp_v2 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode matrix --session p2-hb-main --model Q3_14B --arm ar --mem-util 0.92 --suites fixed_v2 nq_open spec_bench_240 temp_v2 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode matrix --session p2-hb-main --model Q3_14B --arm spec --mem-util 0.92 --suites fixed_v2 nq_open spec_bench_240 temp_v2 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl"
+  ],
+  "started_utc": "2026-12-08T16:54:38Z",
+  "balance_before": "146.16 compute units",
+  "state": "deadline",
+  "released": true,
+  "finished_utc": "2026-12-08T18:10:33Z",
+  "balance_after": "135.76 compute units"
+}
