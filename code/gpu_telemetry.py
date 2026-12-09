@@ -140,13 +140,18 @@ def summarize_telemetry(records: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
     if not records:
         return {
             "samples": 0,
+            "active_samples": 0,
             "sm_clock_mhz": None,
+            "active_sm_clock_mhz": None,
             "mem_clock_mhz": None,
             "temp_c": None,
             "power_w": None,
             "throttled_samples": 0,
             "throttled_fraction": 0.0,
+            "thermal_hw_throttled_fraction": 0.0,
+            "power_cap_fraction": 0.0,
             "sm_clock_drop_pct": None,
+            "active_drop_below_median_pct": None,
             "drift_flag": False,
         }
 
