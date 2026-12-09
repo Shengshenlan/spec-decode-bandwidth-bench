@@ -157,6 +157,44 @@ class TestPaperMeasureV2(unittest.TestCase):
                 self.assertIn("gpu_telemetry.py", names)
                 self.assertIn("job.sh", names)
 
+    def test_main_runners_never_import_stage0_hbm_throttling(self) -> None:
+        """Prove programmatically that v1 and Route B runners never use fake HBM throttling."""
+        forbidden = (
+            "weight_bandwidth",
+            "bandwidth_contention",
+            "bandwidth_decode",
+            "t4_clock_probe",
+            "import bandwidth",
+            "from bandwidth",
+        )
+        for runner in ("paper_measure.py", "paper_measure_v2.py"):
+            src = (ROOT / "code" / runner).read_text(encoding="utf-8")
+            for bad in forbidden:
+                self.assertNotIn(bad, src, f"{runner} must never depend on Stage 0 probe {bad}")
+
+    def test_stage0_hbm_probes_declare_unreliable_status(self) -> None:
+        """Every Stage 0 HBM-freeze/hook script must explicitly warn it is not used in main results."""
+        for name in (
+            "weight_bandwidth.py",
+            "bandwidth.py",
+            "t4_clock_probe.py",
+            "bandwidth_contention.py",
+            "bandwidth_decode.py",
+        ):
+            src = (ROOT / "code" / name).read_text(encoding="utf-8")
+            self.assertIn("HBM_METHOD_RELIABILITY", src, f"{name} missing formal reliability notice")
+            self.assertIn('"used_in_v1_or_route_b_main_results": False', src)
+
+    def test_untied_models_exclude_unread_embed_tokens_from_decode_stream(self) -> None:
+        for key in ("Q3_8B", "Q3_14B", "LL3_8B"):
+            spec = pm2.V2_MODELS[key]
+            self.assertFalse(spec.tie_word_embeddings)
+            self.assertLess(spec.stream_gb, spec.target_gb_bf16)
+        for key in ("M1", "M2", "Q3_06B", "Q3_17B", "LL3_1B"):
+            spec = pm2.V2_MODELS[key]
+            self.assertTrue(spec.tie_word_embeddings)
+            self.assertAlmostEqual(spec.stream_gb, spec.target_gb_bf16, places=3)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,9 +1,27 @@
+"""Stage 0 T4 memory-clock probe (UNRELIABLE ON CLOUD/VIRTUALIZED GPUS).
+
+RELIABILITY NOTICE:
+  Diagnostic probe verifying whether ``nvidia-smi -ac 405,585`` actually freezes T4
+  memory bandwidth under load. On Colab/virtualized GPUs, memory-clock locking is
+  not reliably enforced; consequently, no main v1 or Route B result uses clock
+  locking. Main experiments measure unmodified physical GPUs with 1 Hz telemetry
+  (``code/gpu_telemetry.py``).
+"""
 import json
 import subprocess
 import threading
 import time
 
 import torch
+
+HBM_METHOD_RELIABILITY = {
+    "status": "unreliable_on_virtualized_cloud_gpus",
+    "role": "stage0_clock_lock_verification_probe",
+    "used_in_v1_or_route_b_main_results": False,
+    "known_distortions": [
+        "nvidia-smi -ac is blocked or overridden on virtualized cloud runtimes",
+    ],
+}
 
 
 def smi(*args):

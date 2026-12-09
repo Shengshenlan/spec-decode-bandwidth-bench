@@ -41,6 +41,7 @@ if str(CODE_DIR) not in sys.path:
     sys.path.insert(0, str(CODE_DIR))
 
 import gpu_telemetry as gt
+import paper_measure_v2 as pm2
 
 RB_DIR = ROOT / "results" / "v2_paper" / "route_b"
 OUT_JSON = RB_DIR / "route_b_audit.json"
@@ -528,11 +529,28 @@ def build_audit() -> Dict[str, Any]:
         if q14_ar and q14_sp:
             a100_replicates["A100_Q3_14B_same_session_spec_then_ar"] = _pair_and_summarize(q14_ar, q14_sp, nq_aliases)
 
-    # 4. Pre-registered c_round scorecard (honest hits & misses)
+    # 4. Pre-registered c_round scorecard (honest hits & misses) + exact streamed U_BW
+    cell_meta = {
+        "L4_Q3_17B_draft06b": ("L4", "Q3_17B"),
+        "A100_Q3_17B_draft06b": ("A100", "Q3_17B"),
+        "L4_Q3_8B_draft06b": ("L4", "Q3_8B"),
+        "A100_Q3_8B_draft06b": ("A100", "Q3_8B"),
+        "L4_Q3_8B_eagle3": ("L4", "Q3_8B_EAGLE3"),
+        "A100_Q3_8B_eagle3": ("A100", "Q3_8B_EAGLE3"),
+        "L4_Q3_8B_ngram": ("L4", "Q3_8B_NGRAM"),
+        "A100_Q3_14B_draft06b": ("A100", "Q3_14B"),
+        "L4_LL3_8B_draft1b": ("L4", "LL3_8B"),
+        "A100_LL3_8B_draft1b": ("A100", "LL3_8B"),
+    }
     scorecard_rows = []
     hits = 0
     for cell, (lo, hi) in PREREGISTERED_C_ROUND.items():
         reg = matrix[cell]["fixed_v2"]["l256_regime"]
+        gpu_k, m_k = cell_meta[cell]
+        spec = pm2.V2_MODELS[m_k]
+        u_bw_exact = pm2.achieved_bw_utilization(spec.stream_gb, pm2.GPU_PEAK_BW_GBS[gpu_k], reg["ar_step_ms"])
+        reg["u_bw_ar_stream_exact"] = u_bw_exact
+        reg["decode_stream_gb_bf16"] = spec.stream_gb
         meas = reg["c_round"]
         hit = lo <= meas <= hi
         if hit:
@@ -543,23 +561,32 @@ def build_audit() -> Dict[str, Any]:
             "measured_c_round": meas,
             "hit": hit,
             "ar_step_ms": reg["ar_step_ms"],
-            "u_bw_ar": reg["u_bw_ar"],
+            "u_bw_ar_total_param": reg["u_bw_ar"],
+            "u_bw_ar_stream_exact": u_bw_exact,
         })
     scorecard = {"hits": hits, "total": len(scorecard_rows), "cells": scorecard_rows}
 
-    # 5. Two-point (tau_0, BW_eff) refit on 8B/14B vs v1 1.5B/3B
+    # 5. Two-point (tau_0, BW_eff) refit on 8B/14B vs v1 1.5B/3B (both total-param and exact decode-stream)
     a100_8b_ms = matrix["A100_Q3_8B_draft06b"]["fixed_v2"]["l256_regime"]["ar_step_ms"]
     a100_14b_ms = matrix["A100_Q3_14B_draft06b"]["fixed_v2"]["l256_regime"]["ar_step_ms"]
-    slope_a100 = (a100_14b_ms - a100_8b_ms) / (29.54 - 16.38)
-    bw_eff_a100_refit = 1000.0 / slope_a100
-    tau0_a100_refit = a100_8b_ms - 16.38 * slope_a100
+    slope_a100_tot = (a100_14b_ms - a100_8b_ms) / (29.537 - 16.381)
+    bw_eff_a100_tot = 1000.0 / slope_a100_tot
+    tau0_a100_tot = a100_8b_ms - 16.381 * slope_a100_tot
+    slope_a100_stream = (a100_14b_ms - a100_8b_ms) / (27.981 - 15.137)
+    bw_eff_a100_stream = 1000.0 / slope_a100_stream
+    tau0_a100_stream = a100_8b_ms - 15.137 * slope_a100_stream
     linear_refit = {
-        "A100_8B_14B_refit": {
-            "bw_eff_gbs": round(bw_eff_a100_refit, 1),
-            "pct_of_1555_peak": round(100.0 * bw_eff_a100_refit / 1555.0, 1),
-            "tau0_ms": round(tau0_a100_refit, 3),
-            "protocol_v2_1.5B_3B_prior": {"bw_eff_gbs": 1123.0, "pct_of_1555_peak": 72.2, "tau0_ms": 2.97},
-        }
+        "A100_8B_14B_stream_exact_refit": {
+            "bw_eff_gbs": round(bw_eff_a100_stream, 1),
+            "pct_of_1555_peak": round(100.0 * bw_eff_a100_stream / 1555.0, 1),
+            "tau0_ms": round(tau0_a100_stream, 3),
+        },
+        "A100_8B_14B_total_param_refit": {
+            "bw_eff_gbs": round(bw_eff_a100_tot, 1),
+            "pct_of_1555_peak": round(100.0 * bw_eff_a100_tot / 1555.0, 1),
+            "tau0_ms": round(tau0_a100_tot, 3),
+        },
+        "protocol_v2_1.5B_3B_prior": {"bw_eff_gbs": 1123.0, "pct_of_1555_peak": 72.2, "tau0_ms": 2.97},
     }
 
     # 6. Exp 3A & 3B: Concurrency (L4 + A100)
@@ -608,6 +635,7 @@ def build_audit() -> Dict[str, Any]:
         "schema": "route-b-audit/v2",
         "issue": 22,
         "protocol": "paper/protocol_v2.md",
+        "hbm_measurement_policy": pm2.HBM_MEASUREMENT_POLICY,
         "protocol_v2_scorecard": scorecard,
         "linear_refit_diagnostics": linear_refit,
         "telemetry_active_clock_reaudit": telemetry_reaudit,
@@ -672,7 +700,10 @@ def main() -> int:
     print(f"\nPre-registered c_round scorecard: {sc['hits']}/{sc['total']} exact hits")
     for row in sc["cells"]:
         mark = "HIT " if row["hit"] else "MISS"
-        print(f"  [{mark}] {row['cell']:24s}: pred={row['pred_interval']} meas={row['measured_c_round']:.3f} (U_BW={row['u_bw_ar']*100:.1f}%)")
+        print(
+            f"  [{mark}] {row['cell']:24s}: pred={row['pred_interval']} meas={row['measured_c_round']:.3f} "
+            f"(U_BW_stream={row['u_bw_ar_stream_exact']*100:.1f}%, U_BW_tot={row['u_bw_ar_total_param']*100:.1f}%)"
+        )
     print("\nActive-clock telemetry re-audit:")
     for sess, t in audit["telemetry_active_clock_reaudit"].items():
         sm = t["active_sm_clock_mhz"]

@@ -1,8 +1,31 @@
-"""T4 application-clock experiment. Run on a dedicated GPU."""
+"""Stage 0 T4 application-clock probe (UNRELIABLE ON CLOUD/VIRTUALIZED GPUS).
+
+RELIABILITY NOTICE -- DO NOT USE AS A VALID HBM-FREEZE CONTROL ON COLAB/CLOUD VMS:
+  ``nvidia-smi -ac <mem>,<sm>`` and ``-lgc`` require bare-metal root/privileged NVML
+  support. On virtualized cloud GPUs (e.g., Colab T4/L4/A100), memory-clock locking
+  is either rejected or silently ignored/overridden by the hypervisor/TDP governor,
+  leaving actual HBM/GDDR bandwidth uncontrolled.
+
+This script is retained strictly as a historical Stage 0 diagnostic. All main v1
+(``code/paper_measure.py``) and Route B (``code/paper_measure_v2.py``) measurements
+rely on real physical hardware bandwidth differences (L4 300 GB/s vs T4 320 GB/s vs
+A100 1555 GB/s) verified by passive 1 Hz ``nvidia-smi`` hardware telemetry
+(``code/gpu_telemetry.py``), never synthetic clock-locking.
+"""
 import json
 import subprocess
 import time
 import torch
+
+HBM_METHOD_RELIABILITY = {
+    "status": "unreliable_on_virtualized_cloud_gpus",
+    "role": "stage0_clock_lock_feasibility_probe",
+    "used_in_v1_or_route_b_main_results": False,
+    "known_distortions": [
+        "cloud hypervisors block or silently override nvidia-smi -ac memory-clock locks",
+        "memory P-state transitions remain governed by hardware TDP/thermal controllers",
+    ],
+}
 
 
 def smi(*args):

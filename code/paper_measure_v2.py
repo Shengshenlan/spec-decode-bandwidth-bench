@@ -78,12 +78,28 @@ FIXED_V2_EXTRA_PROMPTS: Tuple[Dict[str, str], ...] = (
 )
 FIXED_V2_PROMPTS: Tuple[Dict[str, str], ...] = tuple(FIXED_LENGTH_BASE_PROMPTS) + FIXED_V2_EXTRA_PROMPTS
 
-# Nominal peak HBM/GDDR bandwidths (GB/s) for achieved bandwidth utilization U_BW.
+# Nominal peak HBM/GDDR bandwidths (SI base-10 GB/s, matching NVIDIA datasheets)
+# for achieved weight-only bandwidth utilization U_BW = (W_stream_GB / BW_peak_GBs) / t_step_s.
+# NOTE: All measurements run natively on unmodified physical GPUs without any software
+# HBM throttling, clock locking, weight hooks, or synthetic delays.
 GPU_PEAK_BW_GBS: Dict[str, float] = {
-    "T4": 320.0,
-    "L4": 300.0,
-    "A100": 1555.0,
-    "H100": 3350.0,
+    "T4": 320.0,     # NVIDIA T4 GDDR6 datasheet peak
+    "L4": 300.0,     # NVIDIA L4 GDDR6 datasheet peak
+    "A100": 1555.0,  # NVIDIA A100-SXM4-40GB HBM2 datasheet peak (verified via device name)
+    "H100": 3350.0,  # NVIDIA H100-SXM5-80GB HBM3 datasheet peak
+}
+
+HBM_MEASUREMENT_POLICY = {
+    "uses_software_hbm_throttling": False,
+    "uses_clock_locking": False,
+    "uses_weight_hooks": False,
+    "bandwidth_source": "real_physical_gpus_with_1hz_nvidia_smi_telemetry",
+    "u_bw_accounting_note": (
+        "decode_stream_gb_bf16 excludes the unread full embed_tokens matrix on "
+        "tie_word_embeddings=False models (B=1 decode performs a single-row embedding "
+        "lookup ~8 KB while streaming all transformer blocks and lm_head in full). "
+        "KV-cache bytes at ctx=256, L=256 add <2% and make weight-only U_BW a tight lower bound."
+    ),
 }
 
 
@@ -94,57 +110,74 @@ class V2ModelSpec:
     draft: Optional[str]
     method: str  # draft_model | eagle3 | ngram
     gamma: int
-    target_gb_bf16: float
-    draft_gb_bf16: float
+    target_gb_bf16: float          # total unique checkpoint weights in SI GB (2 B/param)
+    draft_gb_bf16: float           # draft unique weights in SI GB
     draft_layers: int
     family: str
     max_model_len: int = MAX_CONTEXT_V2
+    tie_word_embeddings: bool = True
+    decode_stream_gb_bf16: Optional[float] = None  # exact per-decode-step streamed weight GB (excl. unread embed_tokens when untied)
+
+    @property
+    def stream_gb(self) -> float:
+        return self.decode_stream_gb_bf16 if self.decode_stream_gb_bf16 is not None else self.target_gb_bf16
 
 
 V2_MODELS: Dict[str, V2ModelSpec] = {
     "M1": V2ModelSpec(
         "M1", "Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-0.5B-Instruct",
-        "draft_model", 3, 3.08, 0.98, 24, "qwen2.5",
+        "draft_model", 3, 3.087, 0.988, 24, "qwen2.5",
+        tie_word_embeddings=True, decode_stream_gb_bf16=3.087,
     ),
     "M2": V2ModelSpec(
         "M2", "Qwen/Qwen2.5-3B-Instruct", "Qwen/Qwen2.5-0.5B-Instruct",
-        "draft_model", 5, 6.18, 0.98, 24, "qwen2.5",
+        "draft_model", 5, 6.172, 0.988, 24, "qwen2.5",
+        tie_word_embeddings=True, decode_stream_gb_bf16=6.172,
     ),
     "Q3_17B": V2ModelSpec(
         "Q3_17B", "Qwen/Qwen3-1.7B", "Qwen/Qwen3-0.6B",
-        "draft_model", 3, 3.44, 1.20, 28, "qwen3",
+        "draft_model", 3, 3.441, 1.192, 28, "qwen3",
+        tie_word_embeddings=True, decode_stream_gb_bf16=3.441,
     ),
     "Q3_8B": V2ModelSpec(
         "Q3_8B", "Qwen/Qwen3-8B", "Qwen/Qwen3-0.6B",
-        "draft_model", 5, 16.38, 1.20, 28, "qwen3",
+        "draft_model", 5, 16.381, 1.192, 28, "qwen3",
+        tie_word_embeddings=False, decode_stream_gb_bf16=15.137,  # excl. 1.245 GB unread embed_tokens
     ),
     "Q3_8B_EAGLE3": V2ModelSpec(
         "Q3_8B_EAGLE3", "Qwen/Qwen3-8B", "AngelSlim/Qwen3-8B_eagle3",
-        "eagle3", 5, 16.38, 0.20, 1, "qwen3",
+        "eagle3", 5, 16.381, 0.20, 1, "qwen3",
+        tie_word_embeddings=False, decode_stream_gb_bf16=15.137,
     ),
     "Q3_8B_NGRAM": V2ModelSpec(
         "Q3_8B_NGRAM", "Qwen/Qwen3-8B", None,
-        "ngram", 5, 16.38, 0.0, 0, "qwen3",
+        "ngram", 5, 16.381, 0.0, 0, "qwen3",
+        tie_word_embeddings=False, decode_stream_gb_bf16=15.137,
     ),
     "Q3_14B": V2ModelSpec(
         "Q3_14B", "Qwen/Qwen3-14B", "Qwen/Qwen3-0.6B",
-        "draft_model", 5, 29.54, 1.20, 28, "qwen3", max_model_len=2048,
+        "draft_model", 5, 29.537, 1.192, 28, "qwen3", max_model_len=2048,
+        tie_word_embeddings=False, decode_stream_gb_bf16=27.981,  # excl. 1.556 GB unread embed_tokens
     ),
     "LL3_8B": V2ModelSpec(
         "LL3_8B", "unsloth/Meta-Llama-3.1-8B-Instruct", "unsloth/Llama-3.2-1B-Instruct",
-        "draft_model", 5, 16.06, 2.47, 16, "llama3",
+        "draft_model", 5, 16.061, 2.472, 16, "llama3",
+        tie_word_embeddings=False, decode_stream_gb_bf16=15.010,  # excl. 1.051 GB unread embed_tokens
     ),
     "Q3_06B": V2ModelSpec(
         "Q3_06B", "Qwen/Qwen3-0.6B", None,
-        "draft_model", 0, 1.20, 0.0, 28, "qwen3",
+        "draft_model", 0, 1.192, 0.0, 28, "qwen3",
+        tie_word_embeddings=True, decode_stream_gb_bf16=1.192,
     ),
     "LL3_1B": V2ModelSpec(
         "LL3_1B", "unsloth/Llama-3.2-1B-Instruct", None,
-        "draft_model", 0, 2.47, 0.0, 16, "llama3",
+        "draft_model", 0, 2.472, 0.0, 16, "llama3",
+        tie_word_embeddings=True, decode_stream_gb_bf16=2.472,
     ),
     "OLMO_7B": V2ModelSpec(
         "OLMO_7B", "allenai/OLMo-2-1124-7B-Instruct", "allenai/OLMo-2-0425-1B-Instruct",
         "draft_model", 5, 14.60, 2.96, 16, "olmo2",
+        tie_word_embeddings=False, decode_stream_gb_bf16=13.78,
     ),
 }
 
@@ -803,7 +836,7 @@ def run_profile_worker(args: argparse.Namespace) -> int:
             "mean_step_or_round_ms": round(mean_unprof_step, 4) if mean_unprof_step else None,
             "mean_ttft_ms": round(sum(unprof_ttft) / len(unprof_ttft), 3) if unprof_ttft else None,
             "mean_decode_commits_per_round": round(sum(unprof_cpr) / len(unprof_cpr), 4) if unprof_cpr else None,
-            "u_bw_ar": achieved_bw_utilization(spec.target_gb_bf16, GPU_PEAK_BW_GBS.get(gpu_key, 300.0), mean_unprof_step)
+            "u_bw_ar": achieved_bw_utilization(spec.stream_gb, GPU_PEAK_BW_GBS.get(gpu_key, 300.0), mean_unprof_step)
             if (args.arm == "ar" and mean_unprof_step) else None,
         }
         rec["profiled_decode"] = {
@@ -1157,7 +1190,7 @@ def run_matrix_arm(args: argparse.Namespace) -> int:
             res = measure_one_request(engine, tok, case, rid)
             tw = sampler.window_summary(res["mono_start"], res["mono_end"]) if sampler else None
             u_bw = (
-                achieved_bw_utilization(spec.target_gb_bf16, peak_bw, res["step_or_round_ms"])
+                achieved_bw_utilization(spec.stream_gb, peak_bw, res["step_or_round_ms"])
                 if (args.arm == "ar" and res["step_or_round_ms"]) else None
             )
             params = {k: v for k, v in case.items() if k not in ("ids", "stops")}
