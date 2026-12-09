@@ -151,6 +151,39 @@ done
 
 ---
 
+## 论文与研究草稿
+
+`paper/` 目录是一篇以测量为主的系统论文草稿（英文，MLSys 2025 排版，标注 "Research manuscript. Not submitted for review."）。它回答的问题比本文档更进一步：**投机解码的加速比不是模型对的固有属性**。
+
+- `paper/manuscript.md`：正文；`paper/paper.pdf`：本地构建的 PDF（18 页）。
+- `paper/protocol.md`：**在看新数据之前**冻结的评测协议，末尾附执行记录。
+- `paper/measured-results.md`：由 `paper/results_section.py` 从已提交的测量文件生成，不手写数字。
+- `paper/references.bib`：18 条已核验文献，均带 DOI/持久链接。
+
+主要测量结论（Apple M4，4-bit MLX，非 T4/L4 复现）：
+
+| 实验 | 结果 |
+|---|---|
+| 固定输出长度 2–256（1.5B 目标，γ=3） | 全部低于 1：4 token 时 0.761×，256 token 时 0.933× |
+| 同上（3B 目标，γ=5） | 4 token 时 0.898×，仅 256 token 达到 1.006×（区间 0.82–1.30） |
+| NQ-Open 100 题（自然停止） | 0.760×，配对 bootstrap 95% 区间 [0.744, 0.775] |
+| 同 100 题换序重跑（新进程） | 0.732×，99/100 输出逐字一致 |
+| Spec-Bench 480 题首轮（截断 64 token） | 0.784×，六个任务族全部低于 1 |
+
+也就是说：L4 上标定出的"4 个输出 token 起就能回本"的预测，换到另一套部署后不成立。
+
+构建与复现（无需 GPU，除 M4 测量本身）：
+
+```bash
+python3 code/paper_archive_evidence.py --check     # 重算归档全部数字
+python3 code/paper_figures.py                      # 重画 paper/figures/
+python3 paper/results_section.py                   # 重写实测结果章节
+python3 -m unittest discover -s tests              # 398 项
+PATH="$HOME/.local/bin:$PATH" python3 paper/build.py   # 需要 tectonic + typst + pandoc
+```
+
+---
+
 ## 上游项目与模型
 
 - 框架与评测：[vLLM](https://github.com/vllm-project/vllm) · [Transformers](https://github.com/huggingface/transformers) · [lm-evaluation-harness v0.4.9.2](https://github.com/EleutherAI/lm-evaluation-harness/tree/v0.4.9.2)

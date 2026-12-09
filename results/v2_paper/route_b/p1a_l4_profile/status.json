@@ -1,0 +1,14 @@
+{
+  "session": "v2-p1a-l4-prof-20261208T081116",
+  "gpu": "L4",
+  "commands": [
+    "python3 paper_measure_v2.py --mode profile --session p1a-l4-prof --models M1 Q3_8B Q3_8B_EAGLE3 --exec-modes eager compile_no_cg cg_default --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl"
+  ],
+  "started_utc": "2026-12-08T08:15:42Z",
+  "balance_before": "162.96 compute units",
+  "state": "complete",
+  "exit_code": "0",
+  "released": true,
+  "finished_utc": "2026-12-08T08:53:55Z",
+  "balance_after": "161.41 compute units"
+}

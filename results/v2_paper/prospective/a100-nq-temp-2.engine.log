@@ -1,0 +1,901 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import vllm; assert vllm.__version__ == "0.34.0"
+    ^^^^^^^^^^^
+ModuleNotFoundError: No module named 'vllm'
+Collecting vllm==0.34.0
+  Downloading vllm-0.34.0-cp38-abi3-manylinux_2_28_x86_64.whl.metadata (11 kB)
+Requirement already satisfied: regex in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (2025.11.3)
+Requirement already satisfied: cachetools in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (6.2.6)
+Requirement already satisfied: psutil in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (5.9.5)
+Requirement already satisfied: sentencepiece in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (0.2.3)
+Requirement already satisfied: numpy in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (2.4.6)
+Requirement already satisfied: requests>=2.33.0 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (2.34.2)
+Requirement already satisfied: certifi>=2026.10.19 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (2026.11.20)
+Requirement already satisfied: tqdm in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (4.67.3)
+Collecting blake3 (from vllm==0.34.0)
+  Downloading blake3-1.0.12-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.8 kB)
+Requirement already satisfied: py-cpuinfo in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (9.0.0)
+Collecting transformers<5.23.0,>=5.16.1 (from vllm==0.34.0)
+  Downloading transformers-5.22.2-py3-none-any.whl.metadata (31 kB)
+Collecting huggingface_hub>=2.0.0 (from vllm==0.34.0)
+  Downloading huggingface_hub-2.6.0-py3-none-any.whl.metadata (16 kB)
+Requirement already satisfied: tokenizers>=0.23.3 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (0.23.3)
+Requirement already satisfied: safetensors>=0.6.2 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (0.8.0)
+Requirement already satisfied: protobuf!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*,>=5.29.6 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (6.33.6)
+Collecting fastapi<0.137.0,>=0.133.0 (from fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0)
+  Downloading fastapi-0.136.3-py3-none-any.whl.metadata (27 kB)
+Requirement already satisfied: starlette>=1.0.1 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (1.10.0)
+Requirement already satisfied: aiohttp>=3.14.4 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (3.14.5)
+Requirement already satisfied: multidict>=6.9.1 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (7.2.1)
+Requirement already satisfied: openai>=2.25.0 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (2.54.0)
+Requirement already satisfied: pydantic>=2.12.0 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (2.14.4)
+Requirement already satisfied: orjson>=3.11.6 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (3.13.0)
+Requirement already satisfied: prometheus_client>=0.18.0 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (0.26.0)
+Requirement already satisfied: pillow>=13.0.0 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (13.0.0)
+Collecting prometheus-fastapi-instrumentator>=8.0.0 (from vllm==0.34.0)
+  Downloading prometheus_fastapi_instrumentator-8.1.0-py3-none-any.whl.metadata (13 kB)
+Requirement already satisfied: tiktoken>=0.6.0 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (0.14.0)
+Collecting lm-format-enforcer==0.11.3 (from vllm==0.34.0)
+  Downloading lm_format_enforcer-0.11.3-py3-none-any.whl.metadata (17 kB)
+Collecting llguidance<1.8.0,>=1.7.0 (from vllm==0.34.0)
+  Downloading llguidance-1.7.6-cp39-abi3-manylinux_2_31_x86_64.whl.metadata (10 kB)
+Collecting outlines_core==0.2.14 (from vllm==0.34.0)
+  Downloading outlines_core-0.2.14-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.6 kB)
+Collecting lark==1.2.2 (from vllm==0.34.0)
+  Downloading lark-1.2.2-py3-none-any.whl.metadata (1.8 kB)
+Collecting xgrammar==0.2.8 (from vllm==0.34.0)
+  Downloading xgrammar-0.2.8-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+Requirement already satisfied: typing_extensions>=4.10 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (4.16.0)
+Requirement already satisfied: filelock>=4.2.4 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (4.3.2)
+Collecting partial-json-parser (from vllm==0.34.0)
+  Downloading partial_json_parser-0.2.1.1.post7-py3-none-any.whl.metadata (6.1 kB)
+Requirement already satisfied: jsonschema>=4.23.0 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (4.26.0)
+Requirement already satisfied: pyzmq>=25.0.0 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (27.0.2)
+Collecting msgspec (from vllm==0.34.0)
+  Downloading msgspec-0.23.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+Collecting mistral_common>=1.13.0 (from mistral_common[image]>=1.13.0->vllm==0.34.0)
+  Downloading mistral_common-1.13.1-py3-none-any.whl.metadata (5.9 kB)
+Requirement already satisfied: opencv-python-headless>=4.13.0 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (5.1.0.95)
+Requirement already satisfied: pyyaml in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (6.0.4)
+Requirement already satisfied: six>=1.16.0 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (1.17.0)
+Requirement already satisfied: setuptools<81.0.0,>=78.1.1 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (80.10.2)
+Requirement already satisfied: einops in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (0.8.2)
+Collecting compressed-tensors==0.17.0 (from vllm==0.34.0)
+  Downloading compressed_tensors-0.17.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting depyf==0.20.0 (from vllm==0.34.0)
+  Downloading depyf-0.20.0-py3-none-any.whl.metadata (7.3 kB)
+Requirement already satisfied: cloudpickle in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (3.1.3)
+Requirement already satisfied: watchfiles in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (1.3.0)
+Requirement already satisfied: python-json-logger in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (4.2.0)
+Collecting ninja (from vllm==0.34.0)
+  Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+Collecting pybase64 (from vllm==0.34.0)
+  Downloading pybase64-1.5.2-cp313-cp313-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl.metadata (11 kB)
+Collecting cbor2 (from vllm==0.34.0)
+  Downloading cbor2-6.3.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (6.5 kB)
+Collecting ijson (from vllm==0.34.0)
+  Downloading ijson-3.6.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (23 kB)
+Collecting setproctitle (from vllm==0.34.0)
+  Downloading setproctitle-1.3.8-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (10 kB)
+Collecting oss-harmony>=0.0.11 (from vllm==0.34.0)
+  Downloading oss_harmony-0.0.12-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.4 kB)
+Collecting anthropic>=0.71.0 (from vllm==0.34.0)
+  Downloading anthropic-2.18.0-py3-none-any.whl.metadata (3.6 kB)
+Collecting model-hosting-container-standards<1.0.0,>=0.1.14 (from vllm==0.34.0)
+  Downloading model_hosting_container_standards-0.1.16-py3-none-any.whl.metadata (24 kB)
+Collecting mcp<3.0.0,>=2.2.0 (from vllm==0.34.0)
+  Downloading mcp-2.3.0-py3-none-any.whl.metadata (6.6 kB)
+Requirement already satisfied: opentelemetry-sdk>=1.45.1 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (1.45.2)
+Requirement already satisfied: opentelemetry-api>=1.45.1 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (1.45.2)
+Collecting opentelemetry-exporter-otlp>=1.45.1 (from vllm==0.34.0)
+  Downloading opentelemetry_exporter_otlp-1.46.1-py3-none-any.whl.metadata (2.4 kB)
+Collecting opentelemetry-semantic-conventions-ai>=0.4.1 (from vllm==0.34.0)
+  Downloading opentelemetry_semantic_conventions_ai-0.5.1-py3-none-any.whl.metadata (997 bytes)
+Collecting numba==0.65.0 (from vllm==0.34.0)
+  Downloading numba-0.65.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.9 kB)
+Collecting torch==2.14.0 (from vllm==0.34.0)
+  Downloading torch-2.14.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (37 kB)
+Requirement already satisfied: torchaudio==2.11.0 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (2.11.0+cu130)
+Collecting torchvision==0.29.0 (from vllm==0.34.0)
+  Downloading torchvision-0.29.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+Requirement already satisfied: torchcodec>=0.14 in /usr/local/lib/python3.13/dist-packages (from vllm==0.34.0) (0.17.0+cu130)
+Collecting PyNvVideoCodec==2.0.4 (from vllm==0.34.0)
+  Downloading pynvvideocodec-2.0.4-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (5.3 kB)
+Collecting flashinfer-python==0.7.3 (from vllm==0.34.0)
+  Downloading flashinfer_python-0.7.3-py3-none-any.whl.metadata (12 kB)
+Collecting apache-tvm-ffi==0.1.11 (from vllm==0.34.0)
+  Downloading apache_tvm_ffi-0.1.11-cp312-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting tilelang==0.1.12 (from vllm==0.34.0)
+  Downloading tilelang-0.1.12-cp38-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (15 kB)
+Collecting nvidia-cudnn-frontend>=1.31.0 (from vllm==0.34.0)
+  Downloading nvidia_cudnn_frontend-1.34.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (20 kB)
+Collecting nvtx==0.2.15 (from vllm==0.34.0)
+  Downloading nvtx-0.2.15-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.8 kB)
+Collecting fastsafetensors>=0.3.3 (from vllm==0.34.0)
+  Downloading fastsafetensors-0.5.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (4.3 kB)
+Collecting instanttensor>=0.2.2 (from vllm==0.34.0)
+  Downloading instanttensor-0.2.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (27 kB)
+Collecting nvidia-cutlass-dsl==4.8.0 (from nvidia-cutlass-dsl[cu13]==4.8.0->vllm==0.34.0)
+  Downloading nvidia_cutlass_dsl-4.8.0-py3-none-any.whl.metadata (3.0 kB)
+Collecting quack-kernels==0.6.5 (from vllm==0.34.0)
+  Downloading quack_kernels-0.6.5-py3-none-any.whl.metadata (834 bytes)
+Collecting tokenspeed-mla==2.0.3 (from vllm==0.34.0)
+  Downloading tokenspeed_mla-2.0.3-py3-none-any.whl.metadata (21 kB)
+Collecting humming-kernels==0.1.19 (from humming-kernels[cu13]==0.1.19->vllm==0.34.0)
+  Downloading humming_kernels-0.1.19-cp310-abi3-manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+Collecting loguru (from compressed-tensors==0.17.0->vllm==0.34.0)
+  Downloading loguru-0.8.0-py3-none-any.whl.metadata (23 kB)
+Collecting astor (from depyf==0.20.0->vllm==0.34.0)
+  Downloading astor-0.8.1-py2.py3-none-any.whl.metadata (4.2 kB)
+Requirement already satisfied: dill in /usr/local/lib/python3.13/dist-packages (from depyf==0.20.0->vllm==0.34.0) (0.4.1)
+Requirement already satisfied: click in /usr/local/lib/python3.13/dist-packages (from flashinfer-python==0.7.3->vllm==0.34.0) (8.5.1)
+Requirement already satisfied: cuda-python>=12.0 in /usr/local/lib/python3.13/dist-packages (from flashinfer-python==0.7.3->vllm==0.34.0) (13.0.3)
+Collecting cuda-tile>=1.4.0 (from flashinfer-python==0.7.3->vllm==0.34.0)
+  Downloading cuda_tile-1.8.1-cp313-cp313-manylinux2014_x86_64.whl.metadata (7.3 kB)
+Collecting nccl-extensions>=0.1.0 (from flashinfer-python==0.7.3->vllm==0.34.0)
+  Downloading nccl_extensions-0.3.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (8.0 kB)
+Collecting nccl4py>=0.4.1 (from flashinfer-python==0.7.3->vllm==0.34.0)
+  Downloading nccl4py-0.7.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.2 kB)
+Requirement already satisfied: nvidia-ml-py in /usr/local/lib/python3.13/dist-packages (from flashinfer-python==0.7.3->vllm==0.34.0) (13.615.71)
+Requirement already satisfied: packaging>=24.2 in /usr/local/lib/python3.13/dist-packages (from flashinfer-python==0.7.3->vllm==0.34.0) (26.4)
+Requirement already satisfied: tabulate in /usr/local/lib/python3.13/dist-packages (from flashinfer-python==0.7.3->vllm==0.34.0) (0.9.0)
+Requirement already satisfied: triton in /usr/local/lib/python3.13/dist-packages (from humming-kernels==0.1.19->humming-kernels[cu13]==0.1.19->vllm==0.34.0) (3.8.0)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from humming-kernels==0.1.19->humming-kernels[cu13]==0.1.19->vllm==0.34.0) (3.1.6)
+Requirement already satisfied: cuda-bindings in /usr/local/lib/python3.13/dist-packages (from humming-kernels==0.1.19->humming-kernels[cu13]==0.1.19->vllm==0.34.0) (13.0.3)
+Requirement already satisfied: nvidia-cuda-runtime in /usr/local/lib/python3.13/dist-packages (from humming-kernels[cu13]==0.1.19->vllm==0.34.0) (13.0.96)
+Requirement already satisfied: nvidia-cuda-cccl in /usr/local/lib/python3.13/dist-packages (from humming-kernels[cu13]==0.1.19->vllm==0.34.0) (13.0.85)
+Requirement already satisfied: nvidia-cuda-nvcc in /usr/local/lib/python3.13/dist-packages (from humming-kernels[cu13]==0.1.19->vllm==0.34.0) (13.0.88)
+Requirement already satisfied: nvidia-cuda-nvrtc in /usr/local/lib/python3.13/dist-packages (from humming-kernels[cu13]==0.1.19->vllm==0.34.0) (13.0.88)
+Collecting interegular>=0.3.2 (from lm-format-enforcer==0.11.3->vllm==0.34.0)
+  Downloading interegular-0.3.3-py37-none-any.whl.metadata (3.0 kB)
+Collecting llvmlite<0.48,>=0.47.0dev0 (from numba==0.65.0->vllm==0.34.0)
+  Downloading llvmlite-0.47.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.0 kB)
+Collecting nvidia-cutlass-dsl-libs-base==4.8.0 (from nvidia-cutlass-dsl==4.8.0->nvidia-cutlass-dsl[cu13]==4.8.0->vllm==0.34.0)
+  Downloading nvidia_cutlass_dsl_libs_base-4.8.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (2.9 kB)
+Collecting nvidia-cutlass-dsl-libs-cu12==4.8.0 (from nvidia-cutlass-dsl==4.8.0->nvidia-cutlass-dsl[cu13]==4.8.0->vllm==0.34.0)
+  Downloading nvidia_cutlass_dsl_libs_cu12-4.8.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (2.9 kB)
+Collecting nvidia-cutlass-dsl-libs-core==4.8.0 (from nvidia-cutlass-dsl-libs-base==4.8.0->nvidia-cutlass-dsl==4.8.0->nvidia-cutlass-dsl[cu13]==4.8.0->vllm==0.34.0)
+  Downloading nvidia_cutlass_dsl_libs_core-4.8.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting nvidia-cutlass-dsl-libs-cu13==4.8.0 (from nvidia-cutlass-dsl[cu13]==4.8.0->vllm==0.34.0)
+  Downloading nvidia_cutlass_dsl_libs_cu13-4.8.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (2.9 kB)
+Collecting torch-c-dlpack-ext (from quack-kernels==0.6.5->vllm==0.34.0)
+  Downloading torch_c_dlpack_ext-0.1.5-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (14 kB)
+Requirement already satisfied: ml-dtypes in /usr/local/lib/python3.13/dist-packages (from tilelang==0.1.12->vllm==0.34.0) (0.7.0)
+Collecting z3-solver<4.15.5,>=4.13.0 (from tilelang==0.1.12->vllm==0.34.0)
+  Downloading z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (602 bytes)
+Collecting tokenspeed-triton>=3.9.10.post20261008 (from tokenspeed-mla==2.0.3->vllm==0.34.0)
+  Downloading tokenspeed_triton-3.9.10.post20261028-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.0 kB)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0->vllm==0.34.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0->vllm==0.34.0) (3.7)
+Requirement already satisfied: fsspec>=0.8.5 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0->vllm==0.34.0) (2026.6.0)
+Requirement already satisfied: cuda-toolkit==13.0.3 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm==0.34.0) (13.0.3.0)
+Requirement already satisfied: nvidia-cudnn-cu13==9.24.0.43 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0->vllm==0.34.0) (9.24.0.43)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.1 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0->vllm==0.34.0) (0.8.1)
+Requirement already satisfied: nvidia-nccl-cu13==2.30.7 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0->vllm==0.34.0) (2.30.7)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0->vllm==0.34.0) (3.4.5)
+Requirement already satisfied: nvidia-cublas==13.1.1.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm==0.34.0) (13.1.1.3)
+Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm==0.34.0) (12.0.0.61)
+Requirement already satisfied: nvidia-nvjitlink<14,>=13.0.88 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm==0.34.0) (13.5.37)
+Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm==0.34.0) (1.15.1.6)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm==0.34.0) (13.0.85)
+Requirement already satisfied: nvidia-curand==10.4.0.35.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm==0.34.0) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm==0.34.0) (12.0.4.66)
+Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm==0.34.0) (12.6.3.3)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.14.0->vllm==0.34.0) (13.0.85)
+Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/dist-packages (from cuda-bindings->humming-kernels==0.1.19->humming-kernels[cu13]==0.1.19->vllm==0.34.0) (1.9.1)
+Requirement already satisfied: typing-inspection>=0.4.2 in /usr/local/lib/python3.13/dist-packages (from fastapi<0.137.0,>=0.133.0->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (0.4.5)
+Requirement already satisfied: annotated-doc>=0.0.2 in /usr/local/lib/python3.13/dist-packages (from fastapi<0.137.0,>=0.133.0->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (0.0.7)
+Collecting fastapi-cli>=0.0.8 (from fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0)
+  Downloading fastapi_cli-0.0.34-py3-none-any.whl.metadata (6.6 kB)
+Collecting fastar>=0.9.0 (from fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0)
+  Downloading fastar-0.12.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Requirement already satisfied: httpx<1.0.0,>=0.23.0 in /usr/local/lib/python3.13/dist-packages (from fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (0.29.0)
+Requirement already satisfied: python-multipart>=0.0.18 in /usr/local/lib/python3.13/dist-packages (from fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (0.0.34)
+Collecting email-validator>=2.0.0 (from fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0)
+  Downloading email_validator-2.4.0-py3-none-any.whl.metadata (26 kB)
+Requirement already satisfied: uvicorn>=0.12.0 in /usr/local/lib/python3.13/dist-packages (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (0.55.0)
+Collecting pydantic-settings>=2.0.0 (from fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0)
+  Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+Collecting pydantic-extra-types>=2.0.0 (from fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0)
+  Downloading pydantic_extra_types-2.11.1-py3-none-any.whl.metadata (4.2 kB)
+Requirement already satisfied: anyio in /usr/local/lib/python3.13/dist-packages (from httpx<1.0.0,>=0.23.0->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (4.16.0)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.13/dist-packages (from httpx<1.0.0,>=0.23.0->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (1.0.9)
+Requirement already satisfied: idna in /usr/local/lib/python3.13/dist-packages (from httpx<1.0.0,>=0.23.0->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (3.20)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.13/dist-packages (from httpcore==1.*->httpx<1.0.0,>=0.23.0->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (0.16.0)
+Requirement already satisfied: httpx2>=2.10.0 in /usr/local/lib/python3.13/dist-packages (from mcp<3.0.0,>=2.2.0->vllm==0.34.0) (2.17.0)
+Collecting mcp-types==2.3.0 (from mcp<3.0.0,>=2.2.0->vllm==0.34.0)
+  Downloading mcp_types-2.3.0-py3-none-any.whl.metadata (1.9 kB)
+Requirement already satisfied: pyjwt>=2.10.1 in /usr/local/lib/python3.13/dist-packages (from pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.2.0->vllm==0.34.0) (2.15.1)
+Collecting sse-starlette>=3.0.0 (from mcp<3.0.0,>=2.2.0->vllm==0.34.0)
+  Downloading sse_starlette-3.7.1-py3-none-any.whl.metadata (15 kB)
+Collecting jmespath (from model-hosting-container-standards<1.0.0,>=0.1.14->vllm==0.34.0)
+  Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting supervisor>=4.2.0 (from model-hosting-container-standards<1.0.0,>=0.1.14->vllm==0.34.0)
+  Downloading supervisor-4.3.0-py2.py3-none-any.whl.metadata (87 kB)
+Requirement already satisfied: typer in /usr/local/lib/python3.13/dist-packages (from transformers<5.23.0,>=5.16.1->vllm==0.34.0) (0.29.3)
+Requirement already satisfied: hf-xet<2.0.0,>=1.8.0 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub>=2.0.0->vllm==0.34.0) (1.8.0)
+Requirement already satisfied: httpcore2==2.17.0 in /usr/local/lib/python3.13/dist-packages (from httpx2>=2.10.0->mcp<3.0.0,>=2.2.0->vllm==0.34.0) (2.17.0)
+Requirement already satisfied: truststore>=0.10 in /usr/local/lib/python3.13/dist-packages (from httpx2>=2.10.0->mcp<3.0.0,>=2.2.0->vllm==0.34.0) (0.10.5)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp>=3.14.4->vllm==0.34.0) (2.7.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp>=3.14.4->vllm==0.34.0) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp>=3.14.4->vllm==0.34.0) (26.1.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.13/dist-packages (from aiohttp>=3.14.4->vllm==0.34.0) (1.8.0)
+Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp>=3.14.4->vllm==0.34.0) (0.5.4)
+Requirement already satisfied: yarl<2.0,>=1.25.1 in /usr/local/lib/python3.13/dist-packages (from aiohttp>=3.14.4->vllm==0.34.0) (1.25.1)
+Requirement already satisfied: docstring-parser<1,>=0.15 in /usr/local/lib/python3.13/dist-packages (from anthropic>=0.71.0->vllm==0.34.0) (0.18.0)
+Requirement already satisfied: jiter<1,>=0.4.0 in /usr/local/lib/python3.13/dist-packages (from anthropic>=0.71.0->vllm==0.34.0) (0.19.0)
+Requirement already satisfied: sniffio<2,>=1 in /usr/local/lib/python3.13/dist-packages (from anthropic>=0.71.0->vllm==0.34.0) (1.3.1)
+Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.13/dist-packages (from pydantic>=2.12.0->vllm==0.34.0) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.5 in /usr/local/lib/python3.13/dist-packages (from pydantic>=2.12.0->vllm==0.34.0) (2.50.5)
+Collecting dnspython>=2.0.0 (from email-validator>=2.0.0->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0)
+  Downloading dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
+Collecting rich-toolkit>=0.14.8 (from fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0)
+  Downloading rich_toolkit-0.20.6-py3-none-any.whl.metadata (3.0 kB)
+Collecting fastapi-cloud-cli>=0.1.1 (from fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0)
+  Downloading fastapi_cloud_cli-0.29.0-py3-none-any.whl.metadata (3.2 kB)
+Collecting rignore>=0.5.1 (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0)
+  Downloading rignore-0.8.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting sentry-sdk>=2.20.0 (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0)
+  Downloading sentry_sdk-3.0.2-py3-none-any.whl.metadata (8.0 kB)
+Collecting detect-installer>=0.1.0 (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0)
+  Downloading detect_installer-0.2.1-py3-none-any.whl.metadata (1.2 kB)
+Collecting agent-detector>=1.1.0 (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0)
+  Downloading agent_detector-2.0.0-py3-none-any.whl.metadata (6.6 kB)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.13/dist-packages (from jinja2->humming-kernels==0.1.19->humming-kernels[cu13]==0.1.19->vllm==0.34.0) (3.0.4)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /usr/local/lib/python3.13/dist-packages (from jsonschema>=4.23.0->vllm==0.34.0) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in /usr/local/lib/python3.13/dist-packages (from jsonschema>=4.23.0->vllm==0.34.0) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in /usr/local/lib/python3.13/dist-packages (from jsonschema>=4.23.0->vllm==0.34.0) (2026.9.1)
+Collecting cuda-core~=1.0 (from nccl-extensions>=0.1.0->flashinfer-python==0.7.3->vllm==0.34.0)
+  Downloading cuda_core-1.3.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Requirement already satisfied: distro<2,>=1.7.0 in /usr/local/lib/python3.13/dist-packages (from openai>=2.25.0->vllm==0.34.0) (1.9.0)
+Collecting opentelemetry-exporter-otlp-proto-grpc==1.46.1 (from opentelemetry-exporter-otlp>=1.45.1->vllm==0.34.0)
+  Downloading opentelemetry_exporter_otlp_proto_grpc-1.46.1-py3-none-any.whl.metadata (2.7 kB)
+Collecting opentelemetry-exporter-otlp-proto-http==1.46.1 (from opentelemetry-exporter-otlp>=1.45.1->vllm==0.34.0)
+  Downloading opentelemetry_exporter_otlp_proto_http-1.46.1-py3-none-any.whl.metadata (3.1 kB)
+Requirement already satisfied: googleapis-common-protos~=1.57 in /usr/local/lib/python3.13/dist-packages (from opentelemetry-exporter-otlp-proto-grpc==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm==0.34.0) (1.76.0)
+Requirement already satisfied: grpcio<2.0.0,>=1.66.2 in /usr/local/lib/python3.13/dist-packages (from opentelemetry-exporter-otlp-proto-grpc==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm==0.34.0) (1.86.0)
+Collecting opentelemetry-exporter-otlp-common==0.67b1 (from opentelemetry-exporter-otlp-proto-grpc==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm==0.34.0)
+  Downloading opentelemetry_exporter_otlp_common-0.67b1-py3-none-any.whl.metadata (2.0 kB)
+Collecting opentelemetry-exporter-otlp-proto-common==1.46.1 (from opentelemetry-exporter-otlp-proto-grpc==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm==0.34.0)
+  Downloading opentelemetry_exporter_otlp_proto_common-1.46.1-py3-none-any.whl.metadata (1.9 kB)
+Collecting opentelemetry-proto==1.46.1 (from opentelemetry-exporter-otlp-proto-grpc==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm==0.34.0)
+  Downloading opentelemetry_proto-1.46.1-py3-none-any.whl.metadata (2.4 kB)
+Collecting opentelemetry-sdk>=1.45.1 (from vllm==0.34.0)
+  Downloading opentelemetry_sdk-1.46.1-py3-none-any.whl.metadata (1.7 kB)
+Collecting opentelemetry-exporter-http-transport==0.67b1 (from opentelemetry-exporter-http-transport[requests]==0.67b1->opentelemetry-exporter-otlp-proto-http==1.46.1->opentelemetry-exporter-otlp>=1.45.1->vllm==0.34.0)
+  Downloading opentelemetry_exporter_http_transport-0.67b1-py3-none-any.whl.metadata (2.9 kB)
+Collecting opentelemetry-api>=1.45.1 (from vllm==0.34.0)
+  Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting opentelemetry-semantic-conventions==0.67b1 (from opentelemetry-sdk>=1.45.1->vllm==0.34.0)
+  Downloading opentelemetry_semantic_conventions-0.67b1-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.13/dist-packages (from requests>=2.33.0->vllm==0.34.0) (3.4.9)
+Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.13/dist-packages (from requests>=2.33.0->vllm==0.34.0) (2.8.0)
+Collecting pycountry>=23 (from pydantic-extra-types[pycountry]>=2.10.5->mistral_common>=1.13.0->mistral_common[image]>=1.13.0->vllm==0.34.0)
+  Downloading pycountry-26.2.16-py3-none-any.whl.metadata (12 kB)
+Requirement already satisfied: python-dotenv>=1.2.2 in /usr/local/lib/python3.13/dist-packages (from pydantic-settings>=2.0.0->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (1.2.4)
+Requirement already satisfied: cryptography>=3.4.0 in /usr/local/lib/python3.13/dist-packages (from pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.2.0->vllm==0.34.0) (51.0.0)
+Requirement already satisfied: cffi>=2.0.0 in /usr/local/lib/python3.13/dist-packages (from cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.2.0->vllm==0.34.0) (2.1.1)
+Requirement already satisfied: pycparser in /usr/local/lib/python3.13/dist-packages (from cffi>=2.0.0->cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.2.0->vllm==0.34.0) (3.12)
+Requirement already satisfied: rich>=13.7.1 in /usr/local/lib/python3.13/dist-packages (from rich-toolkit>=0.14.8->fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (13.9.4)
+Requirement already satisfied: markdown-it-py>=2.2.0 in /usr/local/lib/python3.13/dist-packages (from rich>=13.7.1->rich-toolkit>=0.14.8->fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (4.3.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /usr/local/lib/python3.13/dist-packages (from rich>=13.7.1->rich-toolkit>=0.14.8->fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (2.21.0)
+Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.13/dist-packages (from markdown-it-py>=2.2.0->rich>=13.7.1->rich-toolkit>=0.14.8->fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (0.1.2)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.13/dist-packages (from sympy>=1.13.3->torch==2.14.0->vllm==0.34.0) (1.3.0)
+Requirement already satisfied: shellingham>=1.3.0 in /usr/local/lib/python3.13/dist-packages (from typer->transformers<5.23.0,>=5.16.1->vllm==0.34.0) (1.5.4)
+Requirement already satisfied: httptools>=0.8.0 in /usr/local/lib/python3.13/dist-packages (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (0.9.0)
+Requirement already satisfied: uvloop>=0.15.1 in /usr/local/lib/python3.13/dist-packages (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (0.23.0)
+Requirement already satisfied: websockets>=13.0 in /usr/local/lib/python3.13/dist-packages (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.34.0) (15.0.1)
+Requirement already satisfied: nvidia-nvvm in /usr/local/lib/python3.13/dist-packages (from nvidia-cuda-nvcc->humming-kernels[cu13]==0.1.19->vllm==0.34.0) (13.0.88)
+Requirement already satisfied: nvidia-cuda-crt in /usr/local/lib/python3.13/dist-packages (from nvidia-cuda-nvcc->humming-kernels[cu13]==0.1.19->vllm==0.34.0) (13.0.88)
+Downloading vllm-0.34.0-cp38-abi3-manylinux_2_28_x86_64.whl (239.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 239.0/239.0 MB 22.6 MB/s  0:00:10
+Downloading apache_tvm_ffi-0.1.11-cp312-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (2.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 19.8 MB/s  0:00:00
+Downloading compressed_tensors-0.17.0-py3-none-any.whl (211 kB)
+Downloading depyf-0.20.0-py3-none-any.whl (39 kB)
+Downloading flashinfer_python-0.7.3-py3-none-any.whl (79.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.8/79.8 MB 17.3 MB/s  0:00:04
+Downloading humming_kernels-0.1.19-cp310-abi3-manylinux_2_28_x86_64.whl (556 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 556.0/556.0 kB 14.6 MB/s  0:00:00
+Downloading lark-1.2.2-py3-none-any.whl (111 kB)
+Downloading lm_format_enforcer-0.11.3-py3-none-any.whl (45 kB)
+Downloading numba-0.65.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 26.8 MB/s  0:00:00
+Downloading nvidia_cutlass_dsl-4.8.0-py3-none-any.whl (10 kB)
+Downloading nvidia_cutlass_dsl_libs_base-4.8.0-cp313-cp313-manylinux_2_28_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 26.2 MB/s  0:00:00
+Downloading nvidia_cutlass_dsl_libs_core-4.8.0-py3-none-any.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 24.3 MB/s  0:00:00
+Downloading nvidia_cutlass_dsl_libs_cu12-4.8.0-cp313-cp313-manylinux_2_28_x86_64.whl (91.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 91.7/91.7 MB 20.1 MB/s  0:00:04
+Downloading nvidia_cutlass_dsl_libs_cu13-4.8.0-cp313-cp313-manylinux_2_28_x86_64.whl (92.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.0/92.0 MB 15.1 MB/s  0:00:06
+Downloading nvtx-0.2.15-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (782 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 782.6/782.6 kB 14.4 MB/s  0:00:00
+Downloading outlines_core-0.2.14-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 18.1 MB/s  0:00:00
+Downloading pynvvideocodec-2.0.4-cp313-cp313-manylinux_2_28_x86_64.whl (43.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.2/43.2 MB 23.7 MB/s  0:00:01
+Downloading quack_kernels-0.6.5-py3-none-any.whl (729 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 729.6/729.6 kB 18.6 MB/s  0:00:00
+Downloading tilelang-0.1.12-cp38-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (50.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.5/50.5 MB 31.3 MB/s  0:00:01
+Downloading tokenspeed_mla-2.0.3-py3-none-any.whl (238 kB)
+Downloading torch-2.14.0-cp313-cp313-manylinux_2_28_x86_64.whl (554.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 554.6/554.6 MB 22.6 MB/s  0:00:20
+Downloading torchvision-0.29.0-cp313-cp313-manylinux_2_28_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 41.4 MB/s  0:00:00
+Downloading xgrammar-0.2.8-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 24.4 MB/s  0:00:00
+Downloading fastapi-0.136.3-py3-none-any.whl (117 kB)
+Downloading llguidance-1.7.6-cp39-abi3-manylinux_2_31_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 23.7 MB/s  0:00:00
+Downloading llvmlite-0.47.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (56.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 MB 28.5 MB/s  0:00:01
+Downloading mcp-2.3.0-py3-none-any.whl (368 kB)
+Downloading mcp_types-2.3.0-py3-none-any.whl (69 kB)
+Downloading model_hosting_container_standards-0.1.16-py3-none-any.whl (125 kB)
+Downloading transformers-5.22.2-py3-none-any.whl (13.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 34.1 MB/s  0:00:00
+Downloading huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 867.1/867.1 kB 22.9 MB/s  0:00:00
+Downloading z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (29.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.3/29.3 MB 12.2 MB/s  0:00:02
+Downloading anthropic-2.18.0-py3-none-any.whl (2.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.9/2.9 MB 5.6 MB/s  0:00:00
+Downloading cuda_tile-1.8.1-cp313-cp313-manylinux2014_x86_64.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.3/536.3 kB 4.4 MB/s  0:00:00
+Downloading email_validator-2.4.0-py3-none-any.whl (36 kB)
+Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
+Downloading fastapi_cli-0.0.34-py3-none-any.whl (14 kB)
+Downloading fastapi_cloud_cli-0.29.0-py3-none-any.whl (110 kB)
+Downloading agent_detector-2.0.0-py3-none-any.whl (9.4 kB)
+Downloading detect_installer-0.2.1-py3-none-any.whl (5.4 kB)
+Downloading fastar-0.12.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (807 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.6/807.6 kB 5.6 MB/s  0:00:00
+Downloading fastsafetensors-0.5.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (2.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 4.9 MB/s  0:00:00
+Downloading instanttensor-0.2.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 2.6 MB/s  0:00:02
+Downloading interegular-0.3.3-py37-none-any.whl (23 kB)
+Downloading mistral_common-1.13.1-py3-none-any.whl (6.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 4.9 MB/s  0:00:01
+Downloading nccl_extensions-0.3.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (26.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 26.9/26.9 MB 12.3 MB/s  0:00:02
+Downloading cuda_core-1.3.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (7.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 15.8 MB/s  0:00:00
+Downloading nccl4py-0.7.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (3.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 16.8 MB/s  0:00:00
+Downloading nvidia_cudnn_frontend-1.34.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (29.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.7/29.7 MB 21.6 MB/s  0:00:01
+Downloading opentelemetry_exporter_otlp-1.46.1-py3-none-any.whl (6.7 kB)
+Downloading opentelemetry_exporter_otlp_proto_grpc-1.46.1-py3-none-any.whl (20 kB)
+Downloading opentelemetry_exporter_otlp_common-0.67b1-py3-none-any.whl (12 kB)
+Downloading opentelemetry_exporter_otlp_proto_common-1.46.1-py3-none-any.whl (15 kB)
+Downloading opentelemetry_exporter_otlp_proto_http-1.46.1-py3-none-any.whl (22 kB)
+Downloading opentelemetry_exporter_http_transport-0.67b1-py3-none-any.whl (14 kB)
+Downloading opentelemetry_proto-1.46.1-py3-none-any.whl (72 kB)
+Downloading opentelemetry_sdk-1.46.1-py3-none-any.whl (143 kB)
+Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Downloading opentelemetry_semantic_conventions-0.67b1-py3-none-any.whl (223 kB)
+Downloading opentelemetry_semantic_conventions_ai-0.5.1-py3-none-any.whl (11 kB)
+Downloading oss_harmony-0.0.12-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 23.3 MB/s  0:00:00
+Downloading prometheus_fastapi_instrumentator-8.1.0-py3-none-any.whl (19 kB)
+Downloading pydantic_extra_types-2.11.1-py3-none-any.whl (79 kB)
+Downloading pycountry-26.2.16-py3-none-any.whl (8.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 25.9 MB/s  0:00:00
+Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+Downloading rich_toolkit-0.20.6-py3-none-any.whl (39 kB)
+Downloading rignore-0.8.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (928 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 928.0/928.0 kB 18.3 MB/s  0:00:00
+Downloading sentry_sdk-3.0.2-py3-none-any.whl (477 kB)
+Downloading sse_starlette-3.7.1-py3-none-any.whl (18 kB)
+Downloading supervisor-4.3.0-py2.py3-none-any.whl (320 kB)
+Downloading tokenspeed_triton-3.9.10.post20261028-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (94.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.9/94.9 MB 32.8 MB/s  0:00:02
+Downloading astor-0.8.1-py2.py3-none-any.whl (27 kB)
+Downloading blake3-1.0.12-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (380 kB)
+Downloading cbor2-6.3.0-cp313-cp313-manylinux_2_28_x86_64.whl (473 kB)
+Downloading ijson-3.6.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (150 kB)
+Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
+Downloading loguru-0.8.0-py3-none-any.whl (69 kB)
+Downloading msgspec-0.23.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (236 kB)
+Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (183 kB)
+Downloading partial_json_parser-0.2.1.1.post7-py3-none-any.whl (10 kB)
+Downloading pybase64-1.5.2-cp313-cp313-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl (96 kB)
+Downloading setproctitle-1.3.8-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (33 kB)
+Downloading torch_c_dlpack_ext-0.1.5-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (755 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 755.0/755.0 kB 23.7 MB/s  0:00:00
+Installing collected packages: z3-solver, supervisor, nvtx, tokenspeed-triton, setproctitle, sentry-sdk, rignore, PyNvVideoCodec, pycountry, pybase64, partial-json-parser, outlines_core, opentelemetry-proto, opentelemetry-api, ninja, msgspec, loguru, llvmlite, llguidance, lark, jmespath, interegular, ijson, fastar, dnspython, detect-installer, cuda-tile, cuda-core, cbor2, blake3, astor, apache-tvm-ffi, agent-detector, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, opentelemetry-exporter-http-transport, nvidia-cutlass-dsl-libs-core, numba, nccl4py, email-validator, depyf, sse-starlette, rich-toolkit, pydantic-settings, pydantic-extra-types, prometheus-fastapi-instrumentator, oss-harmony, opentelemetry-sdk, nvidia-cutlass-dsl-libs-base, nccl-extensions, mcp-types, lm-format-enforcer, huggingface_hub, fastapi, anthropic, torch, opentelemetry-semantic-conventions-ai, opentelemetry-exporter-otlp-common, nvidia-cutlass-dsl-libs-cu13, nvidia-cutlass-dsl-libs-cu12, model-hosting-container-standards, mcp, fastsafetensors, fastapi-cloud-cli, fastapi-cli, transformers, torchvision, torch-c-dlpack-ext, opentelemetry-exporter-otlp-proto-http, opentelemetry-exporter-otlp-proto-grpc, nvidia-cutlass-dsl, mistral_common, instanttensor, humming-kernels, xgrammar, tokenspeed-mla, tilelang, quack-kernels, opentelemetry-exporter-otlp, compressed-tensors, nvidia-cudnn-frontend, flashinfer-python, vllm
+  Attempting uninstall: nvtx
+    Found existing installation: nvtx 0.2.17
+    Uninstalling nvtx-0.2.17:
+      Successfully uninstalled nvtx-0.2.17
+  Attempting uninstall: opentelemetry-proto
+    Found existing installation: opentelemetry-proto 1.45.3
+    Uninstalling opentelemetry-proto-1.45.3:
+      Successfully uninstalled opentelemetry-proto-1.45.3
+  Attempting uninstall: opentelemetry-api
+    Found existing installation: opentelemetry-api 1.45.2
+    Uninstalling opentelemetry-api-1.45.2:
+      Successfully uninstalled opentelemetry-api-1.45.2
+  Attempting uninstall: llvmlite
+    Found existing installation: llvmlite 0.46.0
+    Uninstalling llvmlite-0.46.0:
+      Successfully uninstalled llvmlite-0.46.0
+  Attempting uninstall: lark
+    Found existing installation: lark 1.3.1
+    Uninstalling lark-1.3.1:
+      Successfully uninstalled lark-1.3.1
+  Attempting uninstall: cuda-core
+    Found existing installation: cuda-core 0.7.0
+    Uninstalling cuda-core-0.7.0:
+      Successfully uninstalled cuda-core-0.7.0
+  Attempting uninstall: opentelemetry-semantic-conventions
+    Found existing installation: opentelemetry-semantic-conventions 0.66b2
+    Uninstalling opentelemetry-semantic-conventions-0.66b2:
+      Successfully uninstalled opentelemetry-semantic-conventions-0.66b2
+  Attempting uninstall: opentelemetry-exporter-otlp-proto-common
+    Found existing installation: opentelemetry-exporter-otlp-proto-common 1.45.3
+    Uninstalling opentelemetry-exporter-otlp-proto-common-1.45.3:
+      Successfully uninstalled opentelemetry-exporter-otlp-proto-common-1.45.3
+  Attempting uninstall: numba
+    Found existing installation: numba 0.64.0
+    Uninstalling numba-0.64.0:
+      Successfully uninstalled numba-0.64.0
+  Attempting uninstall: opentelemetry-sdk
+    Found existing installation: opentelemetry-sdk 1.45.2
+    Uninstalling opentelemetry-sdk-1.45.2:
+      Successfully uninstalled opentelemetry-sdk-1.45.2
+  Attempting uninstall: huggingface_hub
+    Found existing installation: huggingface_hub 1.33.0
+    Uninstalling huggingface_hub-1.33.0:
+      Successfully uninstalled huggingface_hub-1.33.0
+  Attempting uninstall: fastapi
+    Found existing installation: fastapi 0.165.0
+    Uninstalling fastapi-0.165.0:
+      Successfully uninstalled fastapi-0.165.0
+  Attempting uninstall: torch
+    Found existing installation: torch 2.14.1+cu130
+    Uninstalling torch-2.14.1+cu130:
+      Successfully uninstalled torch-2.14.1+cu130
+  Attempting uninstall: transformers
+    Found existing installation: transformers 5.24.1
+    Uninstalling transformers-5.24.1:
+      Successfully uninstalled transformers-5.24.1
+  Attempting uninstall: torchvision
+    Found existing installation: torchvision 0.29.1+cu130
+    Uninstalling torchvision-0.29.1+cu130:
+      Successfully uninstalled torchvision-0.29.1+cu130
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+cudf-cu13 26.6.0 requires numba<0.65.0,>=0.60.0, but you have numba 0.65.0 which is incompatible.
+datasets 5.0.1 requires huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.
+cuml-cu13 26.6.0 requires numba<0.65.0,>=0.60.0, but you have numba 0.65.0 which is incompatible.
+google-adk 2.15.1 requires opentelemetry-api<=1.45.2,>=1.39, but you have opentelemetry-api 1.46.1 which is incompatible.
+google-adk 2.15.1 requires opentelemetry-sdk<=1.45.2,>=1.39, but you have opentelemetry-sdk 1.46.1 which is incompatible.
+numba-cuda 0.28.2 requires cuda-core<1.0.0,>=0.5.1, but you have cuda-core 1.3.1 which is incompatible.
+Successfully installed PyNvVideoCodec-2.0.4 agent-detector-2.0.0 anthropic-2.18.0 apache-tvm-ffi-0.1.11 astor-0.8.1 blake3-1.0.12 cbor2-6.3.0 compressed-tensors-0.17.0 cuda-core-1.3.1 cuda-tile-1.8.1 depyf-0.20.0 detect-installer-0.2.1 dnspython-2.9.2 email-validator-2.4.0 fastapi-0.136.3 fastapi-cli-0.0.34 fastapi-cloud-cli-0.29.0 fastar-0.12.0 fastsafetensors-0.5.0 flashinfer-python-0.7.3 huggingface_hub-2.6.0 humming-kernels-0.1.19 ijson-3.6.0 instanttensor-0.2.3 interegular-0.3.3 jmespath-1.1.0 lark-1.2.2 llguidance-1.7.6 llvmlite-0.47.0 lm-format-enforcer-0.11.3 loguru-0.8.0 mcp-2.3.0 mcp-types-2.3.0 mistral_common-1.13.1 model-hosting-container-standards-0.1.16 msgspec-0.23.0 nccl-extensions-0.3.0 nccl4py-0.7.0 ninja-1.13.2 numba-0.65.0 nvidia-cudnn-frontend-1.34.0 nvidia-cutlass-dsl-4.8.0 nvidia-cutlass-dsl-libs-base-4.8.0 nvidia-cutlass-dsl-libs-core-4.8.0 nvidia-cutlass-dsl-libs-cu12-4.8.0 nvidia-cutlass-dsl-libs-cu13-4.8.0 nvtx-0.2.15 opentelemetry-api-1.46.1 opentelemetry-exporter-http-transport-0.67b1 opentelemetry-exporter-otlp-1.46.1 opentelemetry-exporter-otlp-common-0.67b1 opentelemetry-exporter-otlp-proto-common-1.46.1 opentelemetry-exporter-otlp-proto-grpc-1.46.1 opentelemetry-exporter-otlp-proto-http-1.46.1 opentelemetry-proto-1.46.1 opentelemetry-sdk-1.46.1 opentelemetry-semantic-conventions-0.67b1 opentelemetry-semantic-conventions-ai-0.5.1 oss-harmony-0.0.12 outlines_core-0.2.14 partial-json-parser-0.2.1.1.post7 prometheus-fastapi-instrumentator-8.1.0 pybase64-1.5.2 pycountry-26.2.16 pydantic-extra-types-2.11.1 pydantic-settings-2.16.4 quack-kernels-0.6.5 rich-toolkit-0.20.6 rignore-0.8.1 sentry-sdk-3.0.2 setproctitle-1.3.8 sse-starlette-3.7.1 supervisor-4.3.0 tilelang-0.1.12 tokenspeed-mla-2.0.3 tokenspeed-triton-3.9.10.post20261028 torch-2.14.0 torch-c-dlpack-ext-0.1.5 torchvision-0.29.0 transformers-5.22.2 vllm-0.34.0 xgrammar-0.2.8 z3-solver-4.15.4.0
+W1208 05:24:15.474000 1416 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 05:24:15.475000 1416 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 05:24:15.475000 1416 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+(MainProcess pid=1416) INFO 12-08 05:24:33 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 9216, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.88, 'max_num_seqs': 8, 'speculative_config': {'method': 'draft_model', 'model': 'Qwen/Qwen2.5-0.5B-Instruct', 'num_speculative_tokens': 3}, 'async_scheduling': False, 'model': 'Qwen/Qwen2.5-1.5B-Instruct'}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(MainProcess pid=1416) INFO 12-08 05:24:49 [model.py:761] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=1416) INFO 12-08 05:24:49 [model.py:2214] Using max model len 9216
+(MainProcess pid=1416) INFO 12-08 05:24:50 [model.py:761] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=1416) INFO 12-08 05:24:50 [model.py:2214] Using max model len 32768
+(MainProcess pid=1416) INFO 12-08 05:24:50 [speculative.py:1478] Overriding draft model max model len from 32768 to 9216
+(MainProcess pid=1416) INFO 12-08 05:24:50 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=1416) INFO 12-08 05:24:50 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files:  44%|████▍     | 4/9 [00:00<00:00, 39.53it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 48.64it/s]
+(MainProcess pid=1416) WARNING 12-08 05:24:54 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+(MainProcess pid=1416) INFO 12-08 05:24:54 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+W1208 05:24:56.095000 1703 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 05:24:56.095000 1703 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 05:24:56.096000 1703 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+(EngineCore pid=1703) INFO 12-08 05:25:05 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='Qwen/Qwen2.5-1.5B-Instruct', speculative_config=SpeculativeConfig(method='draft_model', model='Qwen/Qwen2.5-0.5B-Instruct', num_spec_tokens=3), tokenizer='Qwen/Qwen2.5-1.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=9216, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen2.5-1.5B-Instruct, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 3, 4, 5, 6, 8, 16, 24, 32, 40, 48, 56, 64], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64], 'max_prefill_cudagraph_capture_tokens': 64, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 6, 8], 'max_decode_cudagraph_capture_requests': 8, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 64, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+(EngineCore pid=1703) INFO 12-08 05:25:07 [parallel_state.py:1935] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_6f952146f5244f9685ef92a6a653b20e backend=nccl
+(EngineCore pid=1703) INFO 12-08 05:25:07 [parallel_state.py:2394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=1703) INFO 12-08 05:25:08 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=1703) INFO 12-08 05:25:09 [model_runner.py:412] Loading model from scratch...
+(EngineCore pid=1703) INFO 12-08 05:25:09 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=1703) INFO 12-08 05:25:09 [flash_attn.py:1131] Using FlashAttention version 2
+(EngineCore pid=1703) INFO 12-08 05:25:09 [base_loader.py:95] Initializing model took 0.430877 seconds
+(EngineCore pid=1703) INFO 12-08 05:25:21 [weight_utils.py:567] Time spent downloading weights for Qwen/Qwen2.5-1.5B-Instruct: 11.455195 seconds
+(EngineCore pid=1703) INFO 12-08 05:25:21 [weight_utils.py:1154] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 2.88 GiB. Available RAM: 78.66 GiB.
+(EngineCore pid=1703) INFO 12-08 05:25:21 [weight_utils.py:1177] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.15it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.15it/s]
+
+(EngineCore pid=1703) INFO 12-08 05:25:22 [default_loader.py:543] Loading weights took 0.94 seconds
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(EngineCore pid=1703) INFO 12-08 05:25:23 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=1703) INFO 12-08 05:25:23 [base_loader.py:95] Initializing model took 0.109843 seconds
+(EngineCore pid=1703) INFO 12-08 05:25:28 [weight_utils.py:567] Time spent downloading weights for Qwen/Qwen2.5-0.5B-Instruct: 4.484285 seconds
+(EngineCore pid=1703) INFO 12-08 05:25:28 [weight_utils.py:1154] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 0.92 GiB. Available RAM: 78.58 GiB.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  3.23it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  3.23it/s]
+
+(EngineCore pid=1703) INFO 12-08 05:25:28 [default_loader.py:543] Loading weights took 0.33 seconds
+(EngineCore pid=1703) INFO 12-08 05:25:30 [model_runner.py:441] Model loading took 3.9 GiB memory and 21.407030 seconds
+(EngineCore pid=1703) INFO 12-08 05:25:30 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=1703) INFO 12-08 05:25:30 [torch_utils.py:301] Reducing Torch threads from 6 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=1703) INFO 12-08 05:25:30 [utils.py:419] Using LBNHC KV cache layout.
+(EngineCore pid=1703) INFO 12-08 05:25:33 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=1703) INFO 12-08 05:25:40 [backends.py:1110] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/c99506d6c1/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=1703) INFO 12-08 05:25:41 [backends.py:1167] [backbone] Dynamo bytecode transform time: 7.38 s
+(EngineCore pid=1703) INFO 12-08 05:25:48 [backends.py:421] [backbone] Compiling a graph for compile range (1, 8192) takes 7.64 s
+(EngineCore pid=1703) INFO 12-08 05:25:52 [backends.py:952] collected artifacts: 29 entries, 3 artifacts, 3970715 bytes total
+(EngineCore pid=1703) INFO 12-08 05:25:52 [decorators.py:752] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/ae9ef94db04e552ca044dea6f1fd6b7b1b1719a0ba22a02a590b2dc841305628/rank_0_0/model
+(EngineCore pid=1703) INFO 12-08 05:25:52 [monitor.py:62] [backbone] torch.compile took 19.14 s in total
+(EngineCore pid=1703) INFO 12-08 05:25:52 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.02 s
+(EngineCore pid=1703) INFO 12-08 05:25:52 [monitor.py:40] [draft_model] Starting torch.compile
+(EngineCore pid=1703) INFO 12-08 05:25:59 [backends.py:1110] [draft_model] Using cache directory: /root/.cache/vllm/torch_compile_cache/c99506d6c1/rank_0_0/draft_model for vLLM's torch.compile
+(EngineCore pid=1703) INFO 12-08 05:25:59 [backends.py:1167] [draft_model] Dynamo bytecode transform time: 6.59 s
+(EngineCore pid=1703) INFO 12-08 05:26:05 [backends.py:421] [draft_model] Compiling a graph for compile range (1, 8192) takes 5.52 s
+(EngineCore pid=1703) INFO 12-08 05:26:08 [backends.py:952] collected artifacts: 25 entries, 3 artifacts, 4199831 bytes total
+(EngineCore pid=1703) INFO 12-08 05:26:08 [decorators.py:752] [draft_model] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/e3afeae3c3340f3822f6f9f86ce72dad2cb1bcf1c1ed13b0a41dfd49f9d7c333/rank_0_0/model
+(EngineCore pid=1703) INFO 12-08 05:26:08 [monitor.py:62] [draft_model] torch.compile took 15.71 s in total
+(EngineCore pid=1703) INFO 12-08 05:26:08 [monitor.py:91] [draft_model] Initial profiling/warmup run took 0.01 s
+2026-12-08 05:26:10,635 - INFO - core.py:635 - flashinfer.jit: Building JIT module sampling; this can take several minutes on first use.
+(EngineCore pid=1703) INFO 12-08 05:27:55 [gpu_worker.py:795] Available KV cache memory: 30.27 GiB
+(EngineCore pid=1703) INFO 12-08 05:27:55 [kernel_warmup.py:294] JIT kernel warmup starting.
+JIT kernel warmup (40 compile keys):   0%|          | 0/4 [00:00<?, ?kernel/s]JIT kernel warmup (40 compile keys): 100%|██████████| 4/4 [00:15<00:00,  3.84s/kernel, _DecoratedTritonJitKernel (8 keys)]
+(EngineCore pid=1703) INFO 12-08 05:28:11 [kernel_warmup.py:304] JIT kernel warmup finished in 15.45s.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/11 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 3/11 [00:00<00:00, 22.20it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 6/11 [00:00<00:00, 22.27it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 9/11 [00:00<00:00, 21.66it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 11/11 [00:00<00:00, 21.43it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/5 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  60%|██████    | 3/5 [00:00<00:00, 29.49it/s]Capturing CUDA graphs (FULL): 100%|██████████| 5/5 [00:00<00:00, 29.69it/s]
+(EngineCore pid=1703) INFO 12-08 05:28:18 [speculator.py:119] Capturing autoregressive speculator...
+Capturing prefill CUDA graphs (PIECEWISE):   0%|          | 0/11 [00:00<?, ?it/s]Capturing prefill CUDA graphs (PIECEWISE):  27%|██▋       | 3/11 [00:00<00:00, 21.47it/s]Capturing prefill CUDA graphs (PIECEWISE):  55%|█████▍    | 6/11 [00:00<00:00, 21.40it/s]Capturing prefill CUDA graphs (PIECEWISE):  82%|████████▏ | 9/11 [00:00<00:00, 19.97it/s]Capturing prefill CUDA graphs (PIECEWISE): 100%|██████████| 11/11 [00:00<00:00, 20.11it/s]
+Capturing prefill CUDA graphs (FULL):   0%|          | 0/5 [00:00<?, ?it/s]Capturing prefill CUDA graphs (FULL):  80%|████████  | 4/5 [00:00<00:00, 32.16it/s]Capturing prefill CUDA graphs (FULL): 100%|██████████| 5/5 [00:00<00:00, 32.34it/s]
+Capturing decode CUDA graphs (FULL):   0%|          | 0/7 [00:00<?, ?it/s]Capturing decode CUDA graphs (FULL):  29%|██▊       | 2/7 [00:00<00:00, 14.73it/s]Capturing decode CUDA graphs (FULL):  57%|█████▋    | 4/7 [00:00<00:00, 14.74it/s]Capturing decode CUDA graphs (FULL):  86%|████████▌ | 6/7 [00:00<00:00, 14.67it/s]Capturing decode CUDA graphs (FULL): 100%|██████████| 7/7 [00:00<00:00, 14.75it/s]
+(EngineCore pid=1703) INFO 12-08 05:28:20 [model_runner.py:1216] Graph capturing finished in 3 secs, took 0.29 GiB
+(EngineCore pid=1703) INFO 12-08 05:28:20 [gpu_worker.py:1175] Free memory on device (38.97/39.49 GiB) on startup. Desired GPU memory utilization is (0.88, 34.75 GiB). Actual usage is 3.98 GiB for consumed memory (weights + non-torch), 0.5 GiB for peak activation, and 0.29 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=32027084637` (29.83 GiB) to fit into requested memory, or `--kv-cache-memory=36549621760` (34.04 GiB) to fully utilize gpu memory. Current kv cache memory in use is 30.27 GiB.
+(EngineCore pid=1703) INFO 12-08 05:28:21 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=1703) WARNING 12-08 05:28:21 [extensible_kv_cache.py:662] gpu_memory_utilization=0.88 caps this instance at 34.75 GiB, keeping 3.21 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.
+(EngineCore pid=1703) INFO 12-08 05:28:21 [extensible_kv_cache.py:693] Memory after warmup: 34.57 GiB free, 0.1 GiB committed to the KV cache, 0.94 GiB kept for transient activations (0.5 GiB allocated at peak, 0.94 GiB of torch reservation growth); 12064 KV cache blocks (29.45 GiB) fit within the requested 34.75 GiB. Torch may reserve up to 8.82 GiB.
+(EngineCore pid=1703) INFO 12-08 05:28:21 [kv_cache_utils.py:1168] GPU KV cache size: 772,096 tokens, Maximum concurrency for 9,216 tokens per request: 83.78x
+(EngineCore pid=1703) INFO 12-08 05:28:21 [extensible_kv_cache.py:536] Extended KV cache to 12064 blocks (29.48 GiB).
+(EngineCore pid=1703) INFO 12-08 05:28:21 [core.py:451] init engine (profile, create kv cache, warmup model) took 171.25 s (compilation: 34.85 s)
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 739.34it/s]
+(EngineCore pid=1703) INFO 12-08 05:28:22 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1416) INFO 12-08 05:28:23 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(MainProcess pid=1416) WARNING 12-08 05:28:23 [input_processor.py:396] Passing raw prompts to InputProcessor is deprecated and will be removed in the future. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+(EngineCore pid=1703) WARNING 12-08 05:28:23 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _prepare_prefill_inputs_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+[measure] em16a100-a100-20261208T052032-M1-spec-0: 1/124
+[measure] em16a100-a100-20261208T052032-M1-spec-10: 11/124
+[measure] em16a100-a100-20261208T052032-M1-spec-20: 21/124
+[measure] em16a100-a100-20261208T052032-M1-spec-30: 31/124
+[measure] em16a100-a100-20261208T052032-M1-spec-40: 41/124
+[measure] em16a100-a100-20261208T052032-M1-spec-50: 51/124
+[measure] em16a100-a100-20261208T052032-M1-spec-60: 61/124
+[measure] em16a100-a100-20261208T052032-M1-spec-70: 71/124
+[measure] em16a100-a100-20261208T052032-M1-spec-80: 81/124
+[measure] em16a100-a100-20261208T052032-M1-spec-90: 91/124
+(EngineCore pid=1703) WARNING 12-08 05:28:30 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=1703) WARNING 12-08 05:28:31 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _resample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+[measure] em16a100-a100-20261208T052032-M1-spec-100: 101/124
+(MainProcess pid=1416) INFO 12-08 05:28:33 [loggers.py:335] Engine 000: Avg prompt throughput: 1234.7 tokens/s, Avg generation throughput: 112.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+(MainProcess pid=1416) INFO 12-08 05:28:33 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.57, Accepted throughput: 63.74 tokens/s, Drafted throughput: 121.74 tokens/s, Accepted: 699 tokens, Drafted: 1335 tokens, Per-position acceptance rate: 0.665, 0.508, 0.398, Avg Draft acceptance rate: 52.4%
+[measure] em16a100-a100-20261208T052032-M1-spec-110: 111/124
+[measure] em16a100-a100-20261208T052032-M1-spec-120: 121/124
+(MainProcess pid=1416) INFO 12-08 05:28:38 [core_client.py:822] [shutdown] MPClient: start timeout=default
+(MainProcess pid=1416) INFO 12-08 05:28:38 [core_client.py:824] [shutdown] MPClient: stopping engine manager
+(MainProcess pid=1416) INFO 12-08 05:28:38 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=1703) INFO 12-08 05:28:38 [core.py:1698] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=1703) INFO 12-08 05:28:38 [core.py:1889] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=1703) INFO 12-08 05:28:38 [core.py:1920] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1703) INFO 12-08 05:28:38 [core.py:1746] [shutdown] EngineCore: exiting busy loop
+(MainProcess pid=1416) INFO 12-08 05:28:42 [core_client.py:826] [shutdown] MPClient: engine manager stopped
+(MainProcess pid=1416) INFO 12-08 05:28:42 [core_client.py:827] [shutdown] MPClient: cleaning up background resources
+(MainProcess pid=1416) INFO 12-08 05:28:42 [core_client.py:829] [shutdown] MPClient: complete
+W1208 05:28:47.332000 2983 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 05:28:47.332000 2983 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 05:28:47.333000 2983 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+(MainProcess pid=2983) INFO 12-08 05:28:58 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 9216, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.88, 'max_num_seqs': 8, 'async_scheduling': False, 'model': 'Qwen/Qwen2.5-1.5B-Instruct'}
+(MainProcess pid=2983) INFO 12-08 05:28:59 [model.py:761] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=2983) INFO 12-08 05:28:59 [model.py:2214] Using max model len 9216
+(MainProcess pid=2983) INFO 12-08 05:28:59 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(MainProcess pid=2983) INFO 12-08 05:28:59 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1541.39it/s]
+(MainProcess pid=2983) WARNING 12-08 05:29:03 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+(MainProcess pid=2983) INFO 12-08 05:29:03 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+W1208 05:29:05.368000 3124 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 05:29:05.368000 3124 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 05:29:05.369000 3124 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+(EngineCore pid=3124) INFO 12-08 05:29:15 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='Qwen/Qwen2.5-1.5B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-1.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=9216, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen2.5-1.5B-Instruct, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16], 'max_prefill_cudagraph_capture_tokens': 16, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8], 'max_decode_cudagraph_capture_requests': 8, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 16, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+(EngineCore pid=3124) INFO 12-08 05:29:16 [parallel_state.py:1935] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_7dacdbf5e68648f98ff28e3b17541f2d backend=nccl
+(EngineCore pid=3124) INFO 12-08 05:29:16 [parallel_state.py:2394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=3124) INFO 12-08 05:29:17 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=3124) INFO 12-08 05:29:17 [model_runner.py:412] Loading model from scratch...
+(EngineCore pid=3124) INFO 12-08 05:29:18 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=3124) INFO 12-08 05:29:18 [flash_attn.py:1131] Using FlashAttention version 2
+(EngineCore pid=3124) INFO 12-08 05:29:19 [base_loader.py:95] Initializing model took 1.185268 seconds
+(EngineCore pid=3124) INFO 12-08 05:29:19 [weight_utils.py:1154] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 2.88 GiB. Available RAM: 79.06 GiB.
+(EngineCore pid=3124) INFO 12-08 05:29:19 [weight_utils.py:1177] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.16it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.16it/s]
+
+(EngineCore pid=3124) INFO 12-08 05:29:20 [default_loader.py:543] Loading weights took 1.03 seconds
+(EngineCore pid=3124) INFO 12-08 05:29:22 [model_runner.py:441] Model loading took 2.98 GiB memory and 4.552026 seconds
+(EngineCore pid=3124) INFO 12-08 05:29:22 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=3124) INFO 12-08 05:29:22 [torch_utils.py:301] Reducing Torch threads from 6 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=3124) INFO 12-08 05:29:22 [utils.py:419] Using LBNHC KV cache layout.
+(EngineCore pid=3124) INFO 12-08 05:29:24 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=3124) INFO 12-08 05:29:31 [backends.py:1110] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/63c6746611/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=3124) INFO 12-08 05:29:31 [backends.py:1167] [backbone] Dynamo bytecode transform time: 7.13 s
+(EngineCore pid=3124) INFO 12-08 05:29:38 [backends.py:421] [backbone] Compiling a graph for compile range (1, 8192) takes 6.40 s
+(EngineCore pid=3124) INFO 12-08 05:29:41 [backends.py:952] collected artifacts: 29 entries, 3 artifacts, 3970685 bytes total
+(EngineCore pid=3124) INFO 12-08 05:29:41 [decorators.py:752] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/b151a73c7ee459087053ddd04f2f1001a40b17146192a230abfc74310e2b115b/rank_0_0/model
+(EngineCore pid=3124) INFO 12-08 05:29:41 [monitor.py:62] [backbone] torch.compile took 17.64 s in total
+(EngineCore pid=3124) INFO 12-08 05:29:42 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.02 s
+(EngineCore pid=3124) INFO 12-08 05:29:45 [gpu_worker.py:795] Available KV cache memory: 31.22 GiB
+(EngineCore pid=3124) INFO 12-08 05:29:45 [kernel_warmup.py:294] JIT kernel warmup starting.
+(EngineCore pid=3124) INFO 12-08 05:29:45 [kernel_warmup.py:304] JIT kernel warmup finished in 0.00s.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/5 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):  60%|██████    | 3/5 [00:00<00:00, 20.87it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 5/5 [00:00<00:00, 21.03it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/4 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  75%|███████▌  | 3/4 [00:00<00:00, 23.75it/s]Capturing CUDA graphs (FULL): 100%|██████████| 4/4 [00:00<00:00, 24.53it/s]
+(EngineCore pid=3124) INFO 12-08 05:29:49 [model_runner.py:1216] Graph capturing finished in 1 secs, took 0.06 GiB
+(EngineCore pid=3124) INFO 12-08 05:29:49 [gpu_worker.py:1175] Free memory on device (38.97/39.49 GiB) on startup. Desired GPU memory utilization is (0.88, 34.75 GiB). Actual usage is 3.03 GiB for consumed memory (weights + non-torch), 0.5 GiB for peak activation, and 0.06 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=33302153053` (31.02 GiB) to fit into requested memory, or `--kv-cache-memory=37824690176` (35.23 GiB) to fully utilize gpu memory. Current kv cache memory in use is 31.22 GiB.
+(EngineCore pid=3124) INFO 12-08 05:29:54 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=3124) WARNING 12-08 05:29:55 [extensible_kv_cache.py:662] gpu_memory_utilization=0.88 caps this instance at 34.75 GiB, keeping 3.21 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.
+(EngineCore pid=3124) INFO 12-08 05:29:55 [extensible_kv_cache.py:693] Memory after warmup: 35.8 GiB free, 0.05 GiB committed to the KV cache, 0.96 GiB kept for transient activations (0.5 GiB allocated at peak, 0.96 GiB of torch reservation growth); 17952 KV cache blocks (30.68 GiB) fit within the requested 34.75 GiB. Torch may reserve up to 7.75 GiB.
+(EngineCore pid=3124) INFO 12-08 05:29:55 [kv_cache_utils.py:1168] GPU KV cache size: 1,148,928 tokens, Maximum concurrency for 9,216 tokens per request: 124.67x
+(EngineCore pid=3124) INFO 12-08 05:29:55 [extensible_kv_cache.py:536] Extended KV cache to 17952 blocks (30.68 GiB).
+(EngineCore pid=3124) INFO 12-08 05:29:55 [core.py:451] init engine (profile, create kv cache, warmup model) took 33.33 s (compilation: 17.64 s)
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1759.03it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(EngineCore pid=3124) INFO 12-08 05:29:56 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=2983) INFO 12-08 05:29:56 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(MainProcess pid=2983) WARNING 12-08 05:29:56 [input_processor.py:396] Passing raw prompts to InputProcessor is deprecated and will be removed in the future. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+[measure] em16a100-a100-20261208T052032-M1-ar-0: 1/124
+[measure] em16a100-a100-20261208T052032-M1-ar-10: 11/124
+[measure] em16a100-a100-20261208T052032-M1-ar-20: 21/124
+[measure] em16a100-a100-20261208T052032-M1-ar-30: 31/124
+[measure] em16a100-a100-20261208T052032-M1-ar-40: 41/124
+[measure] em16a100-a100-20261208T052032-M1-ar-50: 51/124
+[measure] em16a100-a100-20261208T052032-M1-ar-60: 61/124
+[measure] em16a100-a100-20261208T052032-M1-ar-70: 71/124
+[measure] em16a100-a100-20261208T052032-M1-ar-80: 81/124
+[measure] em16a100-a100-20261208T052032-M1-ar-90: 91/124
+[measure] em16a100-a100-20261208T052032-M1-ar-100: 101/124
+[measure] em16a100-a100-20261208T052032-M1-ar-110: 111/124
+(MainProcess pid=2983) INFO 12-08 05:30:06 [loggers.py:335] Engine 000: Avg prompt throughput: 1494.8 tokens/s, Avg generation throughput: 123.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%
+[measure] em16a100-a100-20261208T052032-M1-ar-120: 121/124
+(MainProcess pid=2983) INFO 12-08 05:30:11 [core_client.py:822] [shutdown] MPClient: start timeout=default
+(MainProcess pid=2983) INFO 12-08 05:30:11 [core_client.py:824] [shutdown] MPClient: stopping engine manager
+(MainProcess pid=2983) INFO 12-08 05:30:11 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=3124) INFO 12-08 05:30:11 [core.py:1698] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=3124) INFO 12-08 05:30:11 [core.py:1889] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=3124) INFO 12-08 05:30:11 [core.py:1920] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3124) INFO 12-08 05:30:11 [core.py:1746] [shutdown] EngineCore: exiting busy loop
+(MainProcess pid=2983) INFO 12-08 05:30:16 [core_client.py:826] [shutdown] MPClient: engine manager stopped
+(MainProcess pid=2983) INFO 12-08 05:30:16 [core_client.py:827] [shutdown] MPClient: cleaning up background resources
+(MainProcess pid=2983) INFO 12-08 05:30:16 [core_client.py:829] [shutdown] MPClient: complete
+W1208 05:30:20.721000 3567 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 05:30:20.722000 3567 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 05:30:20.722000 3567 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+(MainProcess pid=3567) INFO 12-08 05:30:32 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 9216, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.88, 'max_num_seqs': 8, 'speculative_config': {'method': 'draft_model', 'model': 'Qwen/Qwen2.5-0.5B-Instruct', 'num_speculative_tokens': 5}, 'async_scheduling': False, 'model': 'Qwen/Qwen2.5-3B-Instruct'}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(MainProcess pid=3567) INFO 12-08 05:30:32 [model.py:761] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=3567) INFO 12-08 05:30:32 [model.py:2214] Using max model len 9216
+(MainProcess pid=3567) INFO 12-08 05:30:33 [model.py:761] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=3567) INFO 12-08 05:30:33 [model.py:2214] Using max model len 32768
+(MainProcess pid=3567) INFO 12-08 05:30:33 [speculative.py:1478] Overriding draft model max model len from 32768 to 9216
+(MainProcess pid=3567) INFO 12-08 05:30:33 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
+Parse safetensors files:   0%|          | 0/2 [00:00<?, ?it/s]Parse safetensors files:  50%|█████     | 1/2 [00:00<00:00,  3.02it/s]Parse safetensors files: 100%|██████████| 2/2 [00:01<00:00,  1.61it/s]Parse safetensors files: 100%|██████████| 2/2 [00:01<00:00,  1.73it/s]
+(MainProcess pid=3567) INFO 12-08 05:30:34 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  70%|███████   | 7/10 [00:00<00:00, 53.70it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 42.25it/s]
+(MainProcess pid=3567) WARNING 12-08 05:30:38 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+(MainProcess pid=3567) INFO 12-08 05:30:38 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+W1208 05:30:40.433000 3718 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 05:30:40.433000 3718 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 05:30:40.434000 3718 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+(EngineCore pid=3718) INFO 12-08 05:30:50 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='Qwen/Qwen2.5-3B-Instruct', speculative_config=SpeculativeConfig(method='draft_model', model='Qwen/Qwen2.5-0.5B-Instruct', num_spec_tokens=5), tokenizer='Qwen/Qwen2.5-3B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=9216, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen2.5-3B-Instruct, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 3, 4, 5, 6, 8, 12, 16, 18, 24, 32, 36, 40, 42, 48, 56, 64, 72, 80, 88, 96], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 6, 8, 12, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96], 'max_prefill_cudagraph_capture_tokens': 96, 'decode_cudagraph_capture_request_sizes': [1, 2, 3, 4, 6, 7, 8], 'max_decode_cudagraph_capture_requests': 8, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 96, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+(EngineCore pid=3718) INFO 12-08 05:30:51 [parallel_state.py:1935] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_aa1d817a9a75415bb0c2cdfa010aaa4d backend=nccl
+(EngineCore pid=3718) INFO 12-08 05:30:51 [parallel_state.py:2394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=3718) INFO 12-08 05:30:52 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=3718) INFO 12-08 05:30:53 [model_runner.py:412] Loading model from scratch...
+(EngineCore pid=3718) INFO 12-08 05:30:54 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=3718) INFO 12-08 05:30:54 [flash_attn.py:1131] Using FlashAttention version 2
+(EngineCore pid=3718) INFO 12-08 05:30:54 [base_loader.py:95] Initializing model took 0.463440 seconds
+(EngineCore pid=3718) INFO 12-08 05:31:13 [weight_utils.py:567] Time spent downloading weights for Qwen/Qwen2.5-3B-Instruct: 18.357991 seconds
+(EngineCore pid=3718) INFO 12-08 05:31:13 [weight_utils.py:1154] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 5.75 GiB. Available RAM: 78.38 GiB.
+(EngineCore pid=3718) INFO 12-08 05:31:13 [weight_utils.py:1177] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:01<00:01,  1.07s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.18it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.14it/s]
+
+(EngineCore pid=3718) INFO 12-08 05:31:14 [default_loader.py:543] Loading weights took 1.81 seconds
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(EngineCore pid=3718) INFO 12-08 05:31:16 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=3718) INFO 12-08 05:31:16 [base_loader.py:95] Initializing model took 0.111582 seconds
+(EngineCore pid=3718) INFO 12-08 05:31:16 [weight_utils.py:1154] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 0.92 GiB. Available RAM: 78.40 GiB.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  3.20it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  3.20it/s]
+
+(EngineCore pid=3718) INFO 12-08 05:31:16 [default_loader.py:543] Loading weights took 0.38 seconds
+(EngineCore pid=3718) INFO 12-08 05:31:18 [model_runner.py:441] Model loading took 6.73 GiB memory and 25.019069 seconds
+(EngineCore pid=3718) INFO 12-08 05:31:18 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=3718) INFO 12-08 05:31:18 [torch_utils.py:301] Reducing Torch threads from 6 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=3718) INFO 12-08 05:31:18 [utils.py:419] Using LBNHC KV cache layout.
+(EngineCore pid=3718) INFO 12-08 05:31:20 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=3718) INFO 12-08 05:31:29 [backends.py:1110] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/c479a542c0/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=3718) INFO 12-08 05:31:29 [backends.py:1167] [backbone] Dynamo bytecode transform time: 8.99 s
+(EngineCore pid=3718) INFO 12-08 05:31:36 [backends.py:421] [backbone] Compiling a graph for compile range (1, 8192) takes 6.47 s
+(EngineCore pid=3718) INFO 12-08 05:31:41 [backends.py:952] collected artifacts: 37 entries, 3 artifacts, 3959985 bytes total
+(EngineCore pid=3718) INFO 12-08 05:31:42 [decorators.py:752] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/ad2056d84713ac20c171f0544e59f09ad210ed556eb27db937329af6cc366398/rank_0_0/model
+(EngineCore pid=3718) INFO 12-08 05:31:42 [monitor.py:62] [backbone] torch.compile took 21.27 s in total
+(EngineCore pid=3718) INFO 12-08 05:31:42 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.02 s
+(EngineCore pid=3718) INFO 12-08 05:31:42 [monitor.py:40] [draft_model] Starting torch.compile
+(EngineCore pid=3718) INFO 12-08 05:31:47 [backends.py:1110] [draft_model] Using cache directory: /root/.cache/vllm/torch_compile_cache/c479a542c0/rank_0_0/draft_model for vLLM's torch.compile
+(EngineCore pid=3718) INFO 12-08 05:31:47 [backends.py:1167] [draft_model] Dynamo bytecode transform time: 5.95 s
+(EngineCore pid=3718) INFO 12-08 05:31:53 [backends.py:421] [draft_model] Compiling a graph for compile range (1, 8192) takes 5.43 s
+(EngineCore pid=3718) INFO 12-08 05:31:56 [backends.py:952] collected artifacts: 25 entries, 3 artifacts, 4199863 bytes total
+(EngineCore pid=3718) INFO 12-08 05:31:56 [decorators.py:752] [draft_model] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/9f199567ba1f3b28a6f4d95724f4ded17a687ca8787def56aed8eeedf423f48d/rank_0_0/model
+(EngineCore pid=3718) INFO 12-08 05:31:56 [monitor.py:62] [draft_model] torch.compile took 14.92 s in total
+(EngineCore pid=3718) INFO 12-08 05:31:56 [monitor.py:91] [draft_model] Initial profiling/warmup run took 0.01 s
+(EngineCore pid=3718) INFO 12-08 05:32:00 [gpu_worker.py:795] Available KV cache memory: 27.31 GiB
+(EngineCore pid=3718) INFO 12-08 05:32:00 [kernel_warmup.py:294] JIT kernel warmup starting.
+JIT kernel warmup (40 compile keys):   0%|          | 0/4 [00:00<?, ?kernel/s]JIT kernel warmup (40 compile keys): 100%|██████████| 4/4 [00:14<00:00,  3.75s/kernel, _DecoratedTritonJitKernel (8 keys)]
+(EngineCore pid=3718) INFO 12-08 05:32:15 [kernel_warmup.py:304] JIT kernel warmup finished in 15.10s.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/17 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 2/17 [00:00<00:00, 16.41it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 4/17 [00:00<00:00, 16.65it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 6/17 [00:00<00:00, 17.21it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 8/17 [00:00<00:00, 17.26it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 10/17 [00:00<00:00, 17.08it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 12/17 [00:00<00:00, 17.05it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 14/17 [00:00<00:00, 16.35it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 16/17 [00:00<00:00, 15.95it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 17/17 [00:01<00:00, 16.46it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/7 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  43%|████▎     | 3/7 [00:00<00:00, 22.93it/s]Capturing CUDA graphs (FULL):  86%|████████▌ | 6/7 [00:00<00:00, 22.69it/s]Capturing CUDA graphs (FULL): 100%|██████████| 7/7 [00:00<00:00, 22.58it/s]
+(EngineCore pid=3718) INFO 12-08 05:32:24 [speculator.py:119] Capturing autoregressive speculator...
+Capturing prefill CUDA graphs (PIECEWISE):   0%|          | 0/17 [00:00<?, ?it/s]Capturing prefill CUDA graphs (PIECEWISE):  18%|█▊        | 3/17 [00:00<00:00, 20.30it/s]Capturing prefill CUDA graphs (PIECEWISE):  35%|███▌      | 6/17 [00:00<00:00, 20.45it/s]Capturing prefill CUDA graphs (PIECEWISE):  53%|█████▎    | 9/17 [00:00<00:00, 20.50it/s]Capturing prefill CUDA graphs (PIECEWISE):  71%|███████   | 12/17 [00:00<00:00, 20.27it/s]Capturing prefill CUDA graphs (PIECEWISE):  88%|████████▊ | 15/17 [00:00<00:00, 19.00it/s]Capturing prefill CUDA graphs (PIECEWISE): 100%|██████████| 17/17 [00:00<00:00, 18.96it/s]Capturing prefill CUDA graphs (PIECEWISE): 100%|██████████| 17/17 [00:00<00:00, 19.50it/s]
+Capturing prefill CUDA graphs (FULL):   0%|          | 0/7 [00:00<?, ?it/s]Capturing prefill CUDA graphs (FULL):  57%|█████▋    | 4/7 [00:00<00:00, 32.90it/s]Capturing prefill CUDA graphs (FULL): 100%|██████████| 7/7 [00:00<00:00, 32.65it/s]
+Capturing decode CUDA graphs (FULL):   0%|          | 0/7 [00:00<?, ?it/s]Capturing decode CUDA graphs (FULL):  14%|█▍        | 1/7 [00:00<00:00,  7.29it/s]Capturing decode CUDA graphs (FULL):  29%|██▊       | 2/7 [00:00<00:00,  7.36it/s]Capturing decode CUDA graphs (FULL):  43%|████▎     | 3/7 [00:00<00:00,  7.39it/s]Capturing decode CUDA graphs (FULL):  57%|█████▋    | 4/7 [00:00<00:00,  7.37it/s]Capturing decode CUDA graphs (FULL):  71%|███████▏  | 5/7 [00:00<00:00,  7.33it/s]Capturing decode CUDA graphs (FULL):  86%|████████▌ | 6/7 [00:00<00:00,  7.10it/s]Capturing decode CUDA graphs (FULL): 100%|██████████| 7/7 [00:00<00:00,  7.30it/s]Capturing decode CUDA graphs (FULL): 100%|██████████| 7/7 [00:00<00:00,  7.29it/s]
+(EngineCore pid=3718) INFO 12-08 05:32:27 [model_runner.py:1216] Graph capturing finished in 5 secs, took 0.42 GiB
+(EngineCore pid=3718) INFO 12-08 05:32:27 [gpu_worker.py:1175] Free memory on device (38.97/39.49 GiB) on startup. Desired GPU memory utilization is (0.88, 34.75 GiB). Actual usage is 6.8 GiB for consumed memory (weights + non-torch), 0.64 GiB for peak activation, and 0.42 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=28715644765` (26.74 GiB) to fit into requested memory, or `--kv-cache-memory=33238181888` (30.96 GiB) to fully utilize gpu memory. Current kv cache memory in use is 27.31 GiB.
+(EngineCore pid=3718) INFO 12-08 05:32:27 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=3718) WARNING 12-08 05:32:28 [extensible_kv_cache.py:662] gpu_memory_utilization=0.88 caps this instance at 34.75 GiB, keeping 3.21 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.
+(EngineCore pid=3718) INFO 12-08 05:32:28 [extensible_kv_cache.py:693] Memory after warmup: 31.59 GiB free, 0.12 GiB committed to the KV cache, 0.81 GiB kept for transient activations (0.64 GiB allocated at peak, 0.81 GiB of torch reservation growth); 9088 KV cache blocks (26.62 GiB) fit within the requested 34.75 GiB. Torch may reserve up to 11.55 GiB.
+(EngineCore pid=3718) INFO 12-08 05:32:28 [kv_cache_utils.py:1168] GPU KV cache size: 581,632 tokens, Maximum concurrency for 9,216 tokens per request: 63.11x
+(EngineCore pid=3718) INFO 12-08 05:32:28 [extensible_kv_cache.py:536] Extended KV cache to 9088 blocks (26.62 GiB).
+(EngineCore pid=3718) INFO 12-08 05:32:28 [core.py:451] init engine (profile, create kv cache, warmup model) took 69.80 s (compilation: 36.19 s)
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 870.57it/s]
+Parse safetensors files:   0%|          | 0/2 [00:00<?, ?it/s]Parse safetensors files:  50%|█████     | 1/2 [00:00<00:00,  4.89it/s]Parse safetensors files: 100%|██████████| 2/2 [00:00<00:00,  7.10it/s]
+(EngineCore pid=3718) INFO 12-08 05:32:29 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=3567) INFO 12-08 05:32:29 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(MainProcess pid=3567) WARNING 12-08 05:32:29 [input_processor.py:396] Passing raw prompts to InputProcessor is deprecated and will be removed in the future. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+(EngineCore pid=3718) WARNING 12-08 05:32:30 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _prepare_prefill_inputs_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+[measure] em16a100-a100-20261208T052032-M2-spec-0: 1/124
+[measure] em16a100-a100-20261208T052032-M2-spec-10: 11/124
+[measure] em16a100-a100-20261208T052032-M2-spec-20: 21/124
+[measure] em16a100-a100-20261208T052032-M2-spec-30: 31/124
+[measure] em16a100-a100-20261208T052032-M2-spec-40: 41/124
+[measure] em16a100-a100-20261208T052032-M2-spec-50: 51/124
+[measure] em16a100-a100-20261208T052032-M2-spec-60: 61/124
+[measure] em16a100-a100-20261208T052032-M2-spec-70: 71/124
+(MainProcess pid=3567) INFO 12-08 05:32:39 [loggers.py:335] Engine 000: Avg prompt throughput: 926.7 tokens/s, Avg generation throughput: 94.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+(MainProcess pid=3567) INFO 12-08 05:32:39 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.88, Accepted throughput: 58.57 tokens/s, Drafted throughput: 155.46 tokens/s, Accepted: 648 tokens, Drafted: 1720 tokens, Per-position acceptance rate: 0.651, 0.456, 0.349, 0.253, 0.174, Avg Draft acceptance rate: 37.7%
+[measure] em16a100-a100-20261208T052032-M2-spec-80: 81/124
+[measure] em16a100-a100-20261208T052032-M2-spec-90: 91/124
+(EngineCore pid=3718) WARNING 12-08 05:32:43 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=3718) WARNING 12-08 05:32:43 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _resample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+[measure] em16a100-a100-20261208T052032-M2-spec-100: 101/124
+[measure] em16a100-a100-20261208T052032-M2-spec-110: 111/124
+(MainProcess pid=3567) INFO 12-08 05:32:49 [loggers.py:335] Engine 000: Avg prompt throughput: 609.5 tokens/s, Avg generation throughput: 111.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+(MainProcess pid=3567) INFO 12-08 05:32:49 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.47, Accepted throughput: 65.16 tokens/s, Drafted throughput: 221.35 tokens/s, Accepted: 652 tokens, Drafted: 2215 tokens, Per-position acceptance rate: 0.567, 0.352, 0.260, 0.167, 0.126, Avg Draft acceptance rate: 29.4%
+[measure] em16a100-a100-20261208T052032-M2-spec-120: 121/124
+(MainProcess pid=3567) INFO 12-08 05:32:53 [core_client.py:822] [shutdown] MPClient: start timeout=default
+(MainProcess pid=3567) INFO 12-08 05:32:53 [core_client.py:824] [shutdown] MPClient: stopping engine manager
+(MainProcess pid=3567) INFO 12-08 05:32:53 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=3718) INFO 12-08 05:32:53 [core.py:1698] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=3718) INFO 12-08 05:32:53 [core.py:1889] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=3718) INFO 12-08 05:32:53 [core.py:1920] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3718) INFO 12-08 05:32:53 [core.py:1746] [shutdown] EngineCore: exiting busy loop
+(MainProcess pid=3567) INFO 12-08 05:32:58 [core_client.py:826] [shutdown] MPClient: engine manager stopped
+(MainProcess pid=3567) INFO 12-08 05:32:58 [core_client.py:827] [shutdown] MPClient: cleaning up background resources
+(MainProcess pid=3567) INFO 12-08 05:32:58 [core_client.py:829] [shutdown] MPClient: complete
+W1208 05:33:03.182000 4562 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 05:33:03.183000 4562 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 05:33:03.183000 4562 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+(MainProcess pid=4562) INFO 12-08 05:33:14 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 9216, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.88, 'max_num_seqs': 8, 'async_scheduling': False, 'model': 'Qwen/Qwen2.5-3B-Instruct'}
+(MainProcess pid=4562) INFO 12-08 05:33:15 [model.py:761] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=4562) INFO 12-08 05:33:15 [model.py:2214] Using max model len 9216
+(MainProcess pid=4562) INFO 12-08 05:33:15 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Parse safetensors files:   0%|          | 0/2 [00:00<?, ?it/s]Parse safetensors files:  50%|█████     | 1/2 [00:00<00:00,  4.50it/s]Parse safetensors files: 100%|██████████| 2/2 [00:00<00:00,  2.29it/s]Parse safetensors files: 100%|██████████| 2/2 [00:00<00:00,  2.47it/s]
+(MainProcess pid=4562) INFO 12-08 05:33:16 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1676.98it/s]
+(MainProcess pid=4562) WARNING 12-08 05:33:19 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+(MainProcess pid=4562) INFO 12-08 05:33:19 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+W1208 05:33:21.927000 4702 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 05:33:21.927000 4702 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 05:33:21.928000 4702 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+(EngineCore pid=4702) INFO 12-08 05:33:31 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='Qwen/Qwen2.5-3B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-3B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=9216, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen2.5-3B-Instruct, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16], 'max_prefill_cudagraph_capture_tokens': 16, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8], 'max_decode_cudagraph_capture_requests': 8, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 16, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+(EngineCore pid=4702) INFO 12-08 05:33:33 [parallel_state.py:1935] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_e64843b8a60142c0b883c8cec168b1c0 backend=nccl
+(EngineCore pid=4702) INFO 12-08 05:33:33 [parallel_state.py:2394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=4702) INFO 12-08 05:33:34 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=4702) INFO 12-08 05:33:34 [model_runner.py:412] Loading model from scratch...
+(EngineCore pid=4702) INFO 12-08 05:33:35 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=4702) INFO 12-08 05:33:35 [flash_attn.py:1131] Using FlashAttention version 2
+(EngineCore pid=4702) INFO 12-08 05:33:35 [base_loader.py:95] Initializing model took 1.257468 seconds
+(EngineCore pid=4702) INFO 12-08 05:33:36 [weight_utils.py:1154] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 5.75 GiB. Available RAM: 79.03 GiB.
+(EngineCore pid=4702) INFO 12-08 05:33:36 [weight_utils.py:1177] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:01<00:01,  1.07s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.08it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.05it/s]
+
+(EngineCore pid=4702) INFO 12-08 05:33:38 [default_loader.py:543] Loading weights took 2.03 seconds
+(EngineCore pid=4702) INFO 12-08 05:33:39 [model_runner.py:441] Model loading took 5.79 GiB memory and 5.654945 seconds
+(EngineCore pid=4702) INFO 12-08 05:33:39 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=4702) INFO 12-08 05:33:39 [torch_utils.py:301] Reducing Torch threads from 6 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=4702) INFO 12-08 05:33:39 [utils.py:419] Using LBNHC KV cache layout.
+(EngineCore pid=4702) INFO 12-08 05:33:42 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=4702) INFO 12-08 05:33:51 [backends.py:1110] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/91f2165e8a/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=4702) INFO 12-08 05:33:51 [backends.py:1167] [backbone] Dynamo bytecode transform time: 9.22 s
+(EngineCore pid=4702) INFO 12-08 05:33:58 [backends.py:421] [backbone] Compiling a graph for compile range (1, 8192) takes 6.56 s
+(EngineCore pid=4702) INFO 12-08 05:34:03 [backends.py:952] collected artifacts: 37 entries, 3 artifacts, 3959664 bytes total
+(EngineCore pid=4702) INFO 12-08 05:34:03 [decorators.py:752] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/fca07d7acbb0fe83e3694eb823a0315685c86c5c69a66198715b8023199fcae8/rank_0_0/model
+(EngineCore pid=4702) INFO 12-08 05:34:03 [monitor.py:62] [backbone] torch.compile took 21.62 s in total
+(EngineCore pid=4702) INFO 12-08 05:34:03 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.02 s
+(EngineCore pid=4702) INFO 12-08 05:34:07 [gpu_worker.py:795] Available KV cache memory: 28.22 GiB
+(EngineCore pid=4702) INFO 12-08 05:34:07 [kernel_warmup.py:294] JIT kernel warmup starting.
+(EngineCore pid=4702) INFO 12-08 05:34:07 [kernel_warmup.py:304] JIT kernel warmup finished in 0.00s.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/5 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):  40%|████      | 2/5 [00:00<00:00, 15.93it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 4/5 [00:00<00:00, 15.53it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 5/5 [00:00<00:00, 15.60it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/4 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  50%|█████     | 2/4 [00:00<00:00, 16.73it/s]Capturing CUDA graphs (FULL): 100%|██████████| 4/4 [00:00<00:00, 18.45it/s]Capturing CUDA graphs (FULL): 100%|██████████| 4/4 [00:00<00:00, 18.16it/s]
+(EngineCore pid=4702) INFO 12-08 05:34:11 [model_runner.py:1216] Graph capturing finished in 2 secs, took 0.07 GiB
+(EngineCore pid=4702) INFO 12-08 05:34:11 [gpu_worker.py:1175] Free memory on device (38.97/39.49 GiB) on startup. Desired GPU memory utilization is (0.88, 34.75 GiB). Actual usage is 5.89 GiB for consumed memory (weights + non-torch), 0.64 GiB for peak activation, and 0.07 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=30066210653` (28.0 GiB) to fit into requested memory, or `--kv-cache-memory=34588747776` (32.21 GiB) to fully utilize gpu memory. Current kv cache memory in use is 28.22 GiB.
+(EngineCore pid=4702) INFO 12-08 05:34:17 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=4702) WARNING 12-08 05:34:17 [extensible_kv_cache.py:662] gpu_memory_utilization=0.88 caps this instance at 34.75 GiB, keeping 3.21 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.
+(EngineCore pid=4702) INFO 12-08 05:34:17 [extensible_kv_cache.py:693] Memory after warmup: 32.93 GiB free, 0.07 GiB committed to the KV cache, 0.81 GiB kept for transient activations (0.64 GiB allocated at peak, 0.81 GiB of torch reservation growth); 12704 KV cache blocks (27.91 GiB) fit within the requested 34.75 GiB. Torch may reserve up to 10.5 GiB.
+(EngineCore pid=4702) INFO 12-08 05:34:17 [kv_cache_utils.py:1168] GPU KV cache size: 813,056 tokens, Maximum concurrency for 9,216 tokens per request: 88.22x
+(EngineCore pid=4702) INFO 12-08 05:34:17 [extensible_kv_cache.py:536] Extended KV cache to 12704 blocks (27.91 GiB).
+(EngineCore pid=4702) INFO 12-08 05:34:17 [core.py:451] init engine (profile, create kv cache, warmup model) took 37.74 s (compilation: 21.62 s)
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1641.54it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Parse safetensors files:   0%|          | 0/2 [00:00<?, ?it/s]Parse safetensors files:  50%|█████     | 1/2 [00:00<00:00,  5.20it/s]Parse safetensors files: 100%|██████████| 2/2 [00:00<00:00,  7.13it/s]Parse safetensors files: 100%|██████████| 2/2 [00:00<00:00,  6.74it/s]
+(EngineCore pid=4702) INFO 12-08 05:34:18 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=4562) INFO 12-08 05:34:19 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(MainProcess pid=4562) WARNING 12-08 05:34:19 [input_processor.py:396] Passing raw prompts to InputProcessor is deprecated and will be removed in the future. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+[measure] em16a100-a100-20261208T052032-M2-ar-0: 1/124
+[measure] em16a100-a100-20261208T052032-M2-ar-10: 11/124
+[measure] em16a100-a100-20261208T052032-M2-ar-20: 21/124
+[measure] em16a100-a100-20261208T052032-M2-ar-30: 31/124
+[measure] em16a100-a100-20261208T052032-M2-ar-40: 41/124
+[measure] em16a100-a100-20261208T052032-M2-ar-50: 51/124
+[measure] em16a100-a100-20261208T052032-M2-ar-60: 61/124
+[measure] em16a100-a100-20261208T052032-M2-ar-70: 71/124
+(MainProcess pid=4562) INFO 12-08 05:34:29 [loggers.py:335] Engine 000: Avg prompt throughput: 943.8 tokens/s, Avg generation throughput: 85.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+[measure] em16a100-a100-20261208T052032-M2-ar-80: 81/124
+[measure] em16a100-a100-20261208T052032-M2-ar-90: 91/124
+[measure] em16a100-a100-20261208T052032-M2-ar-100: 101/124
+[measure] em16a100-a100-20261208T052032-M2-ar-110: 111/124
+(MainProcess pid=4562) INFO 12-08 05:34:39 [loggers.py:335] Engine 000: Avg prompt throughput: 597.3 tokens/s, Avg generation throughput: 106.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%
+[measure] em16a100-a100-20261208T052032-M2-ar-120: 121/124
+(MainProcess pid=4562) INFO 12-08 05:34:45 [core_client.py:822] [shutdown] MPClient: start timeout=default
+(MainProcess pid=4562) INFO 12-08 05:34:45 [core_client.py:824] [shutdown] MPClient: stopping engine manager
+(MainProcess pid=4562) INFO 12-08 05:34:45 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=4702) INFO 12-08 05:34:45 [core.py:1698] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=4702) INFO 12-08 05:34:45 [core.py:1889] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=4702) INFO 12-08 05:34:45 [core.py:1920] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=4702) INFO 12-08 05:34:45 [core.py:1746] [shutdown] EngineCore: exiting busy loop
+(MainProcess pid=4562) INFO 12-08 05:34:49 [core_client.py:826] [shutdown] MPClient: engine manager stopped
+(MainProcess pid=4562) INFO 12-08 05:34:49 [core_client.py:827] [shutdown] MPClient: cleaning up background resources
+(MainProcess pid=4562) INFO 12-08 05:34:49 [core_client.py:829] [shutdown] MPClient: complete

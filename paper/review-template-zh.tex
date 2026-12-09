@@ -1,0 +1,51 @@
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs,tabularx,amsmath,amssymb,xcolor,url}
+\usepackage[hyphens]{xurl}
+\usepackage{hyperref}
+\usepackage{mlsys2025}
+% Public research draft, not submitted, in review, or accepted at the venue.
+\makeatletter\renewcommand{\Notice@String}{研究手稿（中文审阅版），未投稿。}\makeatother
+% Suppress the review line-number ruler: this is a public draft, not a submission.
+\makeatletter\gdef\isaccepted{1}\makeatother
+\usepackage[htt]{hyphenat}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=0.88]
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}[
+  BoldFont={Songti SC Bold},
+  ItalicFont={Songti SC Light}
+]
+\setCJKsansfont{Hiragino Sans GB}[
+  BoldFont={Hiragino Sans GB W6}
+]
+\setCJKmonofont{Hiragino Sans GB}
+\xeCJKsetup{
+  CJKecglue={\hskip 0.16em plus 0.08em minus 0.04em},
+  PunctStyle=quanjiao
+}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\mlsystitlerunning{投机解码何时真正划算？（中文审阅版）}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\begin{document}
+\twocolumn[
+\mlsystitle{$title$}
+\begin{mlsysauthorlist}\mlsysauthor{匿名作者（Anonymous Authors）}{anon}\end{mlsysauthorlist}
+\mlsysaffiliation{anon}{匿名机构（Anonymous Institution）}
+\vskip 0.15in
+$if(abstract)$\begin{abstract}$abstract$\end{abstract}$endif$
+]
+\printAffiliationsAndNotice{}
+$body$
+\end{document}

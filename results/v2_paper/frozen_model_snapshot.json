@@ -1,0 +1,154 @@
+{
+  "schema": "frozen-model-snapshot/v1",
+  "description": "The model as shipped before the Issue #18 KV-context fix. Copied from the committed results/v2_paper/stage1_l4_calibration.json at the start of the fix, so the 'original vs revised' table has a fixed baseline that does not depend on git history.",
+  "source_commit": "f957c89",
+  "source_path": "results/v2_paper/stage1_l4_calibration.json",
+  "parameters": {
+    "tau_step_base_ms": 0.7135693319979308,
+    "tau_step_per_seq_ms": 0.2013709018305407,
+    "tau_round_per_seq_ms": 0.722089712251402,
+    "prefill_rate_ar_tok_s": 17273.44365946149,
+    "prefill_rate_spec_tok_s": 14016.21701867889,
+    "survival_curve": [
+      0.7987804878048781,
+      0.698170731707317,
+      0.6036585365853658
+    ],
+    "survival_hazard": [
+      0.7987804878048781,
+      0.8740458015267174,
+      0.8646288209606987
+    ],
+    "survival_tail_ratio": 0.8693245601268231,
+    "measured_mean_yield": 3.100609756097561,
+    "mean_yield": {
+      "1": 1.798780487804878,
+      "2": 2.4969512195121952,
+      "3": 3.100609756097561,
+      "5": 4.081584910644422,
+      "8": 5.122642450064736
+    },
+    "mu_by_batch_kind": {
+      "identical": 3.657142857142857,
+      "diverse": 3.173574034952948
+    },
+    "fit_mape": {
+      "ar_step": 0.00828403436763443,
+      "spec_round": 0.015868252703512806,
+      "prefill": 0.054771117916551516
+    }
+  },
+  "per_axis_metrics": {
+    "gamma_m1": {
+      "n": 4,
+      "mape_e2e": 0.0752934450778299,
+      "mape_decode": 0.054047872374816446,
+      "r2_e2e": -1.2381043064198196,
+      "direction_error_rate": 0.0,
+      "sign_error_count": 0
+    },
+    "batch_m1": {
+      "n": 8,
+      "mape_e2e": 0.037229782293571795,
+      "mape_decode": 0.05569405697296518,
+      "r2_e2e": 0.9733068575866558,
+      "direction_error_rate": 0.0,
+      "sign_error_count": 0
+    },
+    "m2_zero_shot": {
+      "n": 4,
+      "mape_e2e": 0.04415011240356684,
+      "mape_decode": 0.03233220599231848,
+      "r2_e2e": 0.7373208144802993,
+      "direction_error_rate": 0.0,
+      "sign_error_count": 0
+    },
+    "pooled": {
+      "n": 16,
+      "mape_e2e": 0.048475780517135074,
+      "mape_decode": 0.04944204807826631,
+      "r2_e2e": 0.9476233062976324,
+      "direction_error_rate": 0.0,
+      "sign_error_count": 0
+    }
+  },
+  "b_crit_compared": {
+    "measured": {
+      "identical": 35.02476609551113,
+      "diverse": 23.04435025061179
+    },
+    "predicted": {
+      "identical": 41.443715355197654,
+      "diverse": 28.17463229457152
+    },
+    "relative_errors": {
+      "identical": 0.18326886872512738,
+      "diverse": 0.22262645673090864
+    }
+  },
+  "kv_convention": "t + B*k  (per-request mean treated as a per-sequence length)",
+  "note": "This file is read-only input to revised_model_refit(); nothing regenerates it.  Frozen predictions in the calibration report are never rewritten by the fix.",
+  "nq_short_output": {
+    "qwen2.5-1.5b-instruct": {
+      "gamma": 3,
+      "prompt_tokens": 256.0,
+      "speedup_by_length": {
+        "2": 0.6305762853473528,
+        "3": 0.8380857056887838,
+        "4": 1.0352581553369051,
+        "5": 1.205257076998427,
+        "6": 1.1018379931339628,
+        "8": 1.2427966130549724,
+        "12": 1.3363038102612046,
+        "16": 1.3901701266070703,
+        "32": 1.48199373944237,
+        "64": 1.5330111912206479,
+        "128": 1.5597816442758363,
+        "256": 1.5733818703724294
+      },
+      "l_crit": 4,
+      "speedup_at_L5": 1.205257076998427,
+      "speedup_at_L8": 1.2427966130549724,
+      "crosses_1_0_at_short_output": true,
+      "validated_against_measurement": false
+    },
+    "qwen2.5-3b-instruct": {
+      "gamma": 5,
+      "prompt_tokens": 256.0,
+      "speedup_by_length": {
+        "2": 0.6234934778197267,
+        "3": 0.8973436197747164,
+        "4": 1.1479000631899405,
+        "5": 1.3587211660568546,
+        "6": 1.541019648915886,
+        "8": 1.5653894751406159,
+        "12": 1.815438535852305,
+        "16": 1.8875449210652824,
+        "32": 2.066262126259145,
+        "64": 2.161229450109941,
+        "128": 2.2112269470458017,
+        "256": 2.2365708177805494
+      },
+      "l_crit": 4,
+      "speedup_at_L5": 1.3587211660568546,
+      "speedup_at_L8": 1.5653894751406159,
+      "crosses_1_0_at_short_output": true,
+      "validated_against_measurement": false
+    },
+    "comparison": {
+      "m1_l_crit": 4,
+      "m2_l_crit": 4,
+      "m2_extends_win_to_shorter_outputs": true,
+      "short_output_gain_m2_vs_m1": 0.15346408905842757,
+      "nq_crossing_from_below_confirmed": false
+    },
+    "archive_direction_check": {
+      "source": "results/v2_paper/paper_archive_evidence.json",
+      "supported_by_archive_rows": true,
+      "note": "Stage 1 does contain eight natural NQ-Open development prompts per arm. Their measured mean output is short enough to test the direction of this probe, so the probe's >1.0x prediction is contradicted where the archive can test it: M1 gamma=3 measures 0.645x end-to-end [0.498, 0.832]; M2 gamma=5 measures 1.121x pooled but 0.877x [0.685, 0.987] once the one question whose output length differs between arms is excluded. A fixed-length sweep is still required to locate L_crit; the direction, not just the threshold, is at stake.",
+      "m1_gamma3_e2e_ratio": 0.645,
+      "m2_gamma5_e2e_ratio_length_matched": 0.877
+    },
+    "note": "Stage 1 includes eight natural NQ-Open development prompts per arm, not a measured fixed-output sweep at t=256. The model predicts both M1 and M2 already exceed 1.0x on vLLM CUDA Graph at L>=4, i.e. the hypothesis that M2 is the first to cross 1.0x cannot be confirmed here; an independent paired sweep is required. M2 is predicted to have a higher short-output speedup and an equal-or-earlier L_crit. These predictions should be read against archive_direction_check, where the archived NQ rows already show ratios below 1.0x at both calibrated gammas."
+  }
+}

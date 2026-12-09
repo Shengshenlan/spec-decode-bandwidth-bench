@@ -636,6 +636,95 @@ def _measure_single_gemm(
         del activations, weight
 
 
+#: The four decoder *block* GEMMs.  ``lm_head`` is deliberately excluded: the
+#: calibrated cost model times it from its own measured wall clock, so applying a
+#: curve that already contains ``lm_head`` seconds to *every* block would charge
+#: the head once per layer.
+BLOCK_OPERATORS: tuple[str, ...] = ("qkv_proj", "o_proj", "gate_up_proj", "down_proj")
+
+
+def block_only_f_eff(entry: dict[str, Any]) -> dict[str, Any]:
+    """``F_eff`` recomputed from the raw per-operator timings, blocks only.
+
+    ``entry["F_eff_tflops"]["M"]`` is ``sum(flops) / sum(seconds)`` over the four
+    block GEMMs *and* ``lm_head`` in one serial pass, which is exactly what
+    :func:`linear_shapes` measures.  On the L4 at ``M = 1`` that aggregate is
+    ~0.249 TFLOPS while the four blocks alone sustain ~0.315 TFLOPS, because the
+    vocab projection is one long skinny GEMM that dominates the timing.
+
+    Both numbers are legitimate but not interchangeable, so this recomputes the
+    block-only value (and the head's share of the aggregate time) from
+    ``per_shape`` for every model and every measured ``M``, and reports the
+    ratio.  Nothing is guessed from ``F_eff_tflops`` itself.
+    """
+    out: dict[str, Any] = {}
+    for name, model in entry.get("models", {}).items():
+        blocks: dict[str, Any] = {}
+        for m_key, per_op in (model.get("per_shape") or {}).items():
+            block_flops = 0.0
+            block_seconds = 0.0
+            head_seconds = 0.0
+            head_flops = 0.0
+            complete = True
+            for label in BLOCK_OPERATORS:
+                op = per_op.get(label) or {}
+                if op.get("seconds") is None:
+                    complete = False
+                    continue
+                block_flops += float(op.get("flops") or 0.0)
+                block_seconds += float(op["seconds"])
+            head = per_op.get("lm_head") or {}
+            if head.get("seconds") is not None:
+                head_seconds = float(head["seconds"])
+                head_flops = float(head.get("flops") or 0.0)
+            else:
+                complete = False
+            aggregate = model.get("F_eff_tflops", {}).get(m_key)
+            if not complete or block_seconds <= 0.0:
+                blocks[m_key] = {
+                    "block_seconds": block_seconds or None,
+                    "measured": False,
+                    "reason": "one or more operators skipped (flop_budget/error)",
+                    "aggregate_F_eff_tflops": aggregate,
+                }
+                continue
+            total_seconds = block_seconds + head_seconds
+            blocks[m_key] = {
+                "measured": True,
+                "block_seconds": block_seconds,
+                "lm_head_seconds": head_seconds,
+                "lm_head_share_of_aggregate_time": (
+                    head_seconds / total_seconds if total_seconds else None),
+                "block_F_eff_tflops": _round(block_flops / block_seconds / 1e12),
+                "aggregate_F_eff_tflops": aggregate,
+                "block_over_aggregate": (
+                    _round(block_seconds / total_seconds, 4)
+                    if total_seconds else None),
+                "block_over_head": (
+                    _round(block_seconds / head_seconds, 3) if head_seconds else None),
+            }
+        out[name] = blocks
+    return {
+        "definition": {
+            "aggregate_F_eff_tflops": (
+                "sum(qkv,o,gate_up,down,lm_head) FLOPs / sum(seconds): the "
+                "profiled quantity, i.e. one full block pass + one lm_head"),
+            "block_F_eff_tflops": (
+                "sum(qkv,o,gate_up,down) FLOPs / sum(seconds): the efficiency the "
+                "calibrated cost model applies to every transformer block"),
+        },
+        "applied_by_cost_model": (
+            "block_F_eff is the correct denominator for T_linear when lm_head is "
+            "timed separately; aggregate_F_eff is what validate_payload checks"),
+        "note": (
+            "The two differ because lm_head is a single tall-skinny GEMM whose "
+            "serial seconds dominate the aggregate at small M; using the aggregate "
+            "for the blocks would make the whole depth, not just the head, pay the "
+            "head's inefficiency."),
+        "models": out,
+    }
+
+
 def add_efficiency(
     gemm: dict[str, Any], env: dict[str, Any]
 ) -> dict[str, Any]:
@@ -646,6 +735,9 @@ def add_efficiency(
             key: (_round(value / peak, 4) if value is not None and peak else None)
             for key, value in entry["F_eff_tflops"].items()
         }
+    # Recomputed once, from the raw per-operator timings that this call just
+    # populated, so the reported block-only efficiency cannot drift from them.
+    gemm["block_only_f_eff"] = block_only_f_eff(gemm)
     return gemm
 
 

@@ -36,6 +36,71 @@ saturation load, Poisson and bursty arrivals)::
         --out results/v2_paper/serving_replay_smoke.json
 
 The command writes a deterministic summary JSON and prints one row per policy.
+
+What the replay models, and what it does not (Issue #17)
+-------------------------------------------------------
+These three assumptions bound every number the replay reports.  They are also
+serialised into the summary JSON under ``modeling`` so a reader of the committed
+artifact can see them without opening this file.
+
+1. **AR TTFT is shared across policies, so it cancels out of latency deltas.**
+   ``run_replay`` charges ``max(prefill_s of the newly admitted requests)`` once
+   per admission batch, from the *same* ``ReplayRequest.prefill_s`` derived from
+   the measured per-question AR TTFT.  No policy may prefetch, warm, or extend
+   prefill, and no speculative prefill is modelled.  Consequences: (a) TTFT is
+   identical across policies that admit the same batch at the same instant, so
+   TTFT P95 differences between policies are pure scheduling/queueing effects,
+   not drafting effects; (b) the same-trace E2E delta is effectively a decode
+   delta, because the prefill term appears in both arms with the same value.
+   Any claim of the form "speculation improved TTFT" is out of scope for this
+   model.  The measured per-question TTFT outliers in the Stage 1 archive
+   (two NQ-Open rows at 150--180 ms) are carried through unchanged.
+
+2. **Draft-KV build cost on delayed activation is not charged, but is priced
+   and reported.**  The model has no explicit "draft prefill" event.  Instead,
+   the cost of extending the *target* KV with the accepted speculative tokens is
+   already inside ``round_scale_for(gamma)`` (the measured gamma-round cost
+   divided by the measured AR step cost), and a delayed activation adds one
+   extra warm-up-to-spec transition round whose cost is a full speculative
+   round at the newly chosen gamma.  What is *not* modelled: the one-off cost of
+   creating the drafter's own KV cache for the warm-up segment it missed when
+   speculation first turns on inside a request.  That term is priced by
+   :func:`draft_kv_build_cost_seconds` -- ``warmup_tokens + 1`` positions at the
+   request's measured per-token draft ratio ``(round_scale[gamma] - 1) /
+   gamma``--and reported as ``draft_kv_debt_ms``, summed over requests that
+   actually activate speculation.  It is reported, not subtracted, so the
+   committed numbers stay comparable with ``serving-replay/v1``.  A policy that
+   activates speculation on more requests therefore carries a *larger*
+   unmodelled debt than one that activates rarely -- which is the safe direction
+   for the gate.  Only the warm-up segment is priced; the prompt-side draft KV
+   is a fixed setup cost every policy pays once and is deliberately excluded.
+
+3. **``OracleController`` maximises per-round expected yield per unit round
+   cost; it is not a proven global end-to-end goodput upper bound.**  Each round
+   it picks ``argmax_gamma mu_hat(gamma, remaining) / cost(gamma)`` using the
+   hidden output length and the true acceptance curve.  That is a myopic
+   greedy rule over a per-round ratio: no argument in this repository shows it
+   dominates every other policy's end-to-end goodput, and on the committed
+   trajectories the oracle in fact ties static gamma=3 on goodput while losing
+   on E2E P95.  Its reported goodput should be read as "a hindsight-informed
+   point", not as a ceiling, and the word "upper bound" in older text is
+   withdrawn pending a per-round-to-global optimality argument that this code
+   does not provide.
+
+Counterfactual definitions (Issue #17)
+-------------------------------------
+Two deltas are reported and they answer different questions:
+
+* ``counterfactual.same_trace`` -- ``e2e_ms(policy) - e2e_ms(Always-AR replay of
+  the same trace)``, joined on ``request_id``.  Arrivals, batch cap, batch
+  scaling curve and sampler seed are shared, so queueing is common-mode and the
+  sign is a real verdict.  ``net_loss = losses - wins`` here is the number the
+  paper's "lost minus won" sentence must cite.
+* ``counterfactual.service_time`` -- ``e2e_ms(policy) - ar_only_ms``, where
+  ``ar_only_ms`` is the *isolated* one-request AR service time.  On a loaded
+  trace this is positive for every policy, including Always-AR, because it
+  measures contention as well as drafting.  It is reported for continuity with
+  the v1 ``net_spec_loss_requests`` key, which keeps its exact old definition.
 """
 
 from __future__ import annotations
@@ -59,6 +124,10 @@ except Exception:  # pragma: no cover - only hit when run out of tree
 
 
 SCHEMA = "serving-replay/v1"
+#: Metric schema of the ``counterfactual`` block added by Issue #17.  The outer
+#: ``SCHEMA`` stays ``serving-replay/v1`` because every v1 key is preserved
+#: unchanged; only additive keys are introduced.
+COUNTERFACTUAL_SCHEMA = "serving-replay-counterfactual/v1"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_STAGE1_RESULTS = REPO_ROOT / "results" / "v2_paper" / "stage1_l4_results.json"
 
@@ -677,10 +746,22 @@ class _MiniLookupTable:
 
 
 class OracleController(Controller):
-    """Upper bound that *does* read future output length and true acceptance.
+    """Hindsight-informed controller that *does* read future length + acceptance.
 
-    It is explicitly marked ``uses_oracle = True`` and never compared as a
-    deployable policy; the report labels it as an upper bound only.
+    What it optimises: each round it picks the gamma that maximises
+
+        E[accepted+1 | hidden output length, true acceptance curve]
+        -----------------------------------------------------------
+                          modelled round cost(gamma)
+
+    i.e. a *per-round expected yield per unit round cost* ratio.  That is a
+    myopic greedy rule over a single round; nothing here shows it maximises
+    global end-to-end goodput.  It is therefore reported as a
+    hindsight-informed reference point (**not** a proven upper bound), is
+    marked ``uses_oracle = True``, and is never compared as a deployable
+    policy.  On the committed trajectories it ties static gamma=3 on goodput
+    while losing on E2E P95, which is direct evidence against reading it as a
+    ceiling.
     """
 
     name = "oracle"
@@ -845,6 +926,104 @@ class MeasuredWorkload:
     def lcrit_hint(self) -> float:
         short = [r.output_length for r in self.requests if r.output_length <= 16]
         return percentile(short, 0.9) if short else 6.5
+
+
+def draft_kv_build_cost_seconds(
+    request: ReplayRequest,
+    gamma: int,
+    warmup_tokens: int,
+) -> float:
+    """Estimate the unmodelled draft-KV build cost of a delayed activation.
+
+    When speculation first turns on inside an already-running request, a real
+    drafter must create its own KV cache for the tokens it did not see while the
+    gate was in its AR warm-up.  The discrete-event model charges *nothing* for
+    that one-off step (see the module docstring, assumption 2); this helper
+    prices it in the same Roofline units the gate uses so the summary can report
+    the debt explicitly.
+
+    Cost model: the drafter must prefill ``warmup_tokens + 1`` positions (the
+    warm-up segment it missed, plus the just-generated token the draft head
+    reads from) at its measured per-token draft ratio ``(scale_gamma - 1) /
+    gamma`` times one AR step.
+
+    Two deliberate restrictions keep the estimate physical:
+
+    * only the *warm-up segment* is charged, never the whole prompt -- the
+      prompt-side draft KV is a fixed setup cost that any policy, static or
+      gated, pays once, so charging it here would fabricate seconds of debt for
+      every policy;
+    * the result is *reported only*.  No caller subtracts it from any E2E,
+      goodput or P95 number, so the committed ``serving-replay/v1`` values stay
+      byte-comparable.  The omission favours policies that activate speculation
+      more often, i.e. it is conservative against the delayed gate.
+
+    Returns seconds.
+    """
+
+    gamma = int(gamma)
+    if gamma <= 0 or int(warmup_tokens) < 0:
+        return 0.0
+    scale = request.round_scale_for(gamma)
+    per_token_ratio = max(0.0, (float(scale) - 1.0) / float(gamma))
+    positions = int(warmup_tokens) + 1
+    return max(0.0, per_token_ratio * positions * float(request.ar_step_s))
+
+
+#: Static description of what the replay does and does not model.  Serialised
+#: verbatim into every summary JSON under ``modeling`` (Issue #17).
+MODELING_NOTES: Dict[str, Any] = {
+    "ar_ttft_shared_across_policies": {
+        "statement": (
+            "Every policy is charged the same measured per-question AR prefill "
+            "(max over the admission batch). No policy may prefetch, warm, or "
+            "extend prefill, and speculative prefill is not modelled."
+        ),
+        "implication": (
+            "TTFT and the prefill term of E2E are common-mode across policies, "
+            "so same-trace E2E deltas are decode deltas and no policy can claim "
+            "a TTFT win from speculation in this model."
+        ),
+    },
+    "draft_kv_build_cost": {
+        "statement": (
+            "The model has no explicit draft-prefill event. Speculative round "
+            "cost comes from the measured round_scale(gamma); the one-off cost "
+            "of building the drafter's KV for the prompt+warmup prefix on a "
+            "delayed activation is NOT charged."
+        ),
+        "reported_as": (
+            "draft_kv_debt_ms in each policy's summary: the drafter's KV build "
+            "over the missed warm-up segment (warmup_tokens + 1 positions at the "
+            "measured per-token draft ratio), summed over requests that actually "
+            "activate speculation, and REPORTED, not subtracted."
+        ),
+        "direction_of_bias": (
+            "The omission favours policies that activate speculation more "
+            "often, i.e. it is conservative against the delayed gate."
+        ),
+    },
+    "oracle_scope": {
+        "statement": (
+            "OracleController maximises per-round expected yield over round cost "
+            "using hidden output length and the true acceptance curve. It is a "
+            "myopic per-round greedy rule, not a proven global end-to-end "
+            "goodput upper bound."
+        ),
+        "implication": (
+            "Its goodput is a hindsight-informed reference point, not a ceiling. "
+            "No optimality proof exists in this repository, so the label "
+            "'upper bound' is withdrawn."
+        ),
+    },
+    "what_is_not_modelled": [
+        "speculative prefill / drafter warm start outside a request",
+        "draft KV cache eviction, KV pressure or swap",
+        "a one-off draft-KV build cost on delayed activation (priced separately)",
+        "continuous batching of newly arrived requests inside a running round",
+        "SLO attainment as a discriminating signal at this request count",
+    ],
+}
 
 
 def _find_run(runs: Sequence[Mapping[str, Any]], **criteria: Any) -> Optional[Mapping[str, Any]]:
@@ -1128,12 +1307,43 @@ class RequestOutcome:
     gammas: List[int]
     reasons: List[str]
     ar_only_ms: float
+    #: True when a request with ``output_length <= short_request_cutoff``
+    #: actually ran at least one speculative round.  This is a *trigger* flag,
+    #: not a loss flag: under the default ``k_warmup == short_request_cutoff ==
+    #: 8`` the gate can never speculate inside its short-request band, so this
+    #: flag is 0 by construction for the gate (see ``short_request_trigger``).
     wrong_spec: bool
+    #: ``e2e_ms - ar_only_ms`` for ``wrong_spec`` requests.  Kept for backward
+    #: compatibility with ``serving-replay/v1`` consumers; it compares against
+    #: the *isolated* single-request AR service time, so it mixes queueing delay
+    #: into the delta.  Do not read it as a speculation cost (Issue #17).
     wrong_spec_overhead_ms: float
 
     def as_dict(self) -> dict:
         payload = asdict(self)
         return payload
+
+    @property
+    def service_delta_ms(self) -> float:
+        """E2E minus the *isolated* one-request AR service time.
+
+        Negative means the request finished faster than it would have if it had
+        been served alone with pure AR.  Positive means it finished slower, and
+        the difference may come from speculation cost *or* from queueing behind
+        the other requests on the trace -- this value cannot tell them apart.
+        """
+
+        return float(self.e2e_ms) - float(self.ar_only_ms)
+
+    @property
+    def is_short(self) -> bool:
+        return int(self.output_length) <= int(_CONFIG_SHORT_CUTOFF[0])
+
+
+#: Set by ``run_replay`` so the ``RequestOutcome.is_short`` property can honour
+#: the ``ReplayConfig.short_request_cutoff`` that was in force without adding a
+#: redundant per-request field to the serialised payload.
+_CONFIG_SHORT_CUTOFF: List[int] = [DEFAULT_WARMUP_TOKENS]
 
 
 @dataclass
@@ -1321,6 +1531,12 @@ def _finish_outcome(
     e2e_ms = max(0.0, finish_ms - arrival_ms)
     ttft_ms = max(0.0, first_token_ms - arrival_ms)
     ar_only_ms = timing.ar_only_seconds(request) * 1000.0
+    _CONFIG_SHORT_CUTOFF[0] = int(config.short_request_cutoff)
+    # ``wrong_spec`` is the *trigger* count: a short request that actually
+    # speculated.  ``wrong_spec_overhead_ms`` stays the v1-minus-AR difference
+    # (clamped at 0) so old consumers keep their exact numbers; the honest
+    # counterfactual metrics live in ``summarize_outcomes``'s
+    # ``counterfactual`` block (Issue #17).
     wrong_spec = bool(
         int(request.output_length) <= int(config.short_request_cutoff)
         and item.spec_rounds > 0
@@ -1355,6 +1571,242 @@ def _finish_outcome(
 # Metrics and policy suite
 # ---------------------------------------------------------------------------
 
+#: Counterfactual delta definitions used by :func:`summarize_outcomes`.
+#:
+#: ``same_trace``   -- per-request ``e2e_ms(policy) - e2e_ms(Always-AR replay)``
+#:                     on the *identical* arrival trace.  Because the trace, the
+#:                     request ids, the batch-scaling curve and the acceptance
+#:                     sampler are all shared, this delta isolates "what the
+#:                     policy did to this request", queueing included.  This is
+#:                     the only delta that supports a win/loss verdict.
+#: ``service_time`` -- per-request ``e2e_ms(policy) - ar_only_ms`` where
+#:                     ``ar_only_ms`` is the *isolated* single-request AR service
+#:                     time (prefill + one AR step per output token, batch=1).
+#:                     It answers "was this request faster than an uncontended
+#:                     AR server?" and therefore folds waiting-behind-others into
+#:                     the number.  It is reported, but it is not a win/loss.
+DELTA_DEFINITIONS: Tuple[str, ...] = ("same_trace", "service_time")
+
+
+def _delta_block(deltas: Sequence[Tuple[str, float]]) -> dict:
+    """Win/loss/net-loss aggregate for one delta definition.
+
+    Sign convention: ``d = policy - counterfactual``, so ``d < 0`` is a win
+    (the policy finished the request earlier) and ``d > 0`` is a loss.
+    ``net_loss = losses - wins``, exactly the paper's "lost minus won" phrasing.
+    Ties (``|d| <= tol``) are counted separately and are in neither bucket.
+    """
+
+    tol = 1e-9
+    gains = [float(d) for _rid, d in deltas if float(d) < -tol]
+    losses = [float(d) for _rid, d in deltas if float(d) > tol]
+    ties = [float(d) for _rid, d in deltas if abs(float(d)) <= tol]
+    return {
+        "definition": None,
+        "requests": len(deltas),
+        "wins": len(gains),
+        "losses": len(losses),
+        "ties": len(ties),
+        "net_loss": len(losses) - len(gains),
+        "mean_ms": mean([float(d) for _rid, d in deltas]),
+        "total_ms": sum(float(d) for _rid, d in deltas),
+        "mean_gain_ms": mean([-value for value in gains]),
+        "total_gain_ms": sum(-value for value in gains),
+        "p95_gain_ms": percentile([-value for value in gains], 0.95),
+        "max_gain_ms": max([-value for value in gains], default=0.0),
+        "mean_loss_ms": mean(losses),
+        "total_loss_ms": sum(losses),
+        "p95_loss_ms": percentile(losses, 0.95),
+        "max_loss_ms": max(losses, default=0.0),
+    }
+
+
+def _short_trigger_block(
+    outcomes: Sequence[RequestOutcome],
+    config: ReplayConfig,
+    warmup_tokens: Optional[int],
+) -> dict:
+    """Count speculative short requests under two explicit definitions.
+
+    Definition A -- *output-length trigger* (what Table 12's "wrong spec"
+    column has always counted, kept byte-identical for backward compatibility):
+    a request whose realized output length is ``<= short_request_cutoff`` and
+    which ran at least one speculative round.
+
+    Definition B -- *warmup-band trigger*: a request whose speculation was
+    activated while its generated-token count was still ``< warmup_tokens``,
+    i.e. speculation engaged inside the AR warm-up band.  Definition A cannot
+    see this case when the request ends after the warm-up but inside the
+    short-request band.
+
+    Why definition A is 0 for the Delayed Speculation Gate whenever
+    ``k_warmup >= short_request_cutoff``: the gate emits ``gamma = 0`` for every
+    round with ``generated_tokens < k_warmup``, and a request that never leaves
+    the warm-up never speculates.  With the shipped defaults
+    (``k_warmup == short_request_cutoff == DEFAULT_WARMUP_TOKENS == 8``), a short
+    request of length ``L <= 8`` only ever issues ``L - 1 <= 7`` speculative
+    opportunities and all of them are warm-up rounds, so the trigger count is 0
+    *by construction*, not as a measured benefit.  That is why the paper's
+    "six wrongly speculated short requests" must be read as "six requests that
+    static gamma triggers inside the short band", and why the loss side is
+    reported under the same-trace definition below instead.
+    """
+
+    cutoff = int(config.short_request_cutoff)
+    warmup = int(warmup_tokens) if warmup_tokens is not None else None
+    definition_a = [o for o in outcomes
+                    if int(o.output_length) <= cutoff and int(o.spec_rounds) > 0]
+    definition_b = [o for o in outcomes
+                    if warmup is not None and _speculation_started_before_warmup_end(o, warmup)]
+    return {
+        "cutoff_tokens": cutoff,
+        "warmup_tokens": warmup,
+        "definition_a_output_length_trigger": len(definition_a),
+        "definition_b_warmup_band_trigger": len(definition_b),
+        "definition_a_request_ids": sorted(o.request_id for o in definition_a),
+        "definition_b_request_ids": sorted(o.request_id for o in definition_b),
+        "output_length_trigger_invariant": (
+            "0 by construction when warmup_tokens >= cutoff_tokens: the policy "
+            "emits gamma=0 for every round with generated_tokens < k_warmup and a "
+            "request that ends inside the warm-up never speculates"
+            if warmup is not None and warmup >= cutoff else
+            "not structurally zero: warmup_tokens < cutoff_tokens lets a short "
+            "request leave the warm-up band and speculate while still short"
+        ),
+        "note": (
+            "Definition A is the v1 'wrong_spec_requests' column and is preserved "
+            "verbatim. It counts a *trigger*, not a loss: a short request that "
+            "speculated and got faster is a win, and is reported as such in "
+            "counterfactual.same_trace.short_requests, never as a loss."
+        ),
+    }
+
+
+def _speculation_started_before_warmup_end(outcome: RequestOutcome,
+                                          warmup_tokens: int) -> bool:
+    """Whether the first non-zero gamma landed inside the AR warm-up band.
+
+    ``RequestOutcome`` stores the per-round gamma sequence but not the committed
+    token count per round, so the upper bound used here is the *smallest* number
+    of tokens that could have been generated before round ``r``: one per
+    preceding round.  Round ``r`` therefore started at ``generated_tokens >=
+    1 + r``, and the activation is *certainly* inside the warm-up band only when
+    even that lower bound is ``< warmup_tokens``.  This makes definition B a
+    conservative (never over-counting) trigger count.  A request that never
+    speculated returns ``False``.
+    """
+
+    for round_index, gamma in enumerate(outcome.gammas):
+        if int(gamma) > 0:
+            return (1 + round_index) < int(warmup_tokens)
+    return False
+
+
+def _replay_key(outcome: RequestOutcome) -> str:
+    return str(outcome.request_id)
+
+
+def build_counterfactual(
+    outcomes: Sequence[RequestOutcome],
+    always_ar_outcomes: Sequence[RequestOutcome],
+    config: ReplayConfig,
+    *,
+    warmup_tokens: Optional[int] = None,
+) -> dict:
+    """Compare a policy against an Always-AR replay of the *same* trace.
+
+    The two outcome lists must come from ``run_replay`` calls that share one
+    :class:`ArrivalTrajectory` (same request ids, same ``arrival_s`` ordering,
+    same seed) and one :class:`ServiceTimingModel`.  The join is on
+    ``request_id``; a missing id raises instead of silently comparing different
+    request populations.
+    """
+
+    ar = {_replay_key(outcome): outcome for outcome in always_ar_outcomes}
+    if len(ar) != len(always_ar_outcomes):
+        raise ValueError("the Always-AR replay emitted duplicate request ids")
+    missing = [o.request_id for o in outcomes if _replay_key(o) not in ar]
+    if missing:
+        raise ValueError(
+            "the policy replay and the Always-AR replay are not the same trace; "
+            f"missing ids: {sorted(missing)[:5]}"
+        )
+
+    cutoff = int(config.short_request_cutoff)
+    same_trace: List[Tuple[str, float]] = []
+    service_time: List[Tuple[str, float]] = []
+    short_same_trace: List[Tuple[str, float]] = []
+    short_service_time: List[Tuple[str, float]] = []
+    per_request: List[dict] = []
+    for outcome in outcomes:
+        reference = ar[_replay_key(outcome)]
+        if abs(float(reference.arrival_ms) - float(outcome.arrival_ms)) > 1e-6:
+            raise ValueError(
+                f"{outcome.request_id}: arrival differs between the policy replay "
+                "and the Always-AR replay, so the traces are not identical"
+            )
+        trace_delta = float(outcome.e2e_ms) - float(reference.e2e_ms)
+        service_delta = outcome.service_delta_ms
+        same_trace.append((outcome.request_id, trace_delta))
+        service_time.append((outcome.request_id, service_delta))
+        is_short = int(outcome.output_length) <= cutoff
+        if is_short:
+            short_same_trace.append((outcome.request_id, trace_delta))
+            short_service_time.append((outcome.request_id, service_delta))
+        per_request.append({
+            "request_id": outcome.request_id,
+            "output_length": int(outcome.output_length),
+            "short": is_short,
+            "spec_rounds": int(outcome.spec_rounds),
+            "e2e_ms": float(outcome.e2e_ms),
+            "always_ar_e2e_ms": float(reference.e2e_ms),
+            "always_ar_spec_rounds": int(reference.spec_rounds),
+            "same_trace_delta_ms": trace_delta,
+            "ar_only_ms": float(outcome.ar_only_ms),
+            "service_time_delta_ms": service_delta,
+            # How much of the service-time delta is queueing rather than
+            # speculation cost: the Always-AR replay's own excess over its
+            # isolated service time is the wait this request incurs anyway.
+            "always_ar_queue_ms": float(reference.e2e_ms) - float(outcome.ar_only_ms),
+        })
+
+    same_trace_block = _delta_block(same_trace)
+    same_trace_block["definition"] = "same_trace"
+    service_time_block = _delta_block(service_time)
+    service_time_block["definition"] = "service_time"
+
+    short_block = _delta_block(short_same_trace)
+    short_block["definition"] = "same_trace"
+    short_block["service_time"] = dict(_delta_block(short_service_time),
+                                      definition="service_time")
+
+    return {
+        "counterfactual": "always_ar_same_trace",
+        "reference_policy": "always_ar",
+        "paired_on": "request_id (identical arrival_s and seed)",
+        "short_request_cutoff_tokens": cutoff,
+        "warmup_tokens": int(warmup_tokens) if warmup_tokens is not None else None,
+        "same_trace": same_trace_block,
+        "service_time": service_time_block,
+        "short_requests": short_block,
+        "short_request_trigger": _short_trigger_block(outcomes, config, warmup_tokens),
+        "per_request": per_request,
+        "definitions": {
+            "same_trace": (
+                "e2e_ms(policy) - e2e_ms(Always-AR replay of the same trace). "
+                "Queueing is shared by both arms, so the sign is a real verdict "
+                "on this policy for this request."
+            ),
+            "service_time": (
+                "e2e_ms(policy) - isolated one-request AR service time "
+                "(prefill + one AR step per output token, batch=1). Not a "
+                "win/loss: on a loaded trace every policy, including Always-AR, "
+                "is positive here because the requests wait behind each other."
+            ),
+            "net_loss": "losses - wins under the named definition",
+        },
+    }
+
 
 def summarize_outcomes(
     policy: str,
@@ -1363,11 +1815,24 @@ def summarize_outcomes(
     *,
     selected_gamma: Optional[int] = None,
     extra: Optional[Mapping[str, Any]] = None,
+    always_ar_outcomes: Optional[Sequence[RequestOutcome]] = None,
+    warmup_tokens: Optional[int] = None,
 ) -> dict:
-    """Aggregate Goodput, TTFT/ITL/E2E P95, SLO rate and misfire cost."""
+    """Aggregate Goodput, TTFT/ITL/E2E P95, SLO rate and misfire cost.
 
+    Pass ``always_ar_outcomes`` -- the outcome list of an Always-AR replay of
+    the *same* ``ArrivalTrajectory`` -- to attach the ``counterfactual`` block.
+    Without it the v1 schema is returned unchanged and the counterfactual keys
+    are absent, so old callers keep their exact payload.
+    """
+
+    counterfactual = (
+        build_counterfactual(outcomes, always_ar_outcomes, config,
+                             warmup_tokens=warmup_tokens)
+        if always_ar_outcomes is not None else None
+    )
     if not outcomes:
-        return {
+        payload: Dict[str, Any] = {
             "policy": policy,
             "requests": 0,
             "selected_gamma": selected_gamma,
@@ -1383,6 +1848,9 @@ def summarize_outcomes(
             "per_request": [],
             **(dict(extra or {})),
         }
+        if counterfactual is not None:
+            payload["counterfactual"] = counterfactual
+        return payload
 
     itls = [value for outcome in outcomes for value in outcome.itl_ms]
     arrivals = [outcome.arrival_ms for outcome in outcomes]
@@ -1448,7 +1916,25 @@ def summarize_outcomes(
             max(0.0, outcome.e2e_ms - outcome.ar_only_ms)
             for outcome in outcomes if outcome.spec_rounds > 0
         ]),
+        "net_spec_loss_definition": (
+            "v1: requests with spec_rounds > 0 and e2e_ms > ar_only_ms. "
+            "Superseded by counterfactual.same_trace.net_loss, which subtracts "
+            "an Always-AR replay of the same trace instead of the isolated "
+            "service time, so queueing no longer leaks into the difference. "
+            "Kept unchanged for serving-replay/v1 consumers."
+        ),
     }
+    if counterfactual is not None:
+        payload["counterfactual"] = counterfactual
+        # Convenience mirrors so a reader never has to guess which definition a
+        # bare 'net loss' number came from.
+        payload["same_trace_net_loss_requests"] = counterfactual["same_trace"]["net_loss"]
+        payload["same_trace_wins"] = counterfactual["same_trace"]["wins"]
+        payload["same_trace_losses"] = counterfactual["same_trace"]["losses"]
+        payload["short_request_triggers_definition_a"] = counterfactual[
+            "short_request_trigger"]["definition_a_output_length_trigger"]
+        payload["short_request_triggers_definition_b"] = counterfactual[
+            "short_request_trigger"]["definition_b_warmup_band_trigger"]
     if config.include_per_request:
         payload["per_request"] = [outcome.as_dict() for outcome in outcomes]
     payload.update(dict(extra or {}))
@@ -1465,20 +1951,60 @@ def run_policy_suite(
     draft_cost_ratio: float = DEFAULT_DRAFT_COST_RATIO,
     lookup_budget: int = 8,
 ) -> Dict[str, dict]:
-    """Evaluate the seven deployable strategies plus the marked oracle bound."""
+    """Evaluate the seven deployable strategies plus the hindsight oracle."""
 
     config = config or ReplayConfig()
     results: Dict[str, dict] = {}
 
+    # The same-trace counterfactual reference.  Run *once*, on the identical
+    # ArrivalTrajectory and ServiceTimingModel, and its outcomes are reused as
+    # the pairing partner for every policy below.  That is what makes
+    # counterfactual.same_trace a like-for-like comparison: the reference arm
+    # sees the same arrivals, the same batch cap, the same measured
+    # batch-scaling curve and the same acceptance sampler seed.
+    always_ar_outcomes = run_replay(trajectory, AlwaysARController(), timing, config)
+
+    def _draft_kv_debt(outcomes: Sequence[RequestOutcome]) -> float:
+        """Unmodelled one-off draft-KV build cost, summed over activations."""
+
+        if warmup_tokens <= 0:
+            return 0.0
+        total = 0.0
+        for outcome in outcomes:
+            first_spec = next((g for g in outcome.gammas if int(g) > 0), 0)
+            if int(first_spec) <= 0:
+                continue
+            request = _request_by_id.get(outcome.request_id)
+            if request is None:
+                continue
+            total += draft_kv_build_cost_seconds(request, int(first_spec), warmup_tokens)
+        return 1000.0 * total
+
+    _request_by_id = {request.request_id: request for request in trajectory.requests}
+
     def evaluate(controller: Controller, selected_gamma: Optional[int] = None,
                  extra: Optional[Mapping[str, Any]] = None) -> dict:
         outcomes = run_replay(trajectory, controller, timing, config)
+        debt_ms = _draft_kv_debt(outcomes)
+        activations = sum(1 for o in outcomes
+                          if any(int(g) > 0 for g in o.gammas))
         return summarize_outcomes(
             controller.name,
             outcomes,
             config,
             selected_gamma=selected_gamma,
-            extra=extra,
+            extra={
+                **(dict(extra or {})),
+                "draft_kv_debt_ms": debt_ms,
+                "draft_kv_debt_activations": activations,
+                "draft_kv_debt_note": (
+                    "one-off draft-KV build cost on delayed activation, charged "
+                    "once per request that speculates; REPORTED, NOT SUBTRACTED "
+                    "from any e2e/goodput number"
+                ),
+            },
+            always_ar_outcomes=always_ar_outcomes,
+            warmup_tokens=warmup_tokens,
         )
 
     results["always_ar"] = evaluate(AlwaysARController())
@@ -1526,7 +2052,14 @@ def run_policy_suite(
 
     oracle = OracleController(draft_cost_ratio=draft_cost_ratio)
     results["oracle"] = evaluate(oracle, extra={
-        "note": "UPPER BOUND ONLY: reads hidden output length and true acceptance",
+        "note": (
+            "HINDSIGHT-INFORMED REFERENCE, not an upper bound: reads hidden "
+            "output length and true acceptance, and maximises per-round "
+            "expected yield / round cost. No proof that this maximises global "
+            "end-to-end goodput is offered here."
+        ),
+        "optimizes": "per-round expected yield per unit round cost",
+        "is_global_upper_bound": False,
         "uses_oracle": True,
     })
     return results
@@ -1571,10 +2104,25 @@ def run_smoke(
     )
     report: Dict[str, Any] = {
         "schema": SCHEMA,
+                "counterfactual_schema": COUNTERFACTUAL_SCHEMA,
         "source": workload.metadata,
         "warmup_tokens": int(warmup_tokens),
         "draft_cost_ratio": float(workload.median_draft_ratio()),
         "config": config.as_dict(),
+        "modeling": copy.deepcopy(MODELING_NOTES),
+        "counterfactual_definitions": {
+            "same_trace": (
+                "e2e_ms(policy) - e2e_ms(Always-AR replay of the same arrivals, "
+                "request ids, batch cap and sampler seed), joined on request_id. "
+                "The only delta with a win/loss verdict."
+            ),
+            "service_time": (
+                "e2e_ms(policy) - isolated one-request AR service time. Positive "
+                "for every policy on a loaded trace because it includes queueing. "
+                "Reported for continuity with v1 net_spec_loss_requests."
+            ),
+            "net_loss": "losses - wins under the named definition",
+        },
         "trajectories": {},
     }
     for pattern in patterns:
@@ -1599,7 +2147,155 @@ def run_smoke(
                 "trajectory": trajectory.summary(),
                 "policies": policies,
             }
+    report["paper_claim_recompute"] = recompute_paper_claims(report)
     return report
+
+
+#: Policy labels used by the paper's Table 12 sentences.
+PAPER_CLAIM_POLICIES: Tuple[str, ...] = (
+    "always_ar",
+    "static_k_1",
+    "static_k_3",
+    "static_k_5",
+    "static_k_8",
+    "delayed_spec_gate",
+    "oracle",
+)
+
+
+def recompute_paper_claims(report: Mapping[str, Any]) -> dict:
+    """Re-derive the paper's wrong-spec / net-loss sentences from the report.
+
+    The two sentences under audit are:
+
+    * "six wrongly speculated short requests" ("六个误判") -- the number of short
+      requests a policy speculated on;
+    * "reduces net speculative losses from 6--8 to 1--3" ("6–8 降至 1–3") -- the
+      min--max net loss over the compared static/baseline policies versus the
+      gate.
+
+    Returns both the old (v1) and the corrected (same-trace) readings so the
+    manuscript sync pass can cite exact numbers.
+    """
+
+    trajectories = report.get("trajectories") or {}
+    out: Dict[str, Any] = {
+        "schema": COUNTERFACTUAL_SCHEMA,
+        "per_trajectory": {},
+        "aggregate": {},
+    }
+    baseline = [p for p in PAPER_CLAIM_POLICIES
+                if p.startswith("static_k_")]
+    # Aggregate ranges across every trajectory, so the paper's "6--8" and
+    # "1--3" phrasing is reproducible as a min..max over the compared policies.
+    old_net: List[int] = []
+    new_net: List[int] = []
+    old_wrong: List[int] = []
+    new_trigger: List[int] = []
+    gate_old_net: List[int] = []
+    gate_new_net: List[int] = []
+    gate_triggers: List[int] = []
+    for name, block in trajectories.items():
+        policies = block.get("policies") or {}
+        row: Dict[str, Any] = {"baselines": {}, "delayed_spec_gate": {}}
+        for policy in baseline:
+            metrics = policies.get(policy)
+            if not metrics:
+                continue
+            counter = metrics.get("counterfactual") or {}
+            same = counter.get("same_trace") or {}
+            row["baselines"][policy] = {
+                "wrong_spec_requests_v1": metrics.get("wrong_spec_requests"),
+                "short_request_triggers_definition_a": metrics.get(
+                    "short_request_triggers_definition_a"),
+                "net_spec_loss_requests_v1": metrics.get("net_spec_loss_requests"),
+                "same_trace_net_loss": same.get("net_loss"),
+                "same_trace_wins": same.get("wins"),
+                "same_trace_losses": same.get("losses"),
+            }
+            old_net.append(int(metrics.get("net_spec_loss_requests") or 0))
+            old_wrong.append(int(metrics.get("wrong_spec_requests") or 0))
+            new_trigger.append(int(metrics.get(
+                "short_request_triggers_definition_a") or 0))
+            if same.get("net_loss") is not None:
+                new_net.append(int(same["net_loss"]))
+        gate = policies.get("delayed_spec_gate")
+        if gate:
+            counter = gate.get("counterfactual") or {}
+            same = counter.get("same_trace") or {}
+            trigger = counter.get("short_request_trigger") or {}
+            row["delayed_spec_gate"] = {
+                "wrong_spec_requests_v1": gate.get("wrong_spec_requests"),
+                "short_request_triggers_definition_a": trigger.get(
+                    "definition_a_output_length_trigger"),
+                "short_request_triggers_definition_b": trigger.get(
+                    "definition_b_warmup_band_trigger"),
+                "net_spec_loss_requests_v1": gate.get("net_spec_loss_requests"),
+                "same_trace_net_loss": same.get("net_loss"),
+                "same_trace_wins": same.get("wins"),
+                "same_trace_losses": same.get("losses"),
+            }
+            gate_old_net.append(int(gate.get("net_spec_loss_requests") or 0))
+            gate_triggers.append(int(trigger.get(
+                "definition_a_output_length_trigger") or 0))
+            if same.get("net_loss") is not None:
+                gate_new_net.append(int(same["net_loss"]))
+        out["per_trajectory"][name] = row
+    out["aggregate"] = {
+        "claim_six_wrongly_speculated_short_requests": {
+            "text_en": "six wrongly speculated short requests",
+            "text_zh": "六个误判",
+            "v1_reading": {
+                "baseline_wrong_spec_requests_range": _range_of(old_wrong),
+                "note": (
+                    "v1 'wrong spec' is a trigger count of short requests that "
+                    "speculated, not a loss count; it equals the number of short "
+                    "requests whenever every short request speculates"
+                ),
+            },
+            "corrected_reading": {
+                "short_request_triggers_definition_a_range": _range_of(new_trigger),
+                "gate_short_request_triggers_definition_a_range": _range_of(gate_triggers),
+                "same_trace_short_request_losses_range": _range_of([
+                    int((policies.get(p) or {}).get("counterfactual", {})
+                        .get("short_requests", {}).get("losses") or 0)
+                    for policies in (
+                        block.get("policies") for block in trajectories.values()
+                    ) for p in baseline
+                ]),
+            },
+        },
+        "claim_net_loss_6_8_to_1_3": {
+            "text_en": "reduces net speculative losses from 6--8 to 1--3",
+            "text_zh": "6–8 降至 1–3",
+            "v1_reading": {
+                "baseline_net_spec_loss_range": _range_of(old_net),
+                "gate_net_spec_loss_range": _range_of(gate_old_net),
+                "definition": "v1: losses vs isolated AR service time (queueing leaks in)",
+            },
+            "corrected_reading": {
+                "baseline_same_trace_net_loss_range": _range_of(new_net),
+                "gate_same_trace_net_loss_range": _range_of(gate_new_net),
+                "definition": (
+                    "same-trace: losses - wins against an Always-AR replay of the "
+                    "identical arrival trace, so queueing is common-mode"
+                ),
+            },
+        },
+    }
+    return out
+
+
+def _range_of(values: Sequence[int]) -> str:
+    """``'a..b'`` when the values differ, ``'a'`` when they do not.
+
+    A negative range reads ``-9..-2`` rather than the ambiguous ``-9---2``.
+    """
+
+    if not values:
+        return "n/a"
+    lo, hi = min(values), max(values)
+    return f"{lo}" if lo == hi else f"{lo}..{hi}"
 
 
 def _print_smoke_table(report: Mapping[str, Any]) -> None:
@@ -1616,7 +2312,8 @@ def _print_smoke_table(report: Mapping[str, Any]) -> None:
               f"target_load={block['trajectory']['target_load']}")
         header = (
             f"{'policy':22s} {'tok/s':>9s} {'req/s':>8s} {'TTFTp95':>9s} "
-            f"{'ITLp95':>8s} {'E2Ep95':>9s} {'SLO':>6s} {'wrong':>6s} {'ms':>8s}"
+            f"{'ITLp95':>8s} {'E2Ep95':>9s} {'SLO':>6s} {'trigA':>6s} "
+            f"{'stW/L':>6s} {'stNet':>6s} {'svcW/L':>7s} {'debt':>7s}"
         )
         print(header)
         print("-" * len(header))
@@ -1626,6 +2323,9 @@ def _print_smoke_table(report: Mapping[str, Any]) -> None:
             metrics = policies.get(policy)
             if metrics is None:
                 continue
+            counter = metrics.get("counterfactual") or {}
+            same = counter.get("same_trace") or {}
+            service = counter.get("service_time") or {}
             print(
                 f"{policy:22s} "
                 f"{metrics['goodput_tokens_per_s']:9.2f} "
@@ -1634,9 +2334,17 @@ def _print_smoke_table(report: Mapping[str, Any]) -> None:
                 f"{metrics['itl_p95_ms']:8.1f} "
                 f"{metrics['e2e_p95_ms']:9.1f} "
                 f"{100.0 * metrics['slo_attainment']:5.1f}% "
-                f"{metrics['wrong_spec_requests']:6d} "
-                f"{metrics['wrong_spec_overhead_mean_ms']:8.1f}"
+                f"{int(metrics.get('short_request_triggers_definition_a') or 0):6d} "
+                f"{same.get('wins', 0)!s:>3s}/{same.get('losses', 0)!s:<3s}"
+                f"{same.get('net_loss', 0):6d} "
+                f"{service.get('wins', 0)!s:>3s}/{service.get('losses', 0)!s:<3s}"
+                f"{metrics.get('draft_kv_debt_ms', 0.0):7.1f}"
             )
+        print("trigA = short requests that speculated (v1 'wrong spec' trigger count); "
+              "stW/L = same-trace wins/losses vs Always-AR replay; "
+              "stNet = same-trace net loss (losses - wins); "
+              "svcW/L = wins/losses vs isolated AR service time; "
+              "debt = unmodelled draft-KV build cost (ms, reported not charged)")
 
 
 def _write_json(path: Path, payload: Mapping[str, Any]) -> None:

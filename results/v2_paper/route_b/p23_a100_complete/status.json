@@ -1,0 +1,21 @@
+{
+  "session": "v2-p23-a100-fin-20261208T181128",
+  "gpu": "A100",
+  "commands": [
+    "python3 paper_measure_v2.py --mode matrix --session p23-a100-fin --gpu A100 --model Q3_14B --arm spec --mem-util 0.92 --suites spec_bench_240 temp_v2 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode matrix --session p23-a100-fin --gpu A100 --model LL3_8B --arm ar --suites fixed_v2 nq_open spec_bench_240 temp_v2 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode matrix --session p23-a100-fin --gpu A100 --model LL3_8B --arm spec --suites fixed_v2 nq_open spec_bench_240 temp_v2 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode matrix --session p23-a100-fin --gpu A100 --model Q3_17B --arm ar --suites fixed_v2 nq_open spec_bench_240 temp_v2 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode matrix --session p23-a100-fin --gpu A100 --model Q3_17B --arm spec --suites fixed_v2 nq_open spec_bench_240 temp_v2 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode concurrency --session p23-a100-fin --gpu A100 --model Q3_8B --arm ar --tag a100_q38b_ar --batch-sizes 1 2 4 8 16 32 --rates 1.0 4.0 10.0 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode concurrency --session p23-a100-fin --gpu A100 --model Q3_8B --arm spec --tag a100_q38b_draft06b --batch-sizes 1 2 4 8 16 32 --rates 1.0 4.0 10.0 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode concurrency --session p23-a100-fin --gpu A100 --model Q3_8B_EAGLE3 --arm spec --tag a100_q38b_eagle3 --batch-sizes 1 2 4 8 16 32 --rates 1.0 4.0 10.0 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl"
+  ],
+  "started_utc": "2026-12-08T18:19:42Z",
+  "balance_before": "135.76 compute units",
+  "state": "complete",
+  "exit_code": "0",
+  "released": true,
+  "finished_utc": "2026-12-08T19:09:52Z",
+  "balance_after": "128.10 compute units"
+}

@@ -1,0 +1,16 @@
+{
+  "session": "v2-p2-l4-ng17b-20261208T125853",
+  "gpu": "L4",
+  "commands": [
+    "python3 paper_measure_v2.py --mode matrix --session p2-l4-ng17b --gpu L4 --model Q3_8B_NGRAM --arm spec --suites fixed_v2 nq_open spec_bench_240 spec_bench_uncapped temp_v2 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode matrix --session p2-l4-ng17b --gpu L4 --model Q3_17B --arm ar --suites fixed_v2 nq_open spec_bench_240 temp_v2 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode matrix --session p2-l4-ng17b --gpu L4 --model Q3_17B --arm spec --suites fixed_v2 nq_open spec_bench_240 temp_v2 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl"
+  ],
+  "started_utc": "2026-12-08T13:08:58Z",
+  "balance_before": "153.77 compute units",
+  "state": "complete",
+  "exit_code": "0",
+  "released": true,
+  "finished_utc": "2026-12-08T14:10:37Z",
+  "balance_after": "151.00 compute units"
+}

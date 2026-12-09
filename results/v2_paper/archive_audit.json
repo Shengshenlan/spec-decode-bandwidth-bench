@@ -62,11 +62,11 @@
             "survival_relative_error": 2.220446049250313e-16,
             "identity_check_mean_yield": 3.1581832419733753,
             "jensen": {
-              "per_question_alpha_mean": 0.7244218739544213,
-              "per_question_alpha_cv": 0.12725064827516827,
-              "expected_yield_of_mean_alpha": 2.6293761446663586,
-              "mean_of_expected_yield": 2.656126770195965,
-              "gap_tokens_per_round": 0.02675062552960661,
+              "per_question_alpha_mean": 0.7244218739544214,
+              "per_question_alpha_cv": 0.12725064827516824,
+              "expected_yield_of_mean_alpha": 2.629376144666359,
+              "mean_of_expected_yield": 2.6561267701959648,
+              "gap_tokens_per_round": 0.02675062552960572,
               "convexity_min_second_difference": 2.093749995601968,
               "scope": "between-question heterogeneity; lower bound for within-sequence clustering"
             }
@@ -96,11 +96,11 @@
             "survival_relative_error": 2.220446049250313e-16,
             "identity_check_mean_yield": 3.1581832419733753,
             "jensen": {
-              "per_question_alpha_mean": 0.7244218739544213,
-              "per_question_alpha_cv": 0.12725064827516827,
-              "expected_yield_of_mean_alpha": 2.6293761446663586,
-              "mean_of_expected_yield": 2.656126770195965,
-              "gap_tokens_per_round": 0.02675062552960661,
+              "per_question_alpha_mean": 0.7244218739544214,
+              "per_question_alpha_cv": 0.12725064827516824,
+              "expected_yield_of_mean_alpha": 2.629376144666359,
+              "mean_of_expected_yield": 2.6561267701959648,
+              "gap_tokens_per_round": 0.02675062552960572,
               "convexity_min_second_difference": 2.093749995601968,
               "scope": "between-question heterogeneity; lower bound for within-sequence clustering"
             }
@@ -130,11 +130,11 @@
             "survival_relative_error": 2.220446049250313e-16,
             "identity_check_mean_yield": 3.1581832419733753,
             "jensen": {
-              "per_question_alpha_mean": 0.7244218739544213,
-              "per_question_alpha_cv": 0.12725064827516827,
-              "expected_yield_of_mean_alpha": 2.6293761446663586,
-              "mean_of_expected_yield": 2.656126770195965,
-              "gap_tokens_per_round": 0.02675062552960661,
+              "per_question_alpha_mean": 0.7244218739544214,
+              "per_question_alpha_cv": 0.12725064827516824,
+              "expected_yield_of_mean_alpha": 2.629376144666359,
+              "mean_of_expected_yield": 2.6561267701959648,
+              "gap_tokens_per_round": 0.02675062552960572,
               "convexity_min_second_difference": 2.093749995601968,
               "scope": "between-question heterogeneity; lower bound for within-sequence clustering"
             }
@@ -165,11 +165,11 @@
           "survival_relative_error": 2.220446049250313e-16,
           "identity_check_mean_yield": 3.1581832419733753,
           "jensen": {
-            "per_question_alpha_mean": 0.7244218739544216,
-            "per_question_alpha_cv": 0.1272506482751682,
-            "expected_yield_of_mean_alpha": 2.6293761446663604,
-            "mean_of_expected_yield": 2.656126770195965,
-            "gap_tokens_per_round": 0.026750625529604832,
+            "per_question_alpha_mean": 0.7244218739544214,
+            "per_question_alpha_cv": 0.12725064827516824,
+            "expected_yield_of_mean_alpha": 2.629376144666359,
+            "mean_of_expected_yield": 2.6561267701959648,
+            "gap_tokens_per_round": 0.02675062552960572,
             "convexity_min_second_difference": 2.093749995601968,
             "scope": "between-question heterogeneity; lower bound for within-sequence clustering"
           }
@@ -276,10 +276,10 @@
             "survival_relative_error": 4.440892098500626e-16,
             "identity_check_mean_yield": 1.9827586206896552,
             "jensen": {
-              "per_question_alpha_mean": 0.2944444444444444,
-              "per_question_alpha_cv": 0.9178619886003995,
-              "expected_yield_of_mean_alpha": 1.4066695816186556,
-              "mean_of_expected_yield": 1.5527264231824414,
+              "per_question_alpha_mean": 0.29444444444444445,
+              "per_question_alpha_cv": 0.9178619886003992,
+              "expected_yield_of_mean_alpha": 1.4066695816186559,
+              "mean_of_expected_yield": 1.5527264231824416,
               "gap_tokens_per_round": 0.14605684156378573,
               "convexity_min_second_difference": 2.093749995601968,
               "scope": "between-question heterogeneity; lower bound for within-sequence clustering"
@@ -310,10 +310,10 @@
             "survival_relative_error": 4.440892098500626e-16,
             "identity_check_mean_yield": 1.9827586206896552,
             "jensen": {
-              "per_question_alpha_mean": 0.2944444444444444,
-              "per_question_alpha_cv": 0.9178619886003995,
-              "expected_yield_of_mean_alpha": 1.4066695816186556,
-              "mean_of_expected_yield": 1.5527264231824414,
+              "per_question_alpha_mean": 0.29444444444444445,
+              "per_question_alpha_cv": 0.9178619886003992,
+              "expected_yield_of_mean_alpha": 1.4066695816186559,
+              "mean_of_expected_yield": 1.5527264231824416,
               "gap_tokens_per_round": 0.14605684156378573,
               "convexity_min_second_difference": 2.093749995601968,
               "scope": "between-question heterogeneity; lower bound for within-sequence clustering"
@@ -344,10 +344,10 @@
             "survival_relative_error": 4.440892098500626e-16,
             "identity_check_mean_yield": 1.9827586206896552,
             "jensen": {
-              "per_question_alpha_mean": 0.2944444444444444,
-              "per_question_alpha_cv": 0.9178619886003995,
-              "expected_yield_of_mean_alpha": 1.4066695816186556,
-              "mean_of_expected_yield": 1.5527264231824414,
+              "per_question_alpha_mean": 0.29444444444444445,
+              "per_question_alpha_cv": 0.9178619886003992,
+              "expected_yield_of_mean_alpha": 1.4066695816186559,
+              "mean_of_expected_yield": 1.5527264231824416,
               "gap_tokens_per_round": 0.14605684156378573,
               "convexity_min_second_difference": 2.093749995601968,
               "scope": "between-question heterogeneity; lower bound for within-sequence clustering"
@@ -382,8 +382,8 @@
             "per_question_alpha_mean": 0.29444444444444445,
             "per_question_alpha_cv": 0.9178619886003992,
             "expected_yield_of_mean_alpha": 1.4066695816186559,
-            "mean_of_expected_yield": 1.552726423182442,
-            "gap_tokens_per_round": 0.14605684156378618,
+            "mean_of_expected_yield": 1.5527264231824416,
+            "gap_tokens_per_round": 0.14605684156378573,
             "convexity_min_second_difference": 2.093749995601968,
             "scope": "between-question heterogeneity; lower bound for within-sequence clustering"
           }
@@ -490,10 +490,10 @@
             "survival_relative_error": -6.661338147750939e-16,
             "identity_check_mean_yield": 2.064516129032258,
             "jensen": {
-              "per_question_alpha_mean": 0.3836004273504272,
-              "per_question_alpha_cv": 0.5404446105986276,
-              "expected_yield_of_mean_alpha": 1.5871962449225805,
-              "mean_of_expected_yield": 1.684774103630215,
+              "per_question_alpha_mean": 0.3836004273504273,
+              "per_question_alpha_cv": 0.5404446105986275,
+              "expected_yield_of_mean_alpha": 1.5871962449225807,
+              "mean_of_expected_yield": 1.6847741036302153,
               "gap_tokens_per_round": 0.09757785870763458,
               "convexity_min_second_difference": 2.093749995601968,
               "scope": "between-question heterogeneity; lower bound for within-sequence clustering"
@@ -524,10 +524,10 @@
             "survival_relative_error": -6.661338147750939e-16,
             "identity_check_mean_yield": 2.064516129032258,
             "jensen": {
-              "per_question_alpha_mean": 0.3836004273504272,
-              "per_question_alpha_cv": 0.5404446105986276,
-              "expected_yield_of_mean_alpha": 1.5871962449225805,
-              "mean_of_expected_yield": 1.684774103630215,
+              "per_question_alpha_mean": 0.3836004273504273,
+              "per_question_alpha_cv": 0.5404446105986275,
+              "expected_yield_of_mean_alpha": 1.5871962449225807,
+              "mean_of_expected_yield": 1.6847741036302153,
               "gap_tokens_per_round": 0.09757785870763458,
               "convexity_min_second_difference": 2.093749995601968,
               "scope": "between-question heterogeneity; lower bound for within-sequence clustering"
@@ -558,10 +558,10 @@
             "survival_relative_error": -6.661338147750939e-16,
             "identity_check_mean_yield": 2.064516129032258,
             "jensen": {
-              "per_question_alpha_mean": 0.3836004273504272,
-              "per_question_alpha_cv": 0.5404446105986276,
-              "expected_yield_of_mean_alpha": 1.5871962449225805,
-              "mean_of_expected_yield": 1.684774103630215,
+              "per_question_alpha_mean": 0.3836004273504273,
+              "per_question_alpha_cv": 0.5404446105986275,
+              "expected_yield_of_mean_alpha": 1.5871962449225807,
+              "mean_of_expected_yield": 1.6847741036302153,
               "gap_tokens_per_round": 0.09757785870763458,
               "convexity_min_second_difference": 2.093749995601968,
               "scope": "between-question heterogeneity; lower bound for within-sequence clustering"
@@ -593,11 +593,11 @@
           "survival_relative_error": -6.661338147750939e-16,
           "identity_check_mean_yield": 2.064516129032258,
           "jensen": {
-            "per_question_alpha_mean": 0.38360042735042743,
-            "per_question_alpha_cv": 0.5404446105986273,
+            "per_question_alpha_mean": 0.3836004273504274,
+            "per_question_alpha_cv": 0.5404446105986274,
             "expected_yield_of_mean_alpha": 1.587196244922581,
-            "mean_of_expected_yield": 1.6847741036302166,
-            "gap_tokens_per_round": 0.09757785870763569,
+            "mean_of_expected_yield": 1.6847741036302153,
+            "gap_tokens_per_round": 0.09757785870763436,
             "convexity_min_second_difference": 2.093749995601968,
             "scope": "between-question heterogeneity; lower bound for within-sequence clustering"
           }
@@ -811,7 +811,7 @@
         "draft_tokens": 6327,
         "accepted_tokens": 3942,
         "acceptance": 0.6230440967283073,
-        "tokens_s_mean": 85.02628749284143,
+        "tokens_s_mean": 85.02628749284145,
         "tokens_s_min": 84.58930027062681,
         "tokens_s_max": 85.36334879759139,
         "tokens_s_spread": 1.0091506670995996,
@@ -966,7 +966,7 @@
         "draft_tokens": 3650,
         "accepted_tokens": 1797,
         "acceptance": 0.49232876712328766,
-        "tokens_s_mean": 72.12877011555867,
+        "tokens_s_mean": 72.12877011555865,
         "tokens_s_min": 46.56842972374993,
         "tokens_s_max": 123.07652251609221,
         "tokens_s_spread": 2.642917599888989,
@@ -1595,7 +1595,7 @@
     },
     {
       "check": "gsm8k_jensen_gap_positive",
-      "observed": 0.026750625529604832,
+      "observed": 0.02675062552960572,
       "expected": "> 0",
       "tolerance": null,
       "passed": true,

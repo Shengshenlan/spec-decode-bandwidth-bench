@@ -1,0 +1,14 @@
+{
+  "session": "v2-p2-l4-q38b-ar-20261208T103925",
+  "gpu": "L4",
+  "commands": [
+    "python3 paper_measure_v2.py --mode matrix --session p2-l4-q38b-ar --gpu L4 --model Q3_8B --arm ar --suites fixed_v2 nq_open spec_bench_240 spec_bench_uncapped temp_v2 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl"
+  ],
+  "started_utc": "2026-12-08T10:40:44Z",
+  "balance_before": "159.08 compute units",
+  "state": "complete",
+  "exit_code": "0",
+  "released": true,
+  "finished_utc": "2026-12-08T11:33:56Z",
+  "balance_after": "156.85 compute units"
+}

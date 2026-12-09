@@ -1,10 +1,27 @@
-"""Batch-one Qwen greedy decoding with and without GPU memory contention."""
+"""Stage 0 HF greedy decoding under copy-stream contention (DIAGNOSTIC ONLY).
+
+RELIABILITY NOTICE:
+  Depends on ``code/bandwidth_contention.py`` (confounded L2/SM/TDP contention) and
+  runs HuggingFace eager decoding. Retained only as a Stage 0 diagnostic; NOT used
+  in any v1 (``code/paper_measure.py``) or Route B (``code/paper_measure_v2.py``)
+  main result.
+"""
 import hashlib
 import json
 import time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from bandwidth_contention import run
+
+HBM_METHOD_RELIABILITY = {
+    "status": "confounded_hbm_proxy",
+    "role": "stage0_contention_decode_diagnostic_only",
+    "used_in_v1_or_route_b_main_results": False,
+    "known_distortions": [
+        "inherits L2/SM/TDP confounding from bandwidth_contention.py",
+        "runs HuggingFace eager decoding rather than production CUDA-Graph vLLM",
+    ],
+}
 
 target_id = "Qwen/Qwen2.5-1.5B-Instruct"
 draft_id = "Qwen/Qwen2.5-0.5B-Instruct"

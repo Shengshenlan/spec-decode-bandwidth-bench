@@ -2,3 +2,10 @@ __pycache__/
 *.pyc
 .venv*/
 runs/
+.DS_Store
+results/v2_paper/route_b/*/session.json
+results/v2_paper/route_b/*/session.json.lock
+results/v2_paper/route_b/*/run.log
+results/v2_paper/route_b/*/exit.txt
+
+

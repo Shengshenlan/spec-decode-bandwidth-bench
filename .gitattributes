@@ -1,1 +1,15 @@
 *.csv text eol=lf
+*.zip binary
+*.gz binary
+# Committed evidence JSONs are hashed byte-for-byte by code/paper_archive_evidence.py
+# (--check) and code/roofline_model.py (archive audit).  Git's eol conversion would
+# rewrite the working copy to CRLF on checkout on Windows and break those hashes,
+# so these files are stored and checked out verbatim.
+results/*.json -text
+results/v2_paper/*.json -text
+results/v2_paper/*.jsonl -text
+results/v2_paper/figs/*.json -text
+results/v2_paper/figs/*.svg -text
+results/v2_paper/prospective/*.json -text
+results/v2_paper/prospective/*.jsonl -text
+results/v2_paper/prospective/*.md -text

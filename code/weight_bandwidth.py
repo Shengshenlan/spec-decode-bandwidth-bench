@@ -1,9 +1,40 @@
-"""Controlled decoder-block weight delivery during real batch-one generation."""
+"""Stage 0 software weight-delivery hook probe (CONSTRUCT-VALIDITY COUNTEREXAMPLE ONLY).
+
+RELIABILITY NOTICE -- NOT A VALID PHYSICAL HBM BANDWIDTH SIMULATOR:
+  1. Uncovered weight bytes: only ``model.model.layers`` (decoder blocks) are hooked.
+     ``embed_tokens``, ``lm_head``, and final norms are NOT throttled -- leaving
+     15.1% of target weights (Qwen2.5-1.5B) and 27.6% of draft weights (0.5B)
+     unthrottled.
+  2. Artificial synchronization & CPU busy-wait: ``deliver()`` forces a blocking
+     ``stream.synchronize()``, an extra GPU-to-GPU ``copy_()``, and a host CPU spin
+     loop (``while time.perf_counter() < deadline: pass``) between layers, while
+     actual GEMM kernels and KV-cache reads still execute at full native GPU HBM
+     bandwidth.
+  3. Eager-mode dilution: under HuggingFace eager execution, throttled transfer
+     time accounts for only 27%--58% of end-to-end request time.
+
+Because of these three distortions, this script MUST NOT be cited as physical HBM
+bandwidth throttling. All main cross-GPU (v1 ``code/paper_measure.py``) and Route B
+(``code/paper_measure_v2.py``) results run natively on real physical GPUs (T4, L4,
+A100-40GB, Apple M4) with zero software hooks or sleep/spin throttling.
+"""
 import hashlib
 import json
 import time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
+
+HBM_METHOD_RELIABILITY = {
+    "status": "invalid_as_physical_hbm_proxy",
+    "role": "stage0_construct_validity_counterexample_only",
+    "used_in_v1_or_route_b_main_results": False,
+    "known_distortions": [
+        "misses 15.1% target / 27.6% draft non-block weights (embed_tokens, lm_head, norm)",
+        "injects per-layer stream.synchronize(), extra memcpy, and CPU busy-wait spin",
+        "real GEMM weight reads and KV-cache reads still run at native GPU HBM speed",
+        "throttled delivery covers only 27%-58% of HF eager request wall time",
+    ],
+}
 
 
 class WeightSupply:
