@@ -1,0 +1,22 @@
+{
+  "session": "v2-cl-l4-20261209T033306",
+  "gpu": "L4",
+  "commands": [
+    "python3 paper_measure_v2.py --mode profile_worker --session cl-l4 --model Q3_06B --arm ar --exec-mode cg_default --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode profile_worker --session cl-l4 --model LL3_1B --arm ar --exec-mode cg_default --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode eagle_chat --session cl-l4 --model Q3_8B --arm ar --tag l4_chat_ar --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode eagle_chat --session cl-l4 --model Q3_8B --arm spec --gamma-override 3 --tag l4_chat_06b_g3 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode eagle_chat --session cl-l4 --model Q3_8B --arm spec --gamma-override 5 --tag l4_chat_06b_g5 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode eagle_chat --session cl-l4 --model Q3_8B_EAGLE3 --arm spec --gamma-override 3 --tag l4_chat_e3_g3 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode eagle_chat --session cl-l4 --model Q3_8B_EAGLE3 --arm spec --gamma-override 5 --tag l4_chat_e3_g5 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode b24_diag --session cl-l4 --model Q3_8B --arm ar --tag l4_b24_ar --batch-sizes 1 2 3 4 8 16 24 32 --max-model-len 1024 --mem-util 0.92 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl",
+    "python3 paper_measure_v2.py --mode b24_diag --session cl-l4 --model Q3_8B --arm spec --tag l4_b24_06b --batch-sizes 1 2 3 4 8 16 24 32 --max-model-len 1024 --mem-util 0.92 --inputs inputs.jsonl --telemetry /content/v2_telemetry.jsonl --output /content/v2_results.jsonl"
+  ],
+  "started_utc": "2026-12-09T03:36:28Z",
+  "balance_before": "128.10 compute units",
+  "state": "complete",
+  "exit_code": "0",
+  "released": true,
+  "finished_utc": "2026-12-09T04:30:38Z",
+  "balance_after": "125.78 compute units"
+}
