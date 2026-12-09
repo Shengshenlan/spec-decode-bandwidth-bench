@@ -46,6 +46,31 @@ class TestGpuTelemetry(unittest.TestCase):
         self.assertTrue(summary["drift_flag"])
         self.assertGreater(summary["sm_clock_drop_pct"], 50.0)
 
+        # Idle 210 MHz sample + steady active 1410 MHz (A100) must NOT set drift_flag
+        r_idle = gt.parse_nvidia_smi_line(
+            "210, 1215, 32, 43.0, P8, 0x0000000000000001, 100",
+            ts_utc=99.0, mono_s=9.0, phase="load-ar",
+        )
+        r_a100 = gt.parse_nvidia_smi_line(
+            "1410, 1215, 40, 150.0, P0, 0x0000000000000000, 18000",
+            ts_utc=100.0, mono_s=10.0, phase="run-ar",
+        )
+        assert r_idle is not None and r_a100 is not None
+        s_a100 = gt.summarize_telemetry([r_idle, r_a100, r_a100])
+        self.assertFalse(s_a100["drift_flag"])
+        self.assertEqual(s_a100["active_drop_below_median_pct"], 0.0)
+
+        # Steady L4 SwPowerCap (0x4) without thermal/HW drop must NOT set drift_flag
+        r_l4 = gt.parse_nvidia_smi_line(
+            "1590, 6251, 68, 71.5, P0, 0x0000000000000004, 18000",
+            ts_utc=100.0, mono_s=10.0, phase="run-ar",
+        )
+        assert r_l4 is not None
+        s_l4 = gt.summarize_telemetry([r_l4, r_l4, r_l4])
+        self.assertFalse(s_l4["drift_flag"])
+        self.assertEqual(s_l4["power_cap_fraction"], 1.0)
+        self.assertEqual(s_l4["thermal_hw_throttled_fraction"], 0.0)
+
     def test_slice_window_nearest_fallback(self) -> None:
         recs = [
             {"mono_s": 10.0, "sm_clock_mhz": 1410, "temp_c": 50, "throttled": False},

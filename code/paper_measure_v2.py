@@ -134,6 +134,14 @@ V2_MODELS: Dict[str, V2ModelSpec] = {
         "LL3_8B", "unsloth/Meta-Llama-3.1-8B-Instruct", "unsloth/Llama-3.2-1B-Instruct",
         "draft_model", 5, 16.06, 2.47, 16, "llama3",
     ),
+    "Q3_06B": V2ModelSpec(
+        "Q3_06B", "Qwen/Qwen3-0.6B", None,
+        "draft_model", 0, 1.20, 0.0, 28, "qwen3",
+    ),
+    "LL3_1B": V2ModelSpec(
+        "LL3_1B", "unsloth/Llama-3.2-1B-Instruct", None,
+        "draft_model", 0, 2.47, 0.0, 16, "llama3",
+    ),
     "OLMO_7B": V2ModelSpec(
         "OLMO_7B", "allenai/OLMo-2-1124-7B-Instruct", "allenai/OLMo-2-0425-1B-Instruct",
         "draft_model", 5, 14.60, 2.96, 16, "olmo2",
@@ -1121,6 +1129,7 @@ def run_matrix_arm(args: argparse.Namespace) -> int:
             max_model_len=args.max_model_len or spec.max_model_len,
             max_num_seqs=args.max_num_seqs,
             gpu_memory_utilization=float(args.mem_util or 0.90),
+            gamma_override=args.gamma_override,
         )
         tok = llm.get_tokenizer()
         engine = llm.llm_engine
@@ -1397,6 +1406,171 @@ def run_concurrency_worker(args: argparse.Namespace) -> int:
 
 
 # ---------------------------------------------------------------------------
+# Mode 7: Closure Controls -- Fair Chat-Template EAGLE-3 & B=2->4 Cliff Diag
+# ---------------------------------------------------------------------------
+
+def _apply_chat_prompt_ids(tok: Any, prompt: str, max_len: int) -> List[int]:
+    """Format a prompt with the model's official non-thinking chat template."""
+    msgs = [{"role": "user", "content": prompt}]
+    try:
+        rendered = tok.apply_chat_template(
+            msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False
+        )
+    except TypeError:
+        rendered = tok.apply_chat_template(
+            msgs, tokenize=False, add_generation_prompt=True
+        )
+    ids = tok.encode(rendered, add_special_tokens=False)
+    return ids[-max_len:]
+
+
+def run_eagle_chat_worker(args: argparse.Namespace) -> int:
+    import torch
+
+    spec = V2_MODELS[args.model]
+    gpu_name = torch.cuda.get_device_name(0)
+    gpu_key = _gpu_family_key(gpu_name)
+    dtype = "float16" if gpu_key == "T4" else "bfloat16"
+    out_path = Path(args.output)
+    tel_path = Path(args.telemetry) if args.telemetry else None
+    raw = [json.loads(s) for s in Path(args.inputs).read_text(encoding="utf-8").splitlines() if s.strip()]
+    heldout_map = heldout_spec_bench_ids(raw)
+    allowed_by_task = {t: set(ids[:10]) for t, ids in heldout_map.items()}
+    sb_rows = [
+        r for r in raw
+        if r.get("suite") == "spec_bench"
+        and int(str(r["sample_id"]).rsplit("-", 1)[1]) in allowed_by_task.get(r["task"], ())
+    ]
+
+    sampler = GpuTelemetrySampler(tel_path, interval_s=1.0).start() if tel_path else None
+    llm = None
+    try:
+        if sampler:
+            sampler.set_phase(f"eagle_chat-{spec.key}-{args.arm}-g{args.gamma_override}")
+        llm = make_vllm_v2(
+            spec, arm=args.arm, dtype_name=dtype, exec_mode="cg_default",
+            max_model_len=2048, max_num_seqs=8, gpu_memory_utilization=float(args.mem_util or 0.90),
+            gamma_override=args.gamma_override,
+        )
+        tok = llm.get_tokenizer()
+        engine = llm.llm_engine
+        meta = runtime_metadata_v2(llm, spec, args.arm, "cg_default")
+        eff_gamma = 0 if args.arm == "ar" else int(args.gamma_override if args.gamma_override is not None else spec.gamma)
+        meta["gamma"] = eff_gamma
+        warmup_engine(engine, tok, f"echat-{spec.key}-{args.arm}-g{eff_gamma}")
+        append_jsonl(out_path, {
+            "record": "eagle_chat_engine",
+            "session": args.session,
+            "tag": args.tag or f"{spec.key}_{args.arm}_g{eff_gamma}",
+            "planned": len(sb_rows),
+            "meta": meta,
+        })
+        for i, row in enumerate(sb_rows):
+            ids = _apply_chat_prompt_ids(tok, row["prompt"], 2048 - 128)
+            case = dict(
+                suite="spec_bench_chat60", item=str(row["sample_id"]), task=row["task"],
+                rep=0, ids=ids, source_len=len(ids), cap=128, fixed=False,
+                temperature=0.0, seed=SEED + i, stops=row["stop"],
+            )
+            res = measure_one_request(engine, tok, case, f"echat-{eff_gamma}-{i}")
+            tw = sampler.window_summary(res["mono_start"], res["mono_end"]) if sampler else None
+            params = {k: v for k, v in case.items() if k not in ("ids", "stops")}
+            append_jsonl(out_path, {
+                "record": "eagle_chat_request",
+                "session": args.session,
+                "tag": args.tag or f"{spec.key}_{args.arm}_g{eff_gamma}",
+                "model": spec.key,
+                "arm": args.arm,
+                "gamma": eff_gamma,
+                "method": "ar" if args.arm == "ar" else spec.method,
+                **params,
+                "prompt_tokens": len(ids),
+                "prompt_sha256": digest_ids(ids),
+                **{k: v for k, v in res.items() if k not in ("mono_start", "mono_end")},
+                "sm_clock_median_mhz": tw["sm_clock_mhz"]["median"] if (tw and tw.get("sm_clock_mhz")) else None,
+            })
+        tel_sum = sampler.stop() if sampler else None
+        sampler = None
+        append_jsonl(out_path, {
+            "record": "eagle_chat_complete",
+            "session": args.session,
+            "tag": args.tag or f"{spec.key}_{args.arm}_g{eff_gamma}",
+            "count": len(sb_rows),
+            "telemetry": tel_sum,
+        })
+        return 0
+    finally:
+        if sampler:
+            sampler.stop()
+        if llm is not None:
+            shutdown_vllm(llm)
+
+
+def run_b24_diag_worker(args: argparse.Namespace) -> int:
+    """Isolate the B=2->4 cliff (identical vs diverse prompts + high-B crossover)."""
+    import torch
+
+    spec = V2_MODELS[args.model]
+    gpu_name = torch.cuda.get_device_name(0)
+    gpu_key = _gpu_family_key(gpu_name)
+    dtype = "float16" if gpu_key == "T4" else "bfloat16"
+    out_path = Path(args.output)
+    tel_path = Path(args.telemetry) if args.telemetry else None
+    raw = [json.loads(s) for s in Path(args.inputs).read_text(encoding="utf-8").splitlines() if s.strip()]
+    batch_sizes = [int(b) for b in (args.batch_sizes or [1, 2, 3, 4, 8, 16, 24, 32])]
+    mml = int(args.max_model_len or 1024)
+
+    sampler = GpuTelemetrySampler(tel_path, interval_s=1.0).start() if tel_path else None
+    llm = None
+    try:
+        if sampler:
+            sampler.set_phase(f"b24-{spec.key}-{args.arm}")
+        llm = make_vllm_v2(
+            spec, arm=args.arm, dtype_name=dtype, exec_mode="cg_default",
+            max_model_len=mml, max_num_seqs=max(batch_sizes + [32]),
+            gpu_memory_utilization=float(args.mem_util or 0.92),
+        )
+        tok = llm.get_tokenizer()
+        engine = llm.llm_engine
+        meta = runtime_metadata_v2(llm, spec, args.arm, "cg_default")
+        warmup_engine(engine, tok, f"b24-{spec.key}-{args.arm}")
+        sb_cases = planned_cases_v2(tok, ["spec_bench_240"], raw, max_model_len=mml)
+
+        results = {"identical": [], "diverse": []}
+        for kind in ("identical", "diverse"):
+            for b in batch_sizes:
+                if kind == "identical":
+                    bc = [sb_cases[0] for _ in range(b)]
+                else:
+                    bc = [sb_cases[i % len(sb_cases)] for i in range(b)]
+                _run_static_batch(engine, bc, f"w-{kind}-{b}", ignore_eos=True, cap=16)
+                reps = [_run_static_batch(engine, bc, f"{kind}-{b}-r{r}", ignore_eos=True, cap=64) for r in range(2)]
+                results[kind].append({"batch_size": b, "reps": reps})
+                print(
+                    f"[b24-diag] {spec.key} {args.arm} {kind} B={b}: "
+                    f"tok/s={reps[0]['throughput_tok_s']}/{reps[1]['throughput_tok_s']} "
+                    f"cpr={reps[0]['mean_commits_per_round']}",
+                    flush=True,
+                )
+        tel_sum = sampler.stop() if sampler else None
+        sampler = None
+        append_jsonl(out_path, {
+            "record": "b24_diag",
+            "session": args.session,
+            "tag": args.tag or f"{spec.key}_{args.arm}",
+            "meta": meta,
+            "results": results,
+            "telemetry": tel_sum,
+        })
+        return 0
+    finally:
+        if sampler:
+            sampler.stop()
+        if llm is not None:
+            shutdown_vllm(llm)
+
+
+# ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
 
@@ -1412,6 +1586,8 @@ def build_parser() -> argparse.ArgumentParser:
             "controls", "controls_worker",
             "matrix",
             "concurrency",
+            "eagle_chat",
+            "b24_diag",
         ],
     )
     p.add_argument("--session", default="v2-session")
@@ -1426,6 +1602,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-model-len", type=int, default=None)
     p.add_argument("--max-num-seqs", type=int, default=8)
     p.add_argument("--mem-util", type=float, default=None)
+    p.add_argument("--gamma-override", type=int, default=None)
     p.add_argument("--disable-by-batch-size", type=int, default=None)
     p.add_argument("--batch-sizes", nargs="+", type=int)
     p.add_argument("--rates", nargs="+", type=float)
@@ -1458,6 +1635,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return run_matrix_arm(args)
     if args.mode == "concurrency":
         return run_concurrency_worker(args)
+    if args.mode == "eagle_chat":
+        return run_eagle_chat_worker(args)
+    if args.mode == "b24_diag":
+        return run_b24_diag_worker(args)
     raise ValueError(f"unsupported mode: {args.mode}")
 
 

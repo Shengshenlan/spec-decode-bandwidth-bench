@@ -42,13 +42,14 @@ NVIDIA_SMI_FALLBACK_FIELDS: tuple[str, ...] = (
 )
 
 # Standard NVML clock throttle reason bits (excluding idle / app-clocks-setting).
-SIGNIFICANT_THROTTLE_MASK = (
-    0x0000000000000004  # SwPowerCap
-    | 0x0000000000000008  # HwSlowdown
+SW_POWER_CAP_BIT = 0x0000000000000004
+THERMAL_HW_THROTTLE_MASK = (
+    0x0000000000000008  # HwSlowdown
     | 0x0000000000000020  # SwThermalSlowdown
     | 0x0000000000000040  # HwThermalSlowdown
     | 0x0000000000000080  # HwPowerBrakeSlowdown
 )
+SIGNIFICANT_THROTTLE_MASK = SW_POWER_CAP_BIT | THERMAL_HW_THROTTLE_MASK
 
 
 def _parse_float(raw: str) -> Optional[float]:
@@ -81,6 +82,29 @@ def is_significantly_throttled(mask: Optional[int]) -> bool:
     if mask is None:
         return False
     return bool(mask & SIGNIFICANT_THROTTLE_MASK)
+
+
+def is_thermal_or_hw_throttled(mask: Optional[int]) -> bool:
+    if mask is None:
+        return False
+    return bool(mask & THERMAL_HW_THROTTLE_MASK)
+
+
+def is_power_capped(mask: Optional[int]) -> bool:
+    if mask is None:
+        return False
+    return bool(mask & SW_POWER_CAP_BIT)
+
+
+def _is_active_sample(rec: Dict[str, Any]) -> bool:
+    """True when GPU is executing inference (excludes init/load and P8 idle floor)."""
+    phase = str(rec.get("phase") or "").lower()
+    if phase.startswith("init") or phase.startswith("load"):
+        return False
+    sm = rec.get("sm_clock_mhz")
+    if sm is not None and float(sm) <= 350.0:
+        return False
+    return True
 
 
 def parse_nvidia_smi_line(
@@ -126,35 +150,64 @@ def summarize_telemetry(records: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
             "drift_flag": False,
         }
 
-    def _stats(key: str) -> Optional[Dict[str, float]]:
-        vals = [float(r[key]) for r in records if r.get(key) is not None]
+    def _stats(rows: Sequence[Dict[str, Any]], key: str) -> Optional[Dict[str, float]]:
+        vals = sorted(float(r[key]) for r in rows if r.get(key) is not None)
         if not vals:
             return None
+        p10 = vals[max(0, int(math.floor(0.10 * (len(vals) - 1))))]
         return {
-            "min": round(min(vals), 2),
+            "min": round(vals[0], 2),
+            "p10": round(p10, 2),
             "median": round(statistics.median(vals), 2),
             "mean": round(statistics.fmean(vals), 2),
-            "max": round(max(vals), 2),
+            "max": round(vals[-1], 2),
         }
 
-    sm = _stats("sm_clock_mhz")
-    mem = _stats("mem_clock_mhz")
-    temp = _stats("temp_c")
-    pwr = _stats("power_w")
+    sm = _stats(records, "sm_clock_mhz")
+    mem = _stats(records, "mem_clock_mhz")
+    temp = _stats(records, "temp_c")
+    pwr = _stats(records, "power_w")
+
+    active_recs = [r for r in records if _is_active_sample(r)]
+    if not active_recs:
+        active_recs = list(records)
+    active_sm = _stats(active_recs, "sm_clock_mhz")
+
     throttled = sum(1 for r in records if r.get("throttled"))
+    thermal_hw = sum(1 for r in active_recs if is_thermal_or_hw_throttled(r.get("throttle_mask")))
+    power_cap = sum(1 for r in active_recs if is_power_capped(r.get("throttle_mask")))
+
     drop_pct: Optional[float] = None
     if sm and sm["max"] > 0:
         drop_pct = round(100.0 * (sm["max"] - sm["min"]) / sm["max"], 2)
-    drift_flag = bool((drop_pct is not None and drop_pct >= 15.0) or (throttled / len(records) >= 0.05))
+
+    active_drop_below_median_pct: Optional[float] = None
+    if active_sm and active_sm["median"] > 0:
+        # Protocol v2 rule: active SM clock drop > 10% below active median.
+        active_drop_below_median_pct = round(
+            100.0 * (active_sm["median"] - active_sm["p10"]) / active_sm["median"], 2
+        )
+
+    thermal_hw_frac = round(thermal_hw / max(1, len(active_recs)), 4)
+    power_cap_frac = round(power_cap / max(1, len(active_recs)), 4)
+    drift_flag = bool(
+        (active_drop_below_median_pct is not None and active_drop_below_median_pct > 10.0)
+        or (thermal_hw_frac >= 0.05)
+    )
     return {
         "samples": len(records),
+        "active_samples": len(active_recs),
         "sm_clock_mhz": sm,
+        "active_sm_clock_mhz": active_sm,
         "mem_clock_mhz": mem,
         "temp_c": temp,
         "power_w": pwr,
         "throttled_samples": throttled,
         "throttled_fraction": round(throttled / len(records), 4),
+        "thermal_hw_throttled_fraction": thermal_hw_frac,
+        "power_cap_fraction": power_cap_frac,
         "sm_clock_drop_pct": drop_pct,
+        "active_drop_below_median_pct": active_drop_below_median_pct,
         "drift_flag": drift_flag,
     }
 
